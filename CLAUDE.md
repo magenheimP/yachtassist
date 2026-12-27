@@ -54,6 +54,9 @@ and follow these rules:
    price and the Entering Montenegro, Clearance IN, Delivery of Goods, Clearance
    OUT and Duty-Free Fuel articles. Point him there instead of changing code.
 9. **The repository is public.** Never put passwords, keys, or personal data in code.
+10. **Keep `FOR_PETAR.md` up to date.** It's the partner's running list for Petar, in
+    Montenegrin: what changed on `partner`, what is only a trial, and what needs
+    Petar. Update it in the same commit as any change that concerns him.
 
 ### Preview links
 
