@@ -71,12 +71,13 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
 - **Home** (`/`) — one screen, no scrolling: a background photo
   (`public/images/hero.webp`), the title, and a button into the Montenegro Guide.
   The footer is hidden here, and the header turns transparent over the photo.
-- **Header** (every page) — the logo, a **Montenegro Guide** dropdown,
-  Contractors, Community, Port Agents, and an always-visible **fuel price badge**
+- **Header** (every page) — the logo, the site's three parts (a **Guide**
+  dropdown, a **Services** dropdown with Contractors and Port Agents, and
+  Community; see `src/lib/headerMenus.ts`), and an always-visible **fuel price badge**
   (retail and duty-free) with a **Sign up** button next to it (in the menu on
-  phones). Contact is in the footer only. Below `xl` (phones, tablets, small
-  laptops) the links move into a menu button (`MobileMenu`) so the header stays
-  one row; the guide sections fold under Montenegro Guide there until tapped.
+  phones). Contact is in the footer only. Below `lg` (phones, tablets)
+  the links move into a menu button (`MobileMenu`) so the header stays
+  one row; Guide and Services fold there until tapped.
   Check new header items at 360px wide.
 - **Montenegro Guide** — one panel with pill tabs (a dropdown on phones) and
   previous / next links at the bottom. The tab list lives in `src/lib/hub.ts`;
