@@ -13,8 +13,8 @@ import {
 } from "@/content/sampleChat";
 import { useProfilePreview, type Profile } from "@/lib/profilePreview";
 
-// The Community page's chat, laid out like mIRC: who's in the room on the left,
-// the conversation in the middle ("[18:03] <Marco> ..."), rooms on the right. On
+// The Community page's chat, with mIRC's layout in the site's own style: who's in the room on the left,
+// the conversation in the middle, rooms on the right. On
 // phones the rooms are tabs on top and the people open from a button. Trial version: the conversation is invented
 // (src/content/sampleChat.ts), and what you write stays on the page until you
 // leave it. Only for captains with a (trial) profile; others see what it is.
@@ -181,7 +181,7 @@ function Chat({ profile }: { profile: Profile }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => openChannel(key)}
-                className={`flex min-h-11 shrink-0 items-center justify-between gap-2 rounded-lg px-2.5 font-mono text-sm font-semibold whitespace-nowrap transition-colors ${
+                className={`flex min-h-11 shrink-0 items-center justify-between gap-2 rounded-xl px-3 font-semibold whitespace-nowrap transition-colors ${
                   active
                     ? "bg-cyan-700 text-white"
                     : `hover:bg-white ${unread ? "text-red-700" : "text-ink"}`
@@ -189,7 +189,7 @@ function Chat({ profile }: { profile: Profile }) {
               >
                 {t(`channels.${key}.name`)}
                 {unread && <span className="sr-only">{t("unread")}</span>}
-                <span className="font-normal">
+                <span className="text-sm font-normal">
                   {onlineCount(key)}
                   <span className="sr-only"> {t("onlineLabel")}</span>
                 </span>
@@ -201,7 +201,7 @@ function Chat({ profile }: { profile: Profile }) {
         <div className="relative flex min-h-0 min-w-0 flex-1 flex-col lg:order-2">
           <div className="flex items-center justify-between gap-3 border-b border-border-soft px-4 py-2 lg:min-h-12">
             <div className="min-w-0 items-baseline gap-3 lg:flex">
-              <h2 className="font-mono font-semibold text-ink">
+              <h2 className="font-semibold text-ink">
                 {t(`channels.${channel}.name`)}
               </h2>
               <p className="text-sm text-ink-soft">
@@ -231,18 +231,20 @@ function Chat({ profile }: { profile: Profile }) {
             role="log"
             tabIndex={0}
             aria-label={t(`channels.${channel}.name`)}
-            className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 py-3 font-mono text-sm leading-6 focus-visible:ring-2 focus-visible:ring-cyan-500/40 focus-visible:outline-none focus-visible:ring-inset"
+            className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 py-4 focus-visible:ring-2 focus-visible:ring-cyan-500/40 focus-visible:outline-none focus-visible:ring-inset"
           >
-            <ul className="mt-auto">
+            <ul className="mt-auto space-y-2.5">
               {lines.map((line, index) =>
                 "day" in line ? (
-                  <li key={index} className="text-ink-soft">
-                    --- {t(line.day)} ---
+                  <li
+                    key={index}
+                    className="pt-2 text-sm font-semibold text-ink-soft"
+                  >
+                    {t(line.day)}
                   </li>
                 ) : "joined" in line ? (
                   <Line key={index} time={line.time}>
-                    <span className="text-emerald-800">
-                      *{" "}
+                    <span className="text-sm text-ink-soft">
                       {t("joined", {
                         name: line.joined,
                         channel: t(`channels.${channel}.name`),
@@ -254,19 +256,19 @@ function Chat({ profile }: { profile: Profile }) {
                     <button
                       type="button"
                       onClick={() => openCaptain(line.from)}
-                      className={`font-semibold hover:underline ${SAMPLE_CAPTAINS[line.from].color}`}
+                      className={`mr-2 font-semibold hover:underline ${SAMPLE_CAPTAINS[line.from].color}`}
                     >
-                      &lt;{line.from}&gt;
-                    </button>{" "}
+                      {line.from}
+                    </button>
                     {line.text}
                   </Line>
                 ),
               )}
               {own.map((message) => (
                 <Line key={`own-${message.id}`} time={message.time}>
-                  <span className="font-semibold text-cyan-800">
-                    &lt;{myName}&gt;
-                  </span>{" "}
+                  <span className="mr-2 font-semibold text-cyan-800">
+                    {myName}
+                  </span>
                   {message.text}
                 </Line>
               ))}
@@ -315,11 +317,11 @@ function Chat({ profile }: { profile: Profile }) {
               maxLength={500}
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
-              className="min-h-11 min-w-0 flex-1 rounded-lg border border-border-soft bg-white px-3 font-mono text-base sm:text-sm text-ink placeholder:text-ink-soft focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/10 focus:outline-none"
+              className="min-h-12 min-w-0 flex-1 rounded-full border border-border-soft bg-white px-5 text-base text-ink placeholder:text-ink-soft focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/10 focus:outline-none"
             />
             <button
               type="submit"
-              className="min-h-11 shrink-0 rounded-lg bg-cyan-700 px-5 font-semibold text-white transition-colors hover:bg-cyan-800"
+              className="min-h-12 shrink-0 rounded-full bg-cyan-700 px-6 font-semibold text-white transition-colors hover:bg-cyan-800"
             >
               {t("send")}
             </button>
@@ -339,8 +341,13 @@ function Chat({ profile }: { profile: Profile }) {
 
 function Line({ time, children }: { time: string; children: React.ReactNode }) {
   return (
-    <li className="wrap-anywhere text-ink">
-      <span className="text-ink-soft">[{time}]</span> {children}
+    <li className="flex items-baseline gap-3">
+      <span className="w-10 shrink-0 text-xs text-ink-soft tabular-nums">
+        {time}
+      </span>
+      <div className="min-w-0 leading-relaxed wrap-anywhere text-ink">
+        {children}
+      </div>
     </li>
   );
 }
