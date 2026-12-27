@@ -1,9 +1,14 @@
+"use client";
+
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   CONTRACTOR_CATEGORIES,
   contractorsIn,
   type Contractor,
+  type ContractorCategory,
 } from "@/lib/contractors";
+import { CategorySearch } from "@/components/CategorySearch";
 import {
   ChevronDownIcon,
   GlobeIcon,
@@ -18,16 +23,37 @@ const contactLink =
 // Only the categories show at first; tapping one opens its contractors right
 // below it. Native <details>, so every contractor is still in the
 // server-rendered HTML for search engines, and it works without JavaScript.
+// Picking categories in the search field leaves only those, already open.
 export function ContractorDirectory() {
   const t = useTranslations("Contractors");
+  const [selected, setSelected] = useState<ContractorCategory[]>([]);
+
+  const filtering = selected.length > 0;
+  const shown = filtering
+    ? CONTRACTOR_CATEGORIES.filter((category) => selected.includes(category))
+    : CONTRACTOR_CATEGORIES;
 
   return (
     <div className="space-y-3">
-      {CONTRACTOR_CATEGORIES.map((category) => {
+      <div className="mb-6">
+        <CategorySearch
+          options={CONTRACTOR_CATEGORIES.map((category) => ({
+            value: category,
+            label: t(`categories.${category}.title`),
+            description: t(`categories.${category}.description`),
+            count: contractorsIn(category).length,
+          }))}
+          selected={selected}
+          onChange={setSelected}
+        />
+      </div>
+      {shown.map((category) => {
         const contractors = contractorsIn(category);
         return (
           <details
-            key={category}
+            // A new key starts it open when picked, closed in the full list.
+            key={filtering ? `${category}-picked` : category}
+            open={filtering || undefined}
             id={category}
             className="group scroll-mt-24 rounded-2xl border border-border-soft bg-white transition-colors open:bg-surface-alt hover:border-cyan-300"
           >
