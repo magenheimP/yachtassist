@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { AccountLink } from "@/components/AccountLink";
 import { HubMenu } from "@/components/HubMenu";
 import { FuelPriceBadge } from "@/components/FuelPriceBadge";
 import { HeaderShell } from "@/components/HeaderShell";
@@ -43,13 +44,7 @@ export function SiteNav() {
           ))}
         </ul>
         <FuelPriceBadge className="ml-auto xl:ml-2 2xl:ml-6" />
-        {/* No room on phones: there it's in the menu (MobileMenu). */}
-        <Link
-          href="/sign-up"
-          className="hidden shrink-0 rounded-full bg-cyan-700 px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-cyan-800 sm:block on-photo:bg-cyan-400 on-photo:text-navy-900 on-photo:hover:bg-cyan-300"
-        >
-          {t("signUp")}
-        </Link>
+        <AccountLink placement="header" />
         <MobileMenu links={links} />
       </nav>
     </HeaderShell>

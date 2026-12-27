@@ -14,7 +14,8 @@
     "contact": "Contact",
     "menu": "Menu",
     "closeMenu": "Close menu",
-    "signUp": "Sign up"
+    "signUp": "Sign up",
+    "myProfile": "My profile"
   },
   "Footer": {
     "tagline": "Independent yachting information for Montenegro.",
@@ -251,6 +252,11 @@
     "kicker": "Local services",
     "title": "Contractors",
     "intro": "Local contractors for yachts in Montenegro, from engine servicing to provisioning and help ashore. Pick a category, then call or email them directly.",
+    "save": {
+      "save": "Save",
+      "saved": "Saved",
+      "label": "Save {name} to your profile"
+    },
     "search": {
       "label": "Search categories",
       "placeholder": "Search categories, e.g. engines",
@@ -386,7 +392,7 @@
   "SignUp": {
     "kicker": "Sign up",
     "title": "Join Yacht Assist",
-    "intro": "Accounts are opening soon. Sign up early and we'll email you when yours is ready to set up.",
+    "intro": "Captains can set up a profile, add their yacht and save contractors. Contractor accounts are opening soon.",
     "roleQuestion": "How will you use Yacht Assist?",
     "roles": {
       "captain": {
@@ -401,8 +407,6 @@
     "emailLabel": "Email address",
     "emailPlaceholder": "you@example.com",
     "countryLabel": "Country (optional)",
-    "boatTypeLabel": "Boat type (optional)",
-    "boatTypePlaceholder": "Select a boat type",
     "boatTypes": {
       "sailing": "Sailing yacht",
       "motor": "Motor yacht",
@@ -410,14 +414,93 @@
       "other": "Other"
     },
     "submit": {
-      "captain": "Sign up as a captain",
+      "captain": "Create my profile",
       "contractor": "Sign up as a contractor"
     },
     "submitting": "Signing up…",
     "error": "Something went wrong. Check your email address and try again.",
-    "privacyNote": "We'll only use your details to contact you about your Yacht Assist account.",
+    "note": {
+      "captain": "This is a trial version. Your profile is kept only in this browser, on this device.",
+      "contractor": "We'll only use your email to contact you about your Yacht Assist account."
+    },
+    "exists": "There's already a profile with this email. Log in instead.",
+    "haveAccount": "Already have an account? <link>Log in</link>",
+    "alreadyTitle": "You're already signed up",
+    "openProfile": "Open my profile",
     "successTitle": "You're on the list",
     "successText": "We'll write to {email} when accounts open."
+  },
+  "LogIn": {
+    "kicker": "Welcome back",
+    "title": "Log in",
+    "emailLabel": "Email address",
+    "passwordLabel": "Password",
+    "passwordNote": "Trial version: type anything here. It isn't checked or saved, so don't use a real password.",
+    "submit": "Log in",
+    "notFound": "There's no profile with this email in this browser.",
+    "noAccount": "New here? <link>Sign up</link>"
+  },
+  "Profile": {
+    "title": "My profile",
+    "trialNote": "This is a trial version. Your profile is kept only in this browser, on this device, and nobody else can see it.",
+    "emptyTitle": "Your captain's profile",
+    "emptyText": "Sign up or log in to add yourself and your yacht, and keep the contractors you want to call in one place.",
+    "signUp": "Sign up",
+    "logIn": "Log in",
+    "logOut": "Log out",
+    "createTitle": "Create your profile",
+    "editTitle": "Edit your profile",
+    "edit": "Edit profile",
+    "captain": "Captain",
+    "captainFrom": "Captain from {country}",
+    "about": "About me",
+    "yachts": "My yacht",
+    "yacht": {
+      "type": "Type",
+      "length": "Length",
+      "metres": "{length} m",
+      "flag": "Flag",
+      "use": "Use"
+    },
+    "savedContractors": "Saved contractors",
+    "noneSaved": "Nothing saved yet. Tap Save on a contractor to keep them here.",
+    "findContractors": "Find more contractors",
+    "remove": "Remove",
+    "removeSaved": "Remove {name}",
+    "call": "Call",
+    "callSaved": "Call {name}",
+    "emailSaved": "Email {name}",
+    "contact": "Contact",
+    "private": "Only you can see this.",
+    "email": "Email",
+    "phone": "Phone",
+    "atSea": "At sea",
+    "experience": "Experience",
+    "languages": "Languages",
+    "account": "Account",
+    "delete": "Delete profile",
+    "deleteConfirm": "Delete your profile and saved contractors from this browser? This can't be undone.",
+    "form": {
+      "yourPhoto": "Your photo",
+      "yachtPhoto": "Photo of the yacht",
+      "addPhoto": "Add photo",
+      "changePhoto": "Change photo",
+      "removePhoto": "Remove",
+      "photoError": "That photo couldn't be opened. Try a JPG or PNG.",
+      "name": "Name",
+      "country": "Country",
+      "experiencePlaceholder": "e.g. 12 years as a captain",
+      "languagesPlaceholder": "e.g. German, English",
+      "yachtName": "Yacht name",
+      "length": "Length (m)",
+      "select": "Select",
+      "addYacht": "Add a yacht",
+      "addAnotherYacht": "Add another yacht",
+      "removeYacht": "Remove this yacht",
+      "save": "Save profile",
+      "cancel": "Cancel",
+      "saveError": "This couldn't be saved in your browser. Try removing a photo."
+    }
   },
   "Contact": {
     "title": "Contact",

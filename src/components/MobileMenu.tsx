@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
+import { AccountLink } from "@/components/AccountLink";
 import { SoonPill } from "@/components/HubTabs";
 import { HUB_SECTIONS } from "@/lib/hub";
 import { ChevronDownIcon, CloseIcon, MenuIcon } from "@/components/icons";
@@ -141,14 +142,7 @@ export function MobileMenu({
               );
             })}
           </ul>
-          {/* From sm up the button is in the header itself. */}
-          <Link
-            href="/sign-up"
-            onClick={() => setOpen(false)}
-            className="mt-3 flex min-h-12 items-center justify-center rounded-full bg-cyan-700 px-5 font-semibold text-white transition-colors hover:bg-cyan-800 sm:hidden on-photo:bg-cyan-400 on-photo:text-navy-900 on-photo:hover:bg-cyan-300"
-          >
-            {nav("signUp")}
-          </Link>
+          <AccountLink placement="menu" onClick={() => setOpen(false)} />
         </div>
       </div>
     </div>

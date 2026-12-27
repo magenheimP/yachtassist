@@ -2,50 +2,74 @@
 
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import {
-  control,
-  fieldLabel,
-  SelectField,
-} from "@/components/CalculatorParts";
+import { Link, useRouter } from "@/i18n/navigation";
+import { control, fieldLabel } from "@/components/CalculatorParts";
+import { PasswordField } from "@/components/PasswordField";
 import { AnchorIcon, WrenchIcon } from "@/components/icons";
+import { signUpCaptain, useProfilePreview } from "@/lib/profilePreview";
 import {
-  BOAT_TYPES,
   MAX_COUNTRY_LENGTH,
   MAX_EMAIL_LENGTH,
   SIGN_UP_ROLES,
-  type BoatType,
   type SignUpRole,
 } from "@/lib/signupOptions";
 
 const ROLE_ICONS = { captain: AnchorIcon, contractor: WrenchIcon };
 
-type Status = "idle" | "submitting" | "success" | "error";
+type Status = "idle" | "submitting" | "success" | "error" | "exists";
 
 // Captain or contractor first; the short form appears once one is picked.
-// Real accounts don't exist yet, so this only leaves an email (see
-// src/lib/signup.ts), and the copy says so.
+// Trial version: a captain gets a profile kept in this browser and nothing is
+// sent (src/lib/profilePreview.ts); a contractor leaves an email for when
+// accounts open (src/lib/signup.ts).
 export function SignUpForm() {
   const t = useTranslations("SignUp");
   const [role, setRole] = useState<SignUpRole | null>(null);
   const [email, setEmail] = useState("");
   const [country, setCountry] = useState("");
-  const [boatType, setBoatType] = useState<BoatType | "">("");
+  const router = useRouter();
+  const preview = useProfilePreview();
   const [status, setStatus] = useState<Status>("idle");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (role === "captain") {
+      const result = signUpCaptain({
+        email: email.trim(),
+        country: country.trim(),
+      });
+      if (result === "ok") router.push("/profile");
+      else setStatus(result === "exists" ? "exists" : "error");
+      return;
+    }
     setStatus("submitting");
     try {
       const response = await fetch("/api/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ role, email, country, boatType }),
+        body: JSON.stringify({ role, email }),
       });
       if (!response.ok) throw new Error("request_failed");
       setStatus("success");
     } catch {
       setStatus("error");
     }
+  }
+
+  if (preview?.profile) {
+    return (
+      <div className="rounded-2xl border border-border-soft bg-white p-6 sm:p-8">
+        <h2 className="text-2xl font-medium tracking-tight text-ink">
+          {t("alreadyTitle")}
+        </h2>
+        <Link
+          href="/profile"
+          className="mt-5 inline-flex min-h-12 items-center rounded-full bg-cyan-700 px-7 font-semibold text-white transition-colors hover:bg-cyan-800"
+        >
+          {t("openProfile")}
+        </Link>
+      </div>
+    );
   }
 
   if (status === "success") {
@@ -123,7 +147,8 @@ export function SignUpForm() {
           </div>
 
           {role === "captain" && (
-            <div className="grid gap-5 sm:grid-cols-2">
+            <>
+              <PasswordField id="sign-up-password" />
               <div>
                 <label htmlFor="sign-up-country" className={fieldLabel}>
                   {t("countryLabel")}
@@ -138,18 +163,7 @@ export function SignUpForm() {
                   className={`${control} mt-2.5`}
                 />
               </div>
-              <SelectField
-                id="sign-up-boat-type"
-                label={t("boatTypeLabel")}
-                placeholder={t("boatTypePlaceholder")}
-                value={boatType}
-                onChange={setBoatType}
-                options={BOAT_TYPES.map((value) => ({
-                  value,
-                  label: t(`boatTypes.${value}`),
-                }))}
-              />
-            </div>
+            </>
           )}
 
           <button
@@ -164,11 +178,28 @@ export function SignUpForm() {
               {t("error")}
             </p>
           )}
+          {status === "exists" && (
+            <p role="alert" className="text-sm font-medium text-red-700">
+              {t("exists")}
+            </p>
+          )}
           <p className="text-sm leading-relaxed text-ink-soft">
-            {t("privacyNote")}
+            {t(`note.${role}`)}
           </p>
         </div>
       )}
+      <p className="mt-8 text-ink-soft">
+        {t.rich("haveAccount", {
+          link: (chunks) => (
+            <Link
+              href="/log-in"
+              className="font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+            >
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
     </form>
   );
 }

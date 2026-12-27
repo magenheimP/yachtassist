@@ -110,10 +110,18 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   below them the **Duty-Free Fuel** guide (eligibility, documents, bunkering
   steps), an article edited in `/admin` with built-in text in
   `src/content/dutyFreeFuel.ts`.
-- **Sign up** (`/sign-up`) — pick captain or contractor, then leave an email
-  (captains can add country and boat type). Early sign-ups only, not accounts:
-  they're saved in `NewsletterSignup` with a `role` (`src/lib/signup.ts`). Still
-  needed: an admin list of sign-ups, a privacy notice, and real accounts (Phase 2).
+- **Sign up** (`/sign-up`) — pick captain or contractor. **Trial flow**: a
+  captain goes straight to a profile (below); a contractor leaves an email, saved
+  in `NewsletterSignup` with a `role` (`src/lib/signup.ts`). Still needed: real
+  accounts (Phase 2), an admin list of sign-ups and a privacy notice.
+- **Log in** (`/log-in`, noindex) — trial: finds the browser's profile by email.
+  The password field on both pages is a dummy; it's never read, sent or stored.
+- **Captain's profile** (`/profile`, noindex) — **trial version**: details, yachts,
+  photos and saved contractors, with log in / log out, kept only in the browser's localStorage
+  (`src/lib/profilePreview.ts`); nothing is sent to the server.
+  Contractor cards have a Save button; the header's Sign up button becomes My
+  profile once a profile exists. Swap the storage for real accounts in Phase 2,
+  before this goes to the live site.
 - **Contact**.
 - **Admin** (`/admin`, password) — fuel price, Entering Montenegro, Clearance IN,
   Delivery of Goods, Clearance OUT and Duty-Free Fuel.

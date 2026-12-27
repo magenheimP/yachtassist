@@ -9,6 +9,7 @@ import {
   type ContractorCategory,
 } from "@/lib/contractors";
 import { CategorySearch } from "@/components/CategorySearch";
+import { SaveContractorButton } from "@/components/SaveContractorButton";
 import {
   ChevronDownIcon,
   GlobeIcon,
@@ -90,8 +91,13 @@ function ContractorCard({ contractor }: { contractor: Contractor }) {
 
   return (
     <li className="rounded-2xl border border-border-soft bg-white p-5">
-      <h3 className="font-semibold text-ink">{name}</h3>
-      {person && <p className="mt-0.5 text-sm text-ink-soft">{person}</p>}
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h3 className="font-semibold text-ink">{name}</h3>
+          {person && <p className="mt-0.5 text-sm text-ink-soft">{person}</p>}
+        </div>
+        <SaveContractorButton id={key} name={name} />
+      </div>
 
       {brands && (
         <ul className="mt-3 flex flex-wrap gap-1.5">

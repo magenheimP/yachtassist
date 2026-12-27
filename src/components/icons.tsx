@@ -395,3 +395,20 @@ export function WrenchIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function BookmarkIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M6 4h12v17l-6-4.5L6 21z" />
+    </svg>
+  );
+}
