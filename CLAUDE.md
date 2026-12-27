@@ -73,8 +73,9 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   The footer is hidden here, and the header turns transparent over the photo.
 - **Header** (every page) — the logo, a **Montenegro Guide** dropdown,
   Contractors, Community, Port Agents, and an always-visible **fuel price badge**
-  (retail and duty-free). Contact is in the footer only. Below `lg` (phones,
-  tablets) the links move into a menu button (`MobileMenu`) so the header stays
+  (retail and duty-free) with a **Sign up** button next to it (in the menu on
+  phones). Contact is in the footer only. Below `xl` (phones, tablets, small
+  laptops) the links move into a menu button (`MobileMenu`) so the header stays
   one row; the guide sections fold under Montenegro Guide there until tapped.
   Check new header items at 360px wide.
 - **Montenegro Guide** — one panel with pill tabs (a dropdown on phones) and
@@ -109,6 +110,10 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   below them the **Duty-Free Fuel** guide (eligibility, documents, bunkering
   steps), an article edited in `/admin` with built-in text in
   `src/content/dutyFreeFuel.ts`.
+- **Sign up** (`/sign-up`) — pick captain or contractor, then leave an email
+  (captains can add country and boat type). Early sign-ups only, not accounts:
+  they're saved in `NewsletterSignup` with a `role` (`src/lib/signup.ts`). Still
+  needed: an admin list of sign-ups, a privacy notice, and real accounts (Phase 2).
 - **Contact**.
 - **Admin** (`/admin`, password) — fuel price, Entering Montenegro, Clearance IN,
   Delivery of Goods, Clearance OUT and Duty-Free Fuel.

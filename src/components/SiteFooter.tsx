@@ -17,6 +17,7 @@ export function SiteFooter() {
     { href: "/fuel-price", label: nav("fuelPrice") },
     { href: "/contractors", label: nav("contractors") },
     { href: "/port-agents", label: nav("portAgents") },
+    { href: "/sign-up", label: nav("signUp") },
     { href: "/contact", label: nav("contact") },
   ];
 

@@ -30,7 +30,7 @@ export function SiteNav() {
             accentClassName="text-cyan-600 on-photo:text-cyan-300"
           />
         </Link>
-        <ul className="ml-auto hidden items-center gap-6 text-[13px] text-ink lg:flex xl:gap-9 on-photo:text-white">
+        <ul className="ml-auto hidden items-center gap-6 text-[13px] text-ink xl:flex 2xl:gap-9 on-photo:text-white">
           <li>
             <HubMenu triggerClassName={navItem} />
           </li>
@@ -42,7 +42,14 @@ export function SiteNav() {
             </li>
           ))}
         </ul>
-        <FuelPriceBadge className="ml-auto lg:ml-4 xl:ml-8" />
+        <FuelPriceBadge className="ml-auto xl:ml-2 2xl:ml-6" />
+        {/* No room on phones: there it's in the menu (MobileMenu). */}
+        <Link
+          href="/sign-up"
+          className="hidden shrink-0 rounded-full bg-cyan-700 px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-cyan-800 sm:block on-photo:bg-cyan-400 on-photo:text-navy-900 on-photo:hover:bg-cyan-300"
+        >
+          {t("signUp")}
+        </Link>
         <MobileMenu links={links} />
       </nav>
     </HeaderShell>

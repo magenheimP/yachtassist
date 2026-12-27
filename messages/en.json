@@ -13,7 +13,8 @@
     "portAgents": "Port Agents",
     "contact": "Contact",
     "menu": "Menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "signUp": "Sign up"
   },
   "Footer": {
     "tagline": "Independent yachting information for Montenegro.",
@@ -381,6 +382,42 @@
   "ComingSoon": {
     "kicker": "Coming soon",
     "note": "We're building this page. Until then, the <guide>Montenegro Guide</guide> walks you through arriving and clearing in, and <contractors>Contractors</contractors> lists local services."
+  },
+  "SignUp": {
+    "kicker": "Sign up",
+    "title": "Join Yacht Assist",
+    "intro": "Accounts are opening soon. Sign up early and we'll email you when yours is ready to set up.",
+    "roleQuestion": "How will you use Yacht Assist?",
+    "roles": {
+      "captain": {
+        "title": "I'm a captain",
+        "description": "For captains, owners and crew visiting Montenegro."
+      },
+      "contractor": {
+        "title": "I'm a contractor",
+        "description": "For businesses that work on yachts in Montenegro."
+      }
+    },
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "countryLabel": "Country (optional)",
+    "boatTypeLabel": "Boat type (optional)",
+    "boatTypePlaceholder": "Select a boat type",
+    "boatTypes": {
+      "sailing": "Sailing yacht",
+      "motor": "Motor yacht",
+      "multihull": "Multihull",
+      "other": "Other"
+    },
+    "submit": {
+      "captain": "Sign up as a captain",
+      "contractor": "Sign up as a contractor"
+    },
+    "submitting": "Signing up…",
+    "error": "Something went wrong. Check your email address and try again.",
+    "privacyNote": "We'll only use your details to contact you about your Yacht Assist account.",
+    "successTitle": "You're on the list",
+    "successText": "We'll write to {email} when accounts open."
   },
   "Contact": {
     "title": "Contact",

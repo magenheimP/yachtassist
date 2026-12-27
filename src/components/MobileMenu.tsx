@@ -7,7 +7,7 @@ import { SoonPill } from "@/components/HubTabs";
 import { HUB_SECTIONS } from "@/lib/hub";
 import { ChevronDownIcon, CloseIcon, MenuIcon } from "@/components/icons";
 
-// Header navigation below lg (phones, tablets): a menu button that opens a
+// Header navigation below xl (phones, tablets, small laptops): a menu button that opens a
 // panel under the header with the same top-level items as the desktop header.
 // Montenegro Guide expands in place to list its sections (collapsed each time
 // the menu opens). Closes on picking a link, Escape, focus leaving, or tapping
@@ -48,7 +48,7 @@ export function MobileMenu({
   return (
     <div
       ref={rootRef}
-      className="lg:hidden"
+      className="xl:hidden"
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
           setOpen(false);
@@ -141,6 +141,14 @@ export function MobileMenu({
               );
             })}
           </ul>
+          {/* From sm up the button is in the header itself. */}
+          <Link
+            href="/sign-up"
+            onClick={() => setOpen(false)}
+            className="mt-3 flex min-h-12 items-center justify-center rounded-full bg-cyan-700 px-5 font-semibold text-white transition-colors hover:bg-cyan-800 sm:hidden on-photo:bg-cyan-400 on-photo:text-navy-900 on-photo:hover:bg-cyan-300"
+          >
+            {nav("signUp")}
+          </Link>
         </div>
       </div>
     </div>

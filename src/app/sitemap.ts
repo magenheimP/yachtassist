@@ -9,6 +9,7 @@ const PATHS = [
   "/fuel-price",
   "/contractors",
   "/port-agents",
+  "/sign-up",
   "/contact",
 ];
 
