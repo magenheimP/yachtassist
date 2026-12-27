@@ -97,8 +97,8 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
     `src/lib/lawDocuments.ts` and `public/documents/`. Mostly Montenegrin-only.
   - `/procedures` (the old Clearance tab) redirects to Clearance IN, `/guide` to
     Entering Montenegro.
-- **Contractors** (`/contractors`) — local contractors by category, with a category
-  filter. A static list in `src/lib/contractors.ts` (from Porto Montenegro's
+- **Contractors** (`/contractors`) — local contractors by category. Only the categories
+  show at first; tapping one opens its contractors. A static list in `src/lib/contractors.ts` (from Porto Montenegro's
   contractor list), not the Phase 2 directory. It replaced the About page.
 - **Port Agents** (`/port-agents`) — port agents with their contact details. A
   static list in `src/lib/portAgents.ts` (from the partner's list).
