@@ -69,7 +69,8 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
 ## Current site map (as of 2026-10-23)
 
 - **Home** (`/`) — one screen, no scrolling: a background photo
-  (`public/images/hero.webp`), the title, and a button into the Montenegro Guide.
+  (`public/images/hero.webp`), a title about finding contractors, and
+  two buttons: Contractors (main) and the Montenegro Guide.
   The footer is hidden here, and the header turns transparent over the photo.
 - **Header** (every page) — the logo, the site's three parts (a **Guide**
   dropdown, a **Services** dropdown with Contractors and Port Agents, and

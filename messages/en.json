@@ -35,9 +35,10 @@
     "invalidEmail": "Please enter a valid email address."
   },
   "Home": {
-    "heroTitle": "Everything you need to facilitate your stay in Montenegro",
-    "heroSubtitle": "Clearance, customs, duty-free fuel, insurance, and the rules of Boka Bay — in one place, kept current.",
-    "heroCta": "Read the guide"
+    "heroTitle": "Find the right people for your yacht in Montenegro",
+    "heroSubtitle": "Engine trouble, torn sails or an empty fridge? Browse local contractors in {count} trades and call them directly.",
+    "heroCta": "Find a contractor",
+    "heroGuideCta": "Read the arrival guide"
   },
   "Hub": {
     "kicker": "Bring your yacht to Montenegro",
