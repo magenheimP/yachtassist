@@ -105,8 +105,11 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   `src/lib/contractors.ts` (from Porto Montenegro's contractor list), not the Phase 2 directory. It replaced the About page.
 - **Port Agents** (`/port-agents`) — port agents with their contact details. A
   static list in `src/lib/portAgents.ts` (from the partner's list).
-- **Community** (`/community`) — a "coming soon" placeholder (noindex, out of the
-  sitemap).
+- **Community** (`/community`, noindex, out of the sitemap) — **trial version** of
+  a live chat for captains with a profile (the partner's plan: like mIRC, instead
+  of a forum): channels, messages, who's online. The conversation is invented
+  (`src/content/sampleChat.ts`) and nothing is sent. The real one needs accounts,
+  a database, a realtime service and moderation.
 - **Fuel Price** (`/fuel-price`) — the weekly retail and duty-free prices, and
   below them the **Duty-Free Fuel** guide (eligibility, documents, bunkering
   steps), an article edited in `/admin` with built-in text in
