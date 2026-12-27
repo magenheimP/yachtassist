@@ -107,7 +107,8 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   static list in `src/lib/portAgents.ts` (from the partner's list).
 - **Community** (`/community`, noindex, out of the sitemap) — **trial version** of
   a live chat for captains with a profile (the partner's plan: like mIRC, instead
-  of a forum): channels, messages, who's online. The conversation is invented
+  of a forum): who's in the room on the left, messages in the middle, rooms on
+  the right. The conversation is invented
   (`src/content/sampleChat.ts`) and nothing is sent. The real one needs accounts,
   a database, a realtime service and moderation.
 - **Fuel Price** (`/fuel-price`) — the weekly retail and duty-free prices, and

@@ -22,10 +22,11 @@ export type SampleLine =
 
 export const SAMPLE_CHAT: Record<
   ChatChannel,
-  { unread: number; lines: SampleLine[] }
+  // `unread`: new messages wait there until the room is opened.
+  { online: SampleCaptain[]; unread?: boolean; lines: SampleLine[] }
 > = {
   general: {
-    unread: 0,
+    online: ["Goran", "Ines", "Lena", "Marco", "Tom"],
     lines: [
       { day: "today" },
       {
@@ -51,7 +52,8 @@ export const SAMPLE_CHAT: Record<
     ],
   },
   bokaBay: {
-    unread: 6,
+    online: ["Goran", "Ines", "Lena", "Marco"],
+    unread: true,
     lines: [
       { day: "yesterday" },
       {
@@ -91,7 +93,8 @@ export const SAMPLE_CHAT: Record<
     ],
   },
   help: {
-    unread: 4,
+    online: ["Goran", "Ines", "Tom"],
+    unread: true,
     lines: [
       { day: "today" },
       {

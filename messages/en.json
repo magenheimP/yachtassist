@@ -386,7 +386,7 @@
     "guestText": "The chat is for captains with a profile. Signing up is free.",
     "signUp": "Sign up",
     "logIn": "Log in",
-    "channelsLabel": "Channels",
+    "channelsLabel": "Rooms",
     "channels": {
       "general": {
         "name": "#general",
@@ -401,13 +401,14 @@
         "topic": "Something broke, or you're stuck? Ask here."
       }
     },
-    "unread": "unread",
+    "unread": "new messages",
     "online": "{count} online",
+    "onlineLabel": "online",
     "you": "You",
     "me": "{name} (you)",
     "yesterday": "Yesterday",
     "today": "Today",
-    "joined": "{name} joined",
+    "joined": "{name} has joined {channel}",
     "captainOf": "Captain of {yacht}",
     "report": "Report",
     "reportTrial": "In the final version, this will tell the site's team. Nothing was sent now.",
