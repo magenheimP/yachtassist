@@ -49,6 +49,9 @@ kontraktora, nova početna. Dugmad Save i Request a quote zavise od profila.
 
 ## Šta je promijenjeno na `partner`
 
+- **Tekst o provjeri** na početnoj i na Contractors: „We call every contractor
+  ourselves…“ Važi samo ako je Miloš stvarno zvao svakoga sa liste, pa to potvrdite
+  prije pravog sajta (sadašnja lista je primjer).
 - **Početna:** novi naslov i tekst o kontraktorima, dva dugmeta (Contractors, vodič).
 - **Meni:** Guide, Services (Contractors i Port Agents), Community.
 - **Contractors:** prvo samo kategorije, pretraga više kategorija, dugme Save.
@@ -97,7 +100,6 @@ stigne ponuda.
 
 ## Još otvoreno
 
-- Tekst o Miloševoj provjeri na početnoj i na Contractors (čeka se Miloš).
 - Kad u kategoriji niko ne plaća, upit zasad ne stiže nikome. Da stigne Milošu je
   ideja za kasnije. Do tada kapetanu treba jasno reći da niko nije primio upit.
 - Ko vidi profil kapetana: samo on ili i drugi (čeka se Miloš).

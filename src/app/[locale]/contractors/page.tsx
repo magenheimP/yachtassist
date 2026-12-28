@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/PageHeader";
+import { CheckIcon } from "@/components/icons";
 import { ContractorDirectory } from "@/components/ContractorDirectory";
 import { InfoIcon } from "@/components/icons";
 
@@ -28,6 +29,10 @@ export default async function ContractorsPage({
     <div>
       <PageHeader kicker={t("kicker")} title={t("title")} intro={t("intro")} />
       <div className="mx-auto max-w-3xl px-6 py-10 sm:py-16">
+        <p className="mb-6 flex items-start gap-2.5 font-medium text-ink">
+          <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-cyan-700" />
+          {t("checkedNote")}
+        </p>
         <ContractorDirectory />
 
         <p className="mt-14 flex gap-3 rounded-2xl bg-surface-alt px-5 py-4 text-sm leading-relaxed text-ink-soft">

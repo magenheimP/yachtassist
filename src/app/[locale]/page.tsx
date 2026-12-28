@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { CheckIcon } from "@/components/icons";
 import { Link } from "@/i18n/navigation";
 import { CONTRACTOR_CATEGORIES } from "@/lib/contractors";
 import { HUB_HOME } from "@/lib/hub";
@@ -38,7 +39,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <p className="mt-6 max-w-xl text-lg text-white/70">
             {t("heroSubtitle", { count: CONTRACTOR_CATEGORIES.length })}
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
+          <p className="mt-4 flex max-w-xl items-start gap-2.5 text-white">
+            <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-cyan-300" />
+            {t("checkedNote")}
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3 sm:mt-9">
             <Link
               href="/contractors"
               className="inline-flex min-h-12 items-center gap-2 rounded-full bg-cyan-500 px-6 text-sm font-semibold text-navy-900 transition-colors hover:bg-cyan-400"
