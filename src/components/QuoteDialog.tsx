@@ -159,6 +159,7 @@ function QuoteForm({
       yacht: yacht
         ? [
             yacht.name,
+            [yacht.make, yacht.model].filter(Boolean).join(" "),
             yacht.type && types(yacht.type),
             yacht.length && `${yacht.length} m`,
           ]

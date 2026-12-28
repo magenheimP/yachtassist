@@ -135,6 +135,24 @@ export function ProfileForm({
                     setYacht(yacht.id, { name: event.target.value })
                   }
                 />
+                <TextField
+                  label={t("yacht.make")}
+                  maxLength={60}
+                  placeholder={t("form.makePlaceholder")}
+                  value={yacht.make}
+                  onChange={(event) =>
+                    setYacht(yacht.id, { make: event.target.value })
+                  }
+                />
+                <TextField
+                  label={t("yacht.model")}
+                  maxLength={60}
+                  placeholder={t("form.modelPlaceholder")}
+                  value={yacht.model}
+                  onChange={(event) =>
+                    setYacht(yacht.id, { model: event.target.value })
+                  }
+                />
                 <SelectField
                   id={`yacht-type-${yacht.id}`}
                   label={t("yacht.type")}

@@ -295,6 +295,8 @@ function YachtCard({ yacht }: { yacht: Yacht }) {
   const uses = useTranslations("Vignette.form.uses");
   const types = useTranslations("SignUp.boatTypes");
   const rows = [
+    { label: t("yacht.make"), value: yacht.make },
+    { label: t("yacht.model"), value: yacht.model },
     { label: t("yacht.type"), value: yacht.type && types(yacht.type) },
     {
       label: t("yacht.length"),

@@ -600,6 +600,8 @@
     "about": "About me",
     "yachts": "My yacht",
     "yacht": {
+      "make": "Make",
+      "model": "Model",
       "type": "Type",
       "length": "Length",
       "metres": "{length} m",
@@ -644,7 +646,9 @@
       "save": "Save profile",
       "cancel": "Cancel",
       "saveError": "This couldn't be saved in your browser. Try removing a photo.",
-      "addPhotos": "{count, plural, one {Add a photo} other {Add photos (up to #)}}"
+      "addPhotos": "{count, plural, one {Add a photo} other {Add photos (up to #)}}",
+      "makePlaceholder": "e.g. Beneteau",
+      "modelPlaceholder": "e.g. Oceanis 46.1"
     },
     "quoteRequests": "My quote requests"
   },

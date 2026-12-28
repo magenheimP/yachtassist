@@ -21,6 +21,8 @@ import type { VignetteUse } from "@/lib/vignette";
 export type Yacht = {
   id: string;
   name: string;
+  make: string;
+  model: string;
   type: BoatType | "";
   length: string;
   flag: string;
@@ -73,6 +75,8 @@ export function newYacht(): Yacht {
   return {
     id: crypto.randomUUID(),
     name: "",
+    make: "",
+    model: "",
     type: "",
     length: "",
     flag: "",
@@ -91,8 +95,12 @@ export function newProfile(details: Partial<Profile> = {}): Profile {
     experience: "",
     languages: "",
     photo: "",
-    yachts: [],
     ...details,
+    // Yachts saved before make and model existed don't have them.
+    yachts: (details.yachts ?? []).map((yacht) => ({
+      ...newYacht(),
+      ...yacht,
+    })),
   };
 }
 
