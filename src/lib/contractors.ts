@@ -1,4 +1,5 @@
-// The Contractors page: local contractors grouped by category. Built from the
+// The Contractors page (whoever works on the boat) and the Supplies & Shore
+// Services page (what you buy or need ashore), both grouped by category. Built from the
 // Porto Montenegro contractor list (October 2026), with its catch-all "Small
 // work" section split into real trades and duplicate entries merged into one
 // contractor listed under several categories.
@@ -8,9 +9,10 @@
 // stay here; a description of what they do (if any) goes under
 // Contractors.items.<key> in the messages. Write phones as "+382 69 123 456".
 //
-// To add a category: add its key to CONTRACTOR_CATEGORIES (in page order) and
+// To add a category: add its key to WORK_CATEGORIES (Contractors) or
+// SUPPLY_CATEGORIES (Supplies & Shore Services), in page order, and
 // a title and description under Contractors.categories.<key>.
-export const CONTRACTOR_CATEGORIES = [
+export const WORK_CATEGORIES = [
   "engines",
   "electrical",
   "airConditioning",
@@ -21,12 +23,22 @@ export const CONTRACTOR_CATEGORIES = [
   "cranes",
   "surveyors",
   "safety",
+  "cleaning",
+  "guardinage",
+] as const;
+
+// Supplies & Shore Services.
+export const SUPPLY_CATEGORIES = [
   "chandlery",
   "provisioning",
   "gasWaste",
-  "cleaning",
-  "guardinage",
+  "laundry",
   "florists",
+] as const;
+
+export const CONTRACTOR_CATEGORIES = [
+  ...WORK_CATEGORIES,
+  ...SUPPLY_CATEGORIES,
 ] as const;
 
 export type ContractorCategory = (typeof CONTRACTOR_CATEGORIES)[number];
@@ -401,21 +413,21 @@ export const CONTRACTORS: Contractor[] = [
   {
     key: "polarClean",
     name: "Polar Clean",
-    categories: ["cleaning"],
+    categories: ["laundry"],
     phones: ["+382 69 146 146", "+382 69 146 004"],
     emails: ["polardryclean@t-com.me"],
   },
   {
     key: "maxClean",
     name: "Max Clean",
-    categories: ["cleaning"],
+    categories: ["laundry"],
     phones: ["+382 69 211 522"],
     emails: ["cistiona.podgorica@gmail.com"],
   },
   {
     key: "adriaticaWash",
     name: "Adriatica Wash",
-    categories: ["cleaning"],
+    categories: ["laundry"],
     phones: ["+382 67 635 207"],
     emails: ["adriaticavs@gmail.com"],
   },

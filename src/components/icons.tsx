@@ -305,6 +305,24 @@ export function PackageIcon({ className }: IconProps) {
   );
 }
 
+export function BagIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M5.5 8h13l1 11.2a1.7 1.7 0 0 1-1.7 1.8H6.2a1.7 1.7 0 0 1-1.7-1.8Z" />
+      <path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4" />
+    </svg>
+  );
+}
+
 export function DepartIcon({ className }: IconProps) {
   return (
     <svg

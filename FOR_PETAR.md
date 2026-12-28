@@ -64,6 +64,9 @@ kontraktora, nova početna. Dugmad Save i Request a quote zavise od profila.
   `sitemap.ts`. Na njoj piše da je besplatno do kraja 2027.
 - **Novo: Emergency Numbers** (`/emergency`, u vodiču, u meniju i u dnu sajta). Brojevi
   i izvori su u `src/lib/emergencyNumbers.ts`. Ovo je prava stranica, nije probna.
+- **Novo: Supplies & Shore Services** (`/supplies`, u meniju pod Services). Contractors
+  su samo oni koji rade na brodu; oprema, namirnice, gas, veš i cvijeće su ovdje.
+  „Cleaning & Laundry“ je podijeljeno na dvije kategorije.
 - **Contractors:** uklonjene kategorije Medical & Dental i Vet, sa svim firmama u njima.
 - **Tekst o provjeri** na početnoj, Contractors i Port Agents: šta znači Verified.
   Firme sa sadašnje liste (primjer) nemaju tu oznaku.

@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { CheckIcon } from "@/components/icons";
 import { ContractorDirectory } from "@/components/ContractorDirectory";
 import { InfoIcon } from "@/components/icons";
+import { WORK_CATEGORIES } from "@/lib/contractors";
 
 export async function generateMetadata({
   params,
@@ -33,7 +34,22 @@ export default async function ContractorsPage({
           <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-cyan-700" />
           {t("checkedNote")}
         </p>
-        <ContractorDirectory />
+        <ContractorDirectory
+          categories={WORK_CATEGORIES}
+          searchPlaceholder={t("search.placeholder")}
+        />
+        <p className="mt-6 text-ink-soft">
+          {t.rich("seeSupplies", {
+            link: (chunks) => (
+              <Link
+                href="/supplies"
+                className="font-medium text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+              >
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
 
         <p className="mt-14 flex gap-3 rounded-2xl bg-surface-alt px-5 py-4 text-sm leading-relaxed text-ink-soft">
           <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-cyan-600" />

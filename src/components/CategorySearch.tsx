@@ -20,7 +20,9 @@ export function CategorySearch<T extends string>({
   options,
   selected,
   onChange,
+  placeholder,
 }: {
+  placeholder: string;
   options: CategorySearchOption<T>[];
   selected: T[];
   onChange: (selected: T[]) => void;
@@ -101,7 +103,7 @@ export function CategorySearch<T extends string>({
               : undefined
           }
           autoComplete="off"
-          placeholder={t("placeholder")}
+          placeholder={placeholder}
           value={query}
           onClick={() => setOpen(true)}
           onChange={(event) => {

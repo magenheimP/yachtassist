@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import {
-  CONTRACTOR_CATEGORIES,
   contractorsIn,
   type Contractor,
   type ContractorCategory,
@@ -25,6 +24,7 @@ import { useProfilePreview } from "@/lib/profilePreview";
 const contactLink =
   "inline-flex min-w-0 items-start gap-2 text-cyan-700 wrap-anywhere hover:text-cyan-600";
 
+// The list on Contractors and on Supplies & Shore Services.
 // Only the categories show at first; tapping one opens its contractors right
 // below it. Native <details>, so every contractor is still in the
 // server-rendered HTML for search engines, and it works without JavaScript.
@@ -32,7 +32,13 @@ const contactLink =
 // "Request a quote" next to each category sends the job to its paying
 // contractors. The contractor who signed up in this browser is listed too
 // (trial version, src/lib/profilePreview.ts).
-export function ContractorDirectory() {
+export function ContractorDirectory({
+  categories,
+  searchPlaceholder,
+}: {
+  categories: readonly ContractorCategory[];
+  searchPlaceholder: string;
+}) {
   const t = useTranslations("Contractors");
   const quotes = useTranslations("Quotes");
   const [quoteFor, setQuoteFor] = useState<ContractorCategory | null>(null);
@@ -45,14 +51,15 @@ export function ContractorDirectory() {
 
   const filtering = selected.length > 0;
   const shown = filtering
-    ? CONTRACTOR_CATEGORIES.filter((category) => selected.includes(category))
-    : CONTRACTOR_CATEGORIES;
+    ? categories.filter((category) => selected.includes(category))
+    : categories;
 
   return (
     <div className="space-y-3">
       <div className="mb-6">
         <CategorySearch
-          options={CONTRACTOR_CATEGORIES.map((category) => ({
+          placeholder={searchPlaceholder}
+          options={categories.map((category) => ({
             value: category,
             label: t(`categories.${category}.title`),
             description: t(`categories.${category}.description`),
