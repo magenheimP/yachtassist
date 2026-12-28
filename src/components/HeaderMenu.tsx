@@ -7,7 +7,7 @@ import { SoonPill } from "@/components/HubTabs";
 import { useHeaderMenuItems, type HeaderMenuKey } from "@/lib/headerMenus";
 import { ChevronDownIcon } from "@/components/icons";
 
-// One of the header's dropdowns (Guide, Services), from lg up; below that,
+// One of the header's dropdowns (Guide, Services, Community), from lg up; below that,
 // MobileMenu lists the same items. Click to open; closes on outside click,
 // Escape, focus leaving, or picking an item.
 export function HeaderMenu({

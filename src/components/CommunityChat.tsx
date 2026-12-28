@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { CommunityGuest } from "@/components/CommunityGuest";
 import { ChevronDownIcon, InfoIcon } from "@/components/icons";
 import {
   CHAT_CHANNELS,
@@ -13,63 +13,27 @@ import {
 } from "@/content/sampleChat";
 import { useProfilePreview, type Profile } from "@/lib/profilePreview";
 
-// The Community page's chat, with mIRC's layout in the site's own style: who's in the room on the left,
+// The Community's live chat, with mIRC's layout in the site's own style: who's in the room on the left,
 // the conversation in the middle, rooms on the right. On
 // phones the rooms are tabs on top and the people open from a button. Trial version: the conversation is invented
 // (src/content/sampleChat.ts), and what you write stays on the page until you
 // leave it. Only for captains with a (trial) profile; others see what it is.
 export function CommunityChat() {
+  const t = useTranslations("Community");
   const preview = useProfilePreview();
   if (!preview) return <div className="min-h-[34rem]" />;
   return preview.profile ? (
     <Chat profile={preview.profile} />
   ) : (
-    <Guest canSignUp={!preview.business} />
-  );
-}
-
-function Guest({ canSignUp }: { canSignUp: boolean }) {
-  const t = useTranslations("Community");
-  return (
-    <div>
-      <div className="rounded-2xl border border-border-soft bg-surface-alt p-6 sm:p-8">
-        <h2 className="text-2xl font-medium tracking-tight text-ink">
-          {t("guestTitle")}
-        </h2>
-        <p className="mt-2 leading-relaxed text-ink-soft">{t("guestText")}</p>
-        {canSignUp && (
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Link
-              href="/sign-up"
-              className="inline-flex min-h-12 items-center rounded-full bg-cyan-700 px-7 font-semibold text-white transition-colors hover:bg-cyan-800"
-            >
-              {t("signUp")}
-            </Link>
-            <Link
-              href="/log-in"
-              className="font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
-            >
-              {t("logIn")}
-            </Link>
-          </div>
-        )}
-      </div>
-      <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-        {CHAT_CHANNELS.map((channel) => (
-          <li
-            key={channel}
-            className="rounded-2xl border border-border-soft bg-white p-5"
-          >
-            <p className="font-semibold text-ink">
-              {t(`channels.${channel}.name`)}
-            </p>
-            <p className="mt-1 text-sm leading-relaxed text-ink-soft">
-              {t(`channels.${channel}.topic`)}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <CommunityGuest
+      title={t("guestTitle")}
+      text={t("guestText")}
+      canSignUp={!preview.business}
+      topics={CHAT_CHANNELS.map((channel) => ({
+        name: t(`channels.${channel}.name`),
+        text: t(`channels.${channel}.topic`),
+      }))}
+    />
   );
 }
 

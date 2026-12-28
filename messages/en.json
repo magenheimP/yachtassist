@@ -23,7 +23,11 @@
     "supplies": "Supplies & Shore Services",
     "suppliesDescription": "Parts, gas, laundry and flowers.",
     "transfers": "Transfers",
-    "transfersDescription": "Taxi, private transfers and rent a car."
+    "transfersDescription": "Taxi, private transfers and rent a car.",
+    "forum": "Forum",
+    "forumDescription": "Ask a question and read the answers any time.",
+    "chat": "Live Chat",
+    "chatDescription": "Talk to captains who are online now."
   },
   "Footer": {
     "tagline": "Independent yachting information for Montenegro.",
@@ -446,7 +450,7 @@
   },
   "Community": {
     "title": "Community",
-    "intro": "A live chat for captains in Montenegro.",
+    "intro": "Talk to other captains in Montenegro. Pick how.",
     "trialNote": "This is a trial version. The captains and messages here are made up, and nobody else sees what you write.",
     "guestTitle": "Talk to other captains",
     "guestText": "The chat is for captains with a profile. Signing up is free.",
@@ -481,7 +485,53 @@
     "close": "Close",
     "messageLabel": "Your message",
     "messagePlaceholder": "Write a message",
-    "send": "Send"
+    "send": "Send",
+    "chat": {
+      "title": "Live Chat",
+      "intro": "Talk to captains in Montenegro who are online now."
+    },
+    "forum": {
+      "title": "Forum",
+      "intro": "Ask a question, read the answers any time, and help others.",
+      "trialNote": "This is a trial version. The captains and posts here are made up, and nobody else sees what you write. It disappears when you leave the page.",
+      "guestTitle": "Ask other captains",
+      "guestText": "The forum is for captains with a profile. Signing up is free.",
+      "all": "All",
+      "newTopic": "New topic",
+      "empty": "Nothing here yet. Start the first topic.",
+      "replies": "{count, plural, =0 {no replies} one {# reply} other {# replies}}",
+      "ago": "{days, plural, =0 {today} one {yesterday} other {# days ago}}",
+      "lastPost": "last post by {name}, {days, plural, =0 {today} one {yesterday} other {# days ago}}",
+      "you": "You",
+      "back": "All topics",
+      "reply": "Your reply",
+      "postReply": "Post reply",
+      "reportName": "Report {name}'s post",
+      "topicTitle": "Title",
+      "topicTitlePlaceholder": "Your question in one line",
+      "section": "Section",
+      "topicText": "Your post",
+      "postTopic": "Post topic",
+      "cancel": "Cancel",
+      "sections": {
+        "sailing": {
+          "name": "Sailing & Anchorages",
+          "text": "Routes, weather, berths and places to stop."
+        },
+        "boat": {
+          "name": "Boat & Repairs",
+          "text": "Something broke, or needs looking after."
+        },
+        "paperwork": {
+          "name": "Paperwork",
+          "text": "Clearance, the vignette, customs and fuel."
+        },
+        "crew": {
+          "name": "Crew",
+          "text": "Finding crew, or a place on board."
+        }
+      }
+    }
   },
   "PortAgents": {
     "kicker": "Clearance, paperwork & provisioning",

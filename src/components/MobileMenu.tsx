@@ -14,7 +14,7 @@ import { ChevronDownIcon, CloseIcon, MenuIcon } from "@/components/icons";
 
 // Header navigation below lg (phones, tablets): a menu button that opens a
 // panel under the header with the same top-level items as the desktop header.
-// Guide and Services expand in place, one at a time (collapsed each time the
+// They expand in place, one at a time (collapsed each time the
 // menu opens). Closes on picking a link, Escape, focus leaving, or tapping
 // outside. The panel positions against the sticky header (HeaderShell) and
 // scrolls if it's taller than the screen.
@@ -129,16 +129,6 @@ export function MobileMenu() {
                 </li>
               );
             })}
-            <li>
-              <Link
-                href="/community"
-                aria-current={pathname === "/community" ? "page" : undefined}
-                onClick={() => setOpen(false)}
-                className={item(pathname === "/community")}
-              >
-                {nav("community")}
-              </Link>
-            </li>
           </ul>
           <AccountLink placement="menu" onClick={() => setOpen(false)} />
         </div>

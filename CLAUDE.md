@@ -77,7 +77,7 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   The footer is hidden here, and the header turns transparent over the photo.
 - **Header** (every page) — the logo, the site's three parts (a **Guide**
   dropdown, a **Services** dropdown with Contractors, Supplies, Transfers and Port Agents, and
-  Community; see `src/lib/headerMenus.ts`), and an always-visible **fuel price badge**
+  a **Community** dropdown with Forum and Live Chat; see `src/lib/headerMenus.ts`), and an always-visible **fuel price badge**
   (retail and duty-free) with a **Sign up** button next to it (in the menu on
   phones). Contact is in the footer only. Below `lg` (phones, tablets)
   the links move into a menu button (`MobileMenu`) so the header stays
@@ -121,12 +121,15 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   (`TRANSFER_CATEGORIES`, same list as Contractors). No companies yet.
 - **Port Agents** (`/port-agents`) — port agents with their contact details. A
   static list in `src/lib/portAgents.ts` (from the partner's list).
-- **Community** (`/community`, noindex, out of the sitemap) — **trial version** of
-  a live chat for captains with a profile (the partner's plan: like mIRC, instead
-  of a forum): who's in the room on the left, messages in the middle, rooms on
-  the right. The conversation is invented
-  (`src/content/sampleChat.ts`) and nothing is sent. The real one needs accounts,
-  a database, a realtime service and moderation.
+- **Community** (noindex, out of the sitemap) — a header dropdown with two parts,
+  both **trial versions** for captains with a profile (`/community` itself offers
+  the same choice). Everything in them is invented and nothing is sent; the real
+  ones need accounts, a database and moderation.
+  - **Forum** (`/community/forum`) — topics in four sections, with replies
+    (`CommunityForum`, `src/content/sampleForum.ts`).
+  - **Live Chat** (`/community/chat`) — like mIRC: who's in the room on the left,
+    messages in the middle, rooms on the right (`src/content/sampleChat.ts`). The
+    real one also needs a realtime service.
 - **Fuel Price** (`/fuel-price`) — the weekly retail and duty-free prices, and
   below them the **Duty-Free Fuel** guide (eligibility, documents, bunkering
   steps), an article edited in `/admin` with built-in text in
@@ -202,7 +205,7 @@ payment retries needed. A provider is *visible* if a simple derived rule holds (
 > only; the listing does **not** disappear. The partner can take anyone off the
 > site. **Until the end of 2027 everyone gets everything for free**, so there are no
 > prices or payments yet. This replaces the visibility rule in §6 too. The third
-> part is a live chat, not a forum.
+> part has both a forum and a live chat.
 
 ---
 

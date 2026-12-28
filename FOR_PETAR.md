@@ -19,6 +19,7 @@ posjetioca (localStorage), bez servera:
 | Profil contractora i agenta, odobravanje, „plaćeno“ | pravila u `src/lib/business.ts`, `BusinessDashboard.tsx`, `BusinessForm.tsx`, `BusinessCard.tsx` |
 | Request a quote (upit kapetana i ponuda) | `QuoteDialog.tsx`, `QuoteRequestCard.tsx`, čuvanje u `profilePreview.ts` |
 | Milošev kontrolni panel (`/control`), izmišljeni brojevi | `ControlPanel.tsx`, `PanelCharts.tsx`, `src/content/samplePanel.ts` |
+| Forum | `CommunityForum.tsx`, izmišljene teme u `src/content/sampleForum.ts` |
 | Live chat | `src/components/CommunityChat.tsx`, izmišljene poruke u `src/content/sampleChat.ts` |
 
 Polje za lozinku je lažno (`PasswordField.tsx`): ne čita se, ne šalje i ne čuva.
@@ -36,7 +37,8 @@ kontraktora, nova početna. Dugmad Save i Request a quote zavise od profila.
    - Zatim zamijeni `src/lib/profilePreview.ts` pravim podacima.
 2. **Baza za `partner`.** Provjeri da li `partner` i `main` koriste istu bazu. Ako
    koriste, probne prijave idu među prave, pa napravi posebnu.
-3. **Pravi live chat** umjesto foruma iz plana. Miloš želi raspored kao mIRC: ljudi
+3. **Pravi forum i live chat** (Community u meniju nudi oba). Forum: teme u četiri
+   grupe i odgovori; treba baza, prijava (Report) i brisanje spama. Chat: Miloš želi raspored kao mIRC: ljudi
    u sobi lijevo, razgovor u sredini, sobe desno. Samo za kapetane sa nalogom.
    Treba servis za poruke uživo, čuvanje poruka, prijava (Report) i brisanje spama.
 4. **Verifikacija u adminu.** Miloš treba da vidi ko čeka provjeru, sa telefonom, i
@@ -81,13 +83,13 @@ kontraktora, nova početna. Dugmad Save i Request a quote zavise od profila.
 - **Sign up:** dugme pored cijene goriva; izbor kapetan ili contractor. Ništa se više
   ne upisuje u `NewsletterSignup`; `/api/signup` je obrisan.
 - **Novo, probno:** Log in, profil kapetana, profil contractora i agenta, Request a
-  quote, live chat.
+  quote, forum, live chat.
 
 Admin, baza (`prisma/`), cijene vinjete i takse i zakoni nisu dirani.
 
 ## Dogovoreno sa Milošem
 
-- Sajt ima tri dijela: informacije, usluge i community (live chat).
+- Sajt ima tri dijela: informacije, usluge i community (forum i live chat).
 - Miloš lično provjerava svakoga ko dobije Verified. Iz opisa sajta je izbačeno
   „verified“, jer sada na sajtu mogu biti i neprovjereni.
 - Redizajn sa žutom bojom je odbijen. Ostaje sadašnji izgled.

@@ -1,10 +1,16 @@
 import { useTranslations } from "next-intl";
-import { BagIcon, CarIcon, UsersIcon, WrenchIcon } from "@/components/icons";
+import {
+  BagIcon,
+  CarIcon,
+  ChatIcon,
+  ForumIcon,
+  UsersIcon,
+  WrenchIcon,
+} from "@/components/icons";
 import { HUB_SECTIONS } from "@/lib/hub";
 
-// The header's two dropdowns, Guide and Services. Community is a plain link
-// next to them. Used by HeaderMenu (desktop) and MobileMenu (phones, tablets).
-export const HEADER_MENUS = ["guide", "services"] as const;
+// The header's dropdowns, one for each part of the site. Used by HeaderMenu (desktop) and MobileMenu (phones, tablets).
+export const HEADER_MENUS = ["guide", "services", "community"] as const;
 export type HeaderMenuKey = (typeof HEADER_MENUS)[number];
 
 type HeaderMenuItem = {
@@ -50,6 +56,20 @@ export function useHeaderMenuItems(): Record<HeaderMenuKey, HeaderMenuItem[]> {
         icon: UsersIcon,
         label: nav("portAgents"),
         description: nav("portAgentsDescription"),
+      },
+    ],
+    community: [
+      {
+        href: "/community/forum",
+        icon: ForumIcon,
+        label: nav("forum"),
+        description: nav("forumDescription"),
+      },
+      {
+        href: "/community/chat",
+        icon: ChatIcon,
+        label: nav("chat"),
+        description: nav("chatDescription"),
       },
     ],
   };
