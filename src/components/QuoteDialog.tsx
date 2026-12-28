@@ -30,7 +30,7 @@ export function useQuoteCategoryName() {
 }
 
 // "Request a quote": the captain describes the job once, and it goes to every
-// paying contractor in the category. Render it while open; it's modal.
+// contractor in the category who gets requests, or only the Verified ones. Render it while open; it's modal.
 export function QuoteDialog({
   category,
   onClose,
@@ -134,6 +134,7 @@ function QuoteForm({
   const [place, setPlace] = useState("");
   const [time, setTime] = useState<QuoteTime>("asap");
   const [photos, setPhotos] = useState<string[]>([]);
+  const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [failed, setFailed] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -145,6 +146,7 @@ function QuoteForm({
       place: place.trim(),
       time,
       photos,
+      verifiedOnly,
       yacht: yacht
         ? [
             yacht.name,
@@ -226,6 +228,20 @@ function QuoteForm({
           />
         )}
       </div>
+      <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-border-soft p-4">
+        <input
+          type="checkbox"
+          checked={verifiedOnly}
+          onChange={(event) => setVerifiedOnly(event.target.checked)}
+          className="mt-0.5 h-5 w-5 shrink-0 accent-cyan-700"
+        />
+        <span>
+          <span className="font-semibold text-ink">{t("verifiedOnly")}</span>
+          <span className="mt-0.5 block text-sm leading-relaxed text-ink-soft">
+            {t("verifiedOnlyNote")}
+          </span>
+        </span>
+      </label>
       <p className="text-sm leading-relaxed text-ink-soft">{t("shareNote")}</p>
       {failed && (
         <p role="alert" className="text-sm font-medium text-red-700">

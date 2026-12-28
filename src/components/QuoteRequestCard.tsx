@@ -59,7 +59,12 @@ export function QuoteRequestCard({
         </ul>
       )}
       <p className="mt-3 text-sm text-ink-soft">
-        {[request.yacht, request.place, t(`times.${request.time}`)]
+        {[
+          request.yacht,
+          request.place,
+          t(`times.${request.time}`),
+          request.verifiedOnly && t("onlyVerified"),
+        ]
           .filter(Boolean)
           .join(" · ")}
       </p>

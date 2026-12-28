@@ -619,7 +619,8 @@
       }
     },
     "isVerified": "You're Verified: captains see the mark next to your name.",
-    "notVerified": "You're not Verified yet. We'll call you to check who you are and what you do, and then captains see the mark next to your name."
+    "notVerified": "You're not Verified yet. We'll call you to check who you are and what you do, and then captains see the mark next to your name.",
+    "missedMark": "{count, plural, one {You missed # request that went to Verified businesses only.} other {You missed # requests that went to Verified businesses only.}} We'll call you to check who you are, and then you get those too."
   },
   "Quotes": {
     "button": "Request a quote",
@@ -646,7 +647,7 @@
     "error": "This couldn't be saved in your browser. Try removing a photo.",
     "sent": "Your request is sent. Offers show up on your profile.",
     "trialReceived": "Trial version: {name}, the business in this browser, received it.",
-    "trialNobody": "Trial version: there's no business for this category in this browser that gets requests, so nobody received it.",
+    "trialNobody": "Trial version: no business in this browser gets this request, so nobody received it.",
     "seeRequests": "See my requests",
     "signUpText": "Sign up as a captain to describe the job once and get offers from contractors.",
     "captainsOnly": "Only captains can request quotes.",
@@ -660,7 +661,10 @@
     "price": "Your price",
     "pricePlaceholder": "e.g. €350, or €60 per hour",
     "offerText": "Message to the captain (optional)",
-    "sendOffer": "Send offer"
+    "sendOffer": "Send offer",
+    "verifiedOnly": "Send only to Verified businesses",
+    "verifiedOnlyNote": "We called them and checked who they are and what they do. You may get fewer offers.",
+    "onlyVerified": "Verified businesses only"
   },
   "ForBusinesses": {
     "kicker": "For contractors and port agents",
@@ -681,7 +685,7 @@
       },
       "verified": {
         "title": "A Verified mark",
-        "text": "We call you and check who you are and what you do. The mark next to your name shows captains we did."
+        "text": "We call you and check who you are and what you do. Captains see the mark, and some send requests only to Verified businesses."
       },
       "contact": {
         "title": "Direct contact",

@@ -6,6 +6,7 @@ import type { ContractorCategory } from "@/lib/contractors";
 // - Verified is a mark only: the partner has called and checked them.
 // - Quote requests and the full profile are for those who pay, verified or not.
 //   Everyone else is listed with name and contact only.
+// - A captain can send a request to Verified businesses only.
 // - Until the end of 2027 the site is free, so everyone gets all of it.
 // - The partner can take anyone off the site (`hidden`).
 
@@ -61,6 +62,8 @@ export type QuoteRequest = {
   time: QuoteTime;
   photos: string[];
   yacht: string;
+  // The captain wants it to go to Verified businesses only.
+  verifiedOnly?: boolean;
   captain: { name: string; email: string; phone: string };
   // Whether a business with a full listing in the category was there to receive it.
   delivered: boolean;

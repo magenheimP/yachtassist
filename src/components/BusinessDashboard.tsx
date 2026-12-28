@@ -71,9 +71,14 @@ export function BusinessDashboard({
   }
 
   const received = requests.filter((request) => request.delivered);
-  const missed = requests.filter(
+  const undelivered = requests.filter(
     (request) => !request.delivered && isInCategory(business, request.category),
-  ).length;
+  );
+  // Only the mark was missing, or only the subscription.
+  const missedMark = verified
+    ? 0
+    : undelivered.filter((request) => request.verifiedOnly).length;
+  const missed = undelivered.length - missedMark;
 
   return (
     <div className="mx-auto w-full max-w-4xl space-y-12 px-6 py-10 sm:py-14">
@@ -152,6 +157,11 @@ export function BusinessDashboard({
               {missed > 0
                 ? t("missed", { count: missed })
                 : t("requestsLocked")}
+            </p>
+          )}
+          {full && missedMark > 0 && (
+            <p className="mt-3 leading-relaxed text-ink">
+              {t("missedMark", { count: missedMark })}
             </p>
           )}
           {full && received.length === 0 && (

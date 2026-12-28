@@ -287,7 +287,8 @@ export function deleteBusiness() {
   return write({ ...read(), business: null, session: null });
 }
 
-// Reaches only businesses with a full listing in the category. Returns
+// Reaches only businesses with a full listing in the category, and only Verified
+// ones if the captain asked for that. Returns
 // the name of the one that got it (null: nobody), or false if it wasn't saved.
 export function sendQuoteRequest(
   request: Omit<QuoteRequest, "id" | "sentAt" | "delivered" | "offer"> & {
@@ -299,7 +300,8 @@ export function sendQuoteRequest(
   const receiver =
     business &&
     hasFullListing(business) &&
-    isInCategory(business, request.category)
+    isInCategory(business, request.category) &&
+    (business.verified || !request.verifiedOnly)
       ? business
       : null;
   const ok = write({

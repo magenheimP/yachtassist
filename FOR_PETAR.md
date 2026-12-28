@@ -114,8 +114,10 @@ from 2028“ na profilu firme pokazuje kako će tada raditi (`hasFullListing` u
 2. Kapetan sa nalogom opiše problem, gdje je i kad mu treba, i doda slike.
 3. Do kraja 2027. upit stiže svima u toj kategoriji. Od 2028. **samo onima
    koji plaćaju**; ko ne plaća, vidi samo koliko je upita propustio.
-4. Upiti **ne idu Milošu** (odluka 28.12.2026).
-5. Contractor pošalje ponudu (cijena i poruka), a kapetan je vidi na svom profilu.
+4. Kapetan može da označi „Send only to Verified businesses“. Tada upit stiže samo
+   firmama sa oznakom Verified, a neprovjerena vidi koliko je takvih propustila.
+5. Upiti **ne idu Milošu** (odluka 28.12.2026).
+6. Contractor pošalje ponudu (cijena i poruka), a kapetan je vidi na svom profilu.
 
 Za bazu: jedan upit ide na više firmi i može da dobije više ponuda (u probnoj
 verziji samo jednu). Firma treba da dobije email kad stigne upit, a kapetan kad

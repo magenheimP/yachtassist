@@ -144,8 +144,8 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   admin login before it shows real data.
 - **Request a quote** — **trial version**: a button next to each contractor
   category and on Port Agents. A captain describes the job with photos; it reaches
-  the businesses in that category (from 2028 only paid ones), who answer with
-  an offer.
+  the businesses in that category (from 2028 only paid ones), or only the Verified
+  ones if the captain picks that. They answer with an offer.
 - **Contact**.
 - **Admin** (`/admin`, password) — fuel price, Entering Montenegro, Clearance IN,
   Delivery of Goods, Clearance OUT and Duty-Free Fuel.
