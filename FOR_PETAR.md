@@ -16,7 +16,7 @@ posjetioca (localStorage), bez servera:
 |---|---|
 | Prijava kapetana, Log in, Log out | `src/components/SignUpForm.tsx`, `LogInForm.tsx` |
 | Profil kapetana, brodovi, slike, sačuvani kontraktori | `src/lib/profilePreview.ts` (sve čuvanje je ovdje), `ProfileView.tsx`, `ProfileForm.tsx` |
-| Profil contractora i agenta, odobravanje, „plaćeno“ | pravila u `src/lib/business.ts`, `BusinessDashboard.tsx`, `BusinessForm.tsx`, `BusinessCard.tsx` |
+| Profil contractora i agenta, oznaka Verified, „plaćeno“ | pravila u `src/lib/business.ts`, `BusinessDashboard.tsx`, `BusinessForm.tsx`, `BusinessCard.tsx` |
 | Request a quote (upit kapetana i ponuda) | `QuoteDialog.tsx`, `QuoteRequestCard.tsx`, čuvanje u `profilePreview.ts` |
 | Milošev kontrolni panel (`/control`), izmišljeni brojevi | `ControlPanel.tsx`, `PanelCharts.tsx`, `src/content/samplePanel.ts` |
 | Forum | `CommunityForum.tsx`, izmišljene teme u `src/content/sampleForum.ts` |
@@ -24,40 +24,86 @@ posjetioca (localStorage), bez servera:
 
 Polje za lozinku je lažno (`PasswordField.tsx`): ne čita se, ne šalje i ne čuva.
 
-Ostalo je pravo i može na `dev` kad pregledaš: meni, kategorije i pretraga
-kontraktora, nova početna. Dugmad Save i Request a quote zavise od profila.
+Ostalo je pravo i može na `dev` kad pregledaš: Emergency Numbers, Supplies, meni,
+kategorije i pretraga, nova početna. Dugmad Save i Request a quote, kao i Community u
+meniju, zavise od naloga, pa ih do tada sakrij na pravom sajtu.
 
 ## Šta treba da uradiš
 
-1. **Pravi nalozi** (email i lozinka) za kapetane i contractore. To je Phase 2.
+Redom: prvo A, jer sve ostalo zavisi od naloga. „Gotovo“ znači kad to radi.
+
+### A. Temelj
+
+1. **Lock fajl.** `npm ci` pada (Node 22): u `package-lock.json` fale
+   `@emnapi/runtime` i `@emnapi/core`. Pokreni `npm install` i commituj ga.
+2. **Dvije baze.** Provjeri da li `partner` i `main` koriste istu. Ako koriste, napravi
+   posebnu za `partner`, da probne prijave ne idu među prave.
+3. **Pravi nalozi** (email i lozinka), sa ulogama: kapetan, firma, admin.
    - Odluči: Clerk ili Auth.js. Clerk već ima reset lozinke i potvrdu emaila; za
-     Auth.js treba i servis za slanje emailova. Provjeri cijenu i uslove.
-   - Tabele: korisnik sa ulogom, brodovi, sačuvani kontraktori, slike (treba i
-     mjesto za čuvanje slika).
-   - Zatim zamijeni `src/lib/profilePreview.ts` pravim podacima.
-2. **Baza za `partner`.** Provjeri da li `partner` i `main` koriste istu bazu. Ako
-   koriste, probne prijave idu među prave, pa napravi posebnu.
-3. **Pravi forum i live chat** (Community u meniju nudi oba). Forum: teme u četiri
-   grupe i odgovori; treba baza, prijava (Report) i brisanje spama. Chat: Miloš želi raspored kao mIRC: ljudi
-   u sobi lijevo, razgovor u sredini, sobe desno. Samo za kapetane sa nalogom.
-   Treba servis za poruke uživo, čuvanje poruka, prijava (Report) i brisanje spama.
-4. **Verifikacija u adminu.** Miloš treba da vidi ko čeka provjeru, sa telefonom, i
-   da klikne Verified ili skine firmu sa sajta. Isto tu označava uplatu i do kad
-   važi. Probna dugmad („Trial controls“) na profilu contractora se tada brišu.
-   Pošto se svako vidi odmah, treba i potvrda emaila i zaštita od lažnih prijava.
-   Probni izgled je na `/control`. Prebaci ga **iza admin prijave** prije nego što
-   dobije prave podatke: sada ga može otvoriti svako ko zna adresu, a u njemu su
-   samo izmišljeni podaci. Za prave brojeve treba:
-   - statistika posjeta (npr. Plausible, Umami ili Vercel Web Analytics): posjetioci
-     po sedmici, najgledanije stranice i odakle dolaze;
-   - datum prijave i zadnje posjete za svaki nalog;
-   - broj upita i ponuda po kategoriji. Tekst upita Miloš ne vidi, samo brojeve.
-   - Dogovorite da li firma dobija email kad je Miloš skine sa sajta.
-5. **Obavještenje o privatnosti**, jer skupljamo emailove.
-6. **Kontakt email.** Provjeri da je `NEXT_PUBLIC_CONTACT_EMAIL` podešen na Vercelu.
-   Ako nije, stranica Contact prikazuje `hello@example.com`.
-7. **`npm ci` pada** kod Claude-a (Node 22): u `package-lock.json` fale
-   `@emnapi/runtime` i `@emnapi/core`. Pokreni `npm install` i commituj lock fajl.
+     Auth.js treba i servis za emailove. Provjeri cijenu i uslove.
+   - Potvrda emaila je obavezna i treba zaštita od lažnih prijava, jer je firma na
+     sajtu čim objavi profil.
+   - `PasswordField.tsx` je sada lažno polje, a Log in traži samo email.
+   - Gotovo: neko se prijavi na telefonu i vidi isti nalog na računaru.
+4. **Slike.** Treba mjesto za čuvanje (npr. Vercel Blob): slike kapetana i brodova,
+   logo, do 6 slika radova po firmi i do 3 po upitu. Sada su u pregledaču.
+5. **Slanje emailova** (npr. Resend): potvrda naloga, reset lozinke, novi upit firmi,
+   nova ponuda kapetanu.
+
+### B. Profili, firme i upiti
+
+6. **Tabele u bazi** (sada postoje samo `Article`, `FuelPrice`, `NewsletterSignup`):
+   korisnik, kapetan, brod, firma (sa kategorijama i mjestima), sačuvane firme, upit,
+   kome je upit stigao, ponuda. Polja su već opisana kao tipovi u
+   `src/lib/profilePreview.ts` i `src/lib/business.ts`.
+7. **Zamijeni `src/lib/profilePreview.ts` pravim podacima.** Komponente koriste samo
+   funkcije iz tog fajla. Provjere prava idu na server, ne u pregledač.
+8. **Firme na sajtu iz baze:** Contractors, Supplies, Transfers i Port Agents. Pravila
+   su dolje u „Kako rade liste“.
+9. **Request a quote:** jedan upit ide na više firmi i dobija više ponuda (u probi
+   samo jednu). Pravila su dolje. Gotovo: kapetan pošalje upit sa jednog uređaja, a
+   firma ga vidi i odgovori sa drugog.
+10. **Obriši „Trial controls“** i tekstove „Trial version“ kad ovo proradi.
+
+### C. Milošev kontrolni panel
+
+11. **Prebaci `/control` iza admin prijave** prije nego što dobije prave podatke. Sada
+    ga može otvoriti svako ko zna adresu, a u njemu su samo izmišljeni podaci.
+12. **Poveži dugmad:** Verify, Take off the site, Put back. Zabilježi ko je i kad
+    verifikovan. Dogovori sa Milošem da li firma dobija email kad je skine.
+13. **Pravi brojevi:** nalozi, datum prijave i zadnje posjete, upiti i ponude po
+    kategoriji. Miloš vidi samo brojeve, ne i tekst upita.
+14. **Statistika posjeta** (Plausible, Umami ili Vercel Web Analytics): posjetioci po
+    sedmici, najgledanije stranice, odakle dolaze.
+
+### D. Community
+
+15. **Forum:** teme u četiri grupe i odgovori, Report, brisanje spama i blokiranje.
+    Predloženo je da čita svako, a piše samo ko ima nalog. Čeka se Miloš.
+16. **Live chat**, samo za kapetane sa nalogom. Raspored kao mIRC: ljudi u sobi lijevo,
+    razgovor u sredini, sobe desno. Treba servis za poruke uživo (npr. Ably, Pusher ili
+    Supabase Realtime), čuvanje poruka, ko je prisutan, Report i blokiranje.
+17. **Gdje Miloš vidi prijave (Report)** sa foruma i chata: dodaj na njegov panel.
+
+### E. Prije puštanja na pravi sajt
+
+18. **Privatnost i uslovi:** obavještenje o privatnosti (emailovi, telefoni, slike),
+    pristanak pri prijavi, pravila foruma i chata, brisanje naloga na zahtjev.
+19. **Podešavanja na Vercelu:** `NEXT_PUBLIC_CONTACT_EMAIL` (bez njega Contact prikazuje
+    `hello@example.com`) i `NEXT_PUBLIC_SITE_URL` (bez njega su linkovi u sitemapu na
+    adresi pojedinačnog deploya).
+20. **Vercel plan:** Hobby je samo za nekomercijalnu upotrebu. Provjeri kad treba Pro.
+21. **Firme sa sadašnje liste** (`contractors.ts`, `portAgents.ts`) su primjer. Dogovori
+    sa Milošem da li ostaju. Nemaju nalog, pa upite ne mogu da dobiju.
+22. **Transfers** nema nijednu firmu. Ne puštaj je praznu.
+23. **Google:** kad postanu prave, skini `robots: { index: false }` i dodaj u
+    `sitemap.ts` stranicu `/for-businesses` (i forum, ako bude javan).
+24. **Pregledaj i spoji** `partner` → `dev` → `main`.
+
+### Ne treba sada
+
+- **Plaćanje i cijene:** besplatno je za sve do kraja 2027. U bazi samo ostavi mjesto za
+  `paid_until`.
 
 ## Šta je promijenjeno na `partner`
 
@@ -78,7 +124,8 @@ kontraktora, nova početna. Dugmad Save i Request a quote zavise od profila.
 - **Tekst o provjeri** na početnoj, Contractors i Port Agents: šta znači Verified.
   Firme sa sadašnje liste (primjer) nemaju tu oznaku.
 - **Početna:** novi naslov i tekst o kontraktorima, dva dugmeta (Contractors, vodič).
-- **Meni:** Guide, Services (Contractors i Port Agents), Community.
+- **Meni:** Guide, Services (Contractors, Supplies, Transfers, Port Agents) i Community
+  (Forum, Live Chat).
 - **Contractors:** prvo samo kategorije, pretraga više kategorija, dugme Save.
 - **Sign up:** dugme pored cijene goriva; izbor kapetan ili contractor. Ništa se više
   ne upisuje u `NewsletterSignup`; `/api/signup` je obrisan.
