@@ -10,6 +10,7 @@ import {
 } from "@/lib/business";
 import { CONTRACTOR_CATEGORIES } from "@/lib/contractors";
 import type { BoatType } from "@/lib/signupOptions";
+import { TRIAL } from "@/lib/trial";
 import type { VignetteUse } from "@/lib/vignette";
 
 // TRIAL VERSION of accounts. There are none yet (Phase 2), so one captain, one
@@ -200,7 +201,8 @@ export function useProfilePreview(): Preview | null {
     read,
     () => null,
   );
-  if (!stored) return null;
+  // Outside the trial, ignore whatever an earlier visit left in the browser.
+  if (!stored || !TRIAL) return null;
   const { profile, saved, business, requests, session } = stored;
   const captain = session === "captain" ? profile : null;
   return {

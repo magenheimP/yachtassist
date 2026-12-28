@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { getSiteUrl } from "@/lib/site";
 import { HUB_SECTIONS } from "@/lib/hub";
+import { TRIAL } from "@/lib/trial";
 
 const PATHS = [
   "",
@@ -9,9 +10,9 @@ const PATHS = [
   "/fuel-price",
   "/contractors",
   "/supplies",
-  "/transfers",
+  ...(TRIAL ? ["/transfers"] : []),
   "/port-agents",
-  "/sign-up",
+  ...(TRIAL ? ["/sign-up"] : []),
   "/contact",
 ];
 

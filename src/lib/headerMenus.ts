@@ -8,10 +8,15 @@ import {
   WrenchIcon,
 } from "@/components/icons";
 import { HUB_SECTIONS } from "@/lib/hub";
+import { TRIAL } from "@/lib/trial";
 
-// The header's dropdowns, one for each part of the site. Used by HeaderMenu (desktop) and MobileMenu (phones, tablets).
-export const HEADER_MENUS = ["guide", "services", "community"] as const;
-export type HeaderMenuKey = (typeof HEADER_MENUS)[number];
+// The header's dropdowns, one for each part of the site. Used by HeaderMenu
+// (desktop) and MobileMenu (phones, tablets). Outside the trial, Community is a
+// plain link instead, as it has nothing to choose from yet.
+export type HeaderMenuKey = "guide" | "services" | "community";
+export const HEADER_MENUS: readonly HeaderMenuKey[] = TRIAL
+  ? ["guide", "services", "community"]
+  : ["guide", "services"];
 
 type HeaderMenuItem = {
   href: string;
@@ -45,12 +50,16 @@ export function useHeaderMenuItems(): Record<HeaderMenuKey, HeaderMenuItem[]> {
         label: nav("supplies"),
         description: nav("suppliesDescription"),
       },
-      {
-        href: "/transfers",
-        icon: CarIcon,
-        label: nav("transfers"),
-        description: nav("transfersDescription"),
-      },
+      ...(TRIAL
+        ? [
+            {
+              href: "/transfers",
+              icon: CarIcon,
+              label: nav("transfers"),
+              description: nav("transfersDescription"),
+            },
+          ]
+        : []),
       {
         href: "/port-agents",
         icon: UsersIcon,

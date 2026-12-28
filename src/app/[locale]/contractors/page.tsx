@@ -6,6 +6,7 @@ import { CheckIcon } from "@/components/icons";
 import { ContractorDirectory } from "@/components/ContractorDirectory";
 import { InfoIcon } from "@/components/icons";
 import { WORK_CATEGORIES } from "@/lib/contractors";
+import { TRIAL } from "@/lib/trial";
 
 export async function generateMetadata({
   params,
@@ -28,12 +29,14 @@ export default async function ContractorsPage({
 
   return (
     <div>
-      <PageHeader kicker={t("kicker")} title={t("title")} intro={t("intro")} />
+      <PageHeader kicker={t("kicker")} title={t("title")} intro={t(TRIAL ? "introTrial" : "intro")} />
       <div className="mx-auto max-w-3xl px-6 py-10 sm:py-16">
-        <p className="mb-6 flex items-start gap-2.5 font-medium text-ink">
-          <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-cyan-700" />
-          {t("checkedNote")}
-        </p>
+        {TRIAL && (
+          <p className="mb-6 flex items-start gap-2.5 font-medium text-ink">
+            <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-cyan-700" />
+            {t("checkedNote")}
+          </p>
+        )}
         <ContractorDirectory
           categories={WORK_CATEGORIES}
           searchPlaceholder={t("search.placeholder")}

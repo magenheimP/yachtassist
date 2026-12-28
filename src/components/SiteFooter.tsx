@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { SiteLogo } from "@/components/SiteLogo";
 import { HUB_SECTIONS } from "@/lib/hub";
+import { TRIAL } from "@/lib/trial";
 
 export function SiteFooter() {
   const t = useTranslations("Footer");
@@ -17,10 +18,14 @@ export function SiteFooter() {
     { href: "/fuel-price", label: nav("fuelPrice") },
     { href: "/contractors", label: nav("contractors") },
     { href: "/supplies", label: nav("supplies") },
-    { href: "/transfers", label: nav("transfers") },
+    ...(TRIAL ? [{ href: "/transfers", label: nav("transfers") }] : []),
     { href: "/port-agents", label: nav("portAgents") },
-    { href: "/for-businesses", label: nav("forBusinesses") },
-    { href: "/sign-up", label: nav("signUp") },
+    ...(TRIAL
+      ? [
+          { href: "/for-businesses", label: nav("forBusinesses") },
+          { href: "/sign-up", label: nav("signUp") },
+        ]
+      : []),
     { href: "/contact", label: nav("contact") },
   ];
 

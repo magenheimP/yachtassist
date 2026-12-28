@@ -21,6 +21,7 @@ import {
 } from "@/components/icons";
 import { isInCategory } from "@/lib/business";
 import { useProfilePreview } from "@/lib/profilePreview";
+import { TRIAL } from "@/lib/trial";
 
 const contactLink =
   "inline-flex min-w-0 items-start gap-2 text-cyan-700 wrap-anywhere hover:text-cyan-600";
@@ -95,22 +96,24 @@ export function ContractorDirectory({
               </span>
               <ChevronDownIcon className="h-5 w-5 shrink-0 text-cyan-600 transition-transform group-open:rotate-180 sm:order-3" />
               {/* Next to the category; on phones on a line of its own. */}
-              <span className="w-full sm:order-1 sm:w-auto">
-                <button
-                  type="button"
-                  aria-label={quotes("buttonFor", {
-                    category: t(`categories.${category}.title`),
-                  })}
-                  onClick={(event) => {
-                    // Not a click on the category: don't open or close it.
-                    event.preventDefault();
-                    setQuoteFor(category);
-                  }}
-                  className="min-h-11 rounded-full border border-cyan-700 bg-white px-4 text-sm font-semibold text-cyan-700 transition-colors hover:bg-cyan-50"
-                >
-                  {quotes("button")}
-                </button>
-              </span>
+              {TRIAL && (
+                <span className="w-full sm:order-1 sm:w-auto">
+                  <button
+                    type="button"
+                    aria-label={quotes("buttonFor", {
+                      category: t(`categories.${category}.title`),
+                    })}
+                    onClick={(event) => {
+                      // Not a click on the category: don't open or close it.
+                      event.preventDefault();
+                      setQuoteFor(category);
+                    }}
+                    className="min-h-11 rounded-full border border-cyan-700 bg-white px-4 text-sm font-semibold text-cyan-700 transition-colors hover:bg-cyan-50"
+                  >
+                    {quotes("button")}
+                  </button>
+                </span>
+              )}
             </summary>
             {countIn(category) === 0 && (
               <p className="px-5 pt-1 pb-5 text-ink-soft">
@@ -154,7 +157,7 @@ function ContractorCard({ contractor }: { contractor: Contractor }) {
           <h3 className="font-semibold text-ink">{name}</h3>
           {person && <p className="mt-0.5 text-sm text-ink-soft">{person}</p>}
         </div>
-        <SaveContractorButton id={key} name={name} />
+        {TRIAL && <SaveContractorButton id={key} name={name} />}
       </div>
 
       {brands && (

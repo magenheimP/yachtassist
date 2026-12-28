@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/PageHeader";
 import { SignUpForm } from "@/components/SignUpForm";
+import { trialOnly } from "@/lib/trial";
 
 export async function generateMetadata({
   params,
@@ -19,6 +20,7 @@ export default async function SignUpPage({
   params,
 }: PageProps<"/[locale]/sign-up">) {
   const { locale } = await params;
+  trialOnly();
   setRequestLocale(locale);
   const t = await getTranslations("SignUp");
 

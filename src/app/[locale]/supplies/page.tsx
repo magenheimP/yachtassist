@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { CheckIcon } from "@/components/icons";
 import { ContractorDirectory } from "@/components/ContractorDirectory";
 import { SUPPLY_CATEGORIES } from "@/lib/contractors";
+import { TRIAL } from "@/lib/trial";
 
 // What captains buy or need ashore. Whoever works on the boat is on Contractors.
 export async function generateMetadata({
@@ -29,12 +30,14 @@ export default async function SuppliesPage({
 
   return (
     <div>
-      <PageHeader kicker={t("kicker")} title={t("title")} intro={t("intro")} />
+      <PageHeader kicker={t("kicker")} title={t("title")} intro={t(TRIAL ? "introTrial" : "intro")} />
       <div className="mx-auto max-w-3xl px-6 py-10 sm:py-16">
-        <p className="mb-6 flex items-start gap-2.5 font-medium text-ink">
-          <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-cyan-700" />
-          {contractors("checkedNote")}
-        </p>
+        {TRIAL && (
+          <p className="mb-6 flex items-start gap-2.5 font-medium text-ink">
+            <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-cyan-700" />
+            {contractors("checkedNote")}
+          </p>
+        )}
         <ContractorDirectory
           categories={SUPPLY_CATEGORIES}
           searchPlaceholder={t("searchPlaceholder")}

@@ -11,6 +11,7 @@ import {
   type HeaderMenuKey,
 } from "@/lib/headerMenus";
 import { ChevronDownIcon, CloseIcon, MenuIcon } from "@/components/icons";
+import { TRIAL } from "@/lib/trial";
 
 // Header navigation below lg (phones, tablets): a menu button that opens a
 // panel under the header with the same top-level items as the desktop header.
@@ -129,6 +130,18 @@ export function MobileMenu() {
                 </li>
               );
             })}
+            {!TRIAL && (
+              <li>
+                <Link
+                  href="/community"
+                  aria-current={pathname === "/community" ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={item(pathname === "/community")}
+                >
+                  {nav("community")}
+                </Link>
+              </li>
+            )}
           </ul>
           <AccountLink placement="menu" onClick={() => setOpen(false)} />
         </div>

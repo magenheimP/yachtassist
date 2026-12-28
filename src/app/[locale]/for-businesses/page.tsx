@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/PageHeader";
 import { CheckIcon } from "@/components/icons";
+import { trialOnly } from "@/lib/trial";
 
 const BENEFITS = ["profile", "quotes", "verified", "contact"] as const;
 const STEPS = ["signUp", "live", "call"] as const;
@@ -30,6 +31,7 @@ export default async function ForBusinessesPage({
   params,
 }: PageProps<"/[locale]/for-businesses">) {
   const { locale } = await params;
+  trialOnly();
   setRequestLocale(locale);
   const t = await getTranslations("ForBusinesses");
 

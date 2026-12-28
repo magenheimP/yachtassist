@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ControlPanel } from "@/components/ControlPanel";
 import { getLatestFuelPrice } from "@/lib/fuelPrice";
+import { trialOnly } from "@/lib/trial";
 
 // The partner's control panel, trial version. Not linked anywhere and kept out of
 // search results; it holds only made-up data. The real one goes behind /admin.
@@ -17,6 +18,7 @@ export default async function ControlPage({
   params,
 }: PageProps<"/[locale]/control">) {
   const { locale } = await params;
+  trialOnly();
   setRequestLocale(locale);
   const t = await getTranslations("Control");
   const fuelPrice = await getLatestFuelPrice();

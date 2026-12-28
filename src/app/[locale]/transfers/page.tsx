@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { CheckIcon } from "@/components/icons";
 import { ContractorDirectory } from "@/components/ContractorDirectory";
 import { TRANSFER_CATEGORIES } from "@/lib/contractors";
+import { trialOnly } from "@/lib/trial";
 
 // Taxis, private transfers and car hire for crew and guests.
 export async function generateMetadata({
@@ -23,6 +24,7 @@ export default async function TransfersPage({
   params,
 }: PageProps<"/[locale]/transfers">) {
   const { locale } = await params;
+  trialOnly();
   setRequestLocale(locale);
   const t = await getTranslations("Transfers");
   const contractors = await getTranslations("Contractors");

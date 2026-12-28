@@ -25,8 +25,11 @@ posjetioca (localStorage), bez servera:
 Polje za lozinku je lažno (`PasswordField.tsx`): ne čita se, ne šalje i ne čuva.
 
 Ostalo je pravo i može na `dev` kad pregledaš: Emergency Numbers, Supplies, meni,
-kategorije i pretraga, nova početna. Dugmad Save i Request a quote, kao i Community u
-meniju, zavise od naloga, pa ih do tada sakrij na pravom sajtu.
+kategorije i pretraga, nova početna.
+
+**Urađeno 28.12.2026:** `partner` je spojen u `dev`. Sve probno je sakriveno na `dev` i
+na pravom sajtu, a na Miloševom linku se i dalje vidi. Prekidač je `TRIAL` u
+`src/lib/trial.ts`. Kad nešto proradi, skini `TRIAL` sa tog dijela.
 
 ## Šta treba da uradiš
 
@@ -34,8 +37,8 @@ Redom: prvo A, jer sve ostalo zavisi od naloga. „Gotovo“ znači kad to radi.
 
 ### A. Temelj
 
-1. **Lock fajl.** `npm ci` pada (Node 22): u `package-lock.json` fale
-   `@emnapi/runtime` i `@emnapi/core`. Pokreni `npm install` i commituj ga.
+1. ~~**Lock fajl.**~~ Urađeno 28.12.2026, zajedno sa Next.js 16.5.3 (bezbjednosne
+   ispravke).
 2. **Dvije baze.** Provjeri da li `partner` i `main` koriste istu. Ako koriste, napravi
    posebnu za `partner`, da probne prijave ne idu među prave.
 3. **Pravi nalozi** (email i lozinka), sa ulogama: kapetan, firma, admin.
@@ -95,7 +98,8 @@ Redom: prvo A, jer sve ostalo zavisi od naloga. „Gotovo“ znači kad to radi.
 20. **Vercel plan:** Hobby je samo za nekomercijalnu upotrebu. Provjeri kad treba Pro.
 21. **Firme sa sadašnje liste** (`contractors.ts`, `portAgents.ts`) su primjer. Dogovori
     sa Milošem da li ostaju. Nemaju nalog, pa upite ne mogu da dobiju.
-22. **Transfers** nema nijednu firmu. Ne puštaj je praznu.
+22. **Transfers** nema nijednu firmu, pa je sakrivena (`TRIAL`). Skini to kad Miloš pošalje
+    firme.
 23. **Google:** kad postanu prave, skini `robots: { index: false }` i dodaj u
     `sitemap.ts` stranicu `/for-businesses` (i forum, ako bude javan).
 24. **Pregledaj i spoji** `partner` → `dev` → `main`.

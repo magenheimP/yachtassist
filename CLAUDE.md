@@ -58,6 +58,20 @@ and follow these rules:
     Montenegrin: what changed on `partner`, what is only a trial, and what needs
     Petar. Update it in the same commit as any change that concerns him.
 
+### Trial features (hidden outside the partner's version)
+
+Sign up, log in, profiles, Save, Request a quote, the Verified note, the forum and
+chat, `/for-businesses`, `/control` and Transfers (no companies yet) are trials with
+nothing real behind them. `TRIAL` in `src/lib/trial.ts` shows them on `partner` only;
+on `dev` and `main` their pages are a 404 and nothing links to them. `next.config.ts`
+turns it on when Vercel builds `partner`; locally, use
+`NEXT_PUBLIC_TRIAL_FEATURES=on npm run dev`.
+
+- Put anything new that needs accounts, a database or a paid service behind `TRIAL`:
+  `trialOnly()` for a page, `TRIAL &&` for a link, button or text. Don't promise it in
+  texts that show without the trial (see the `introTrial` messages).
+- When a feature becomes real, remove its `TRIAL` checks.
+
 ### Preview links
 
 - Partner's version (`partner`): https://yachtassist-milosh.vercel.app
@@ -69,7 +83,10 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
 
 ---
 
-## Current site map (as of 2026-10-23)
+## Current site map (as of 2026-12-28)
+
+This describes the partner's version. For what `dev` and the live site hide, see
+"Trial features" above.
 
 - **Home** (`/`) — one screen, no scrolling: a background photo
   (`public/images/hero.webp`), a title about finding contractors, and

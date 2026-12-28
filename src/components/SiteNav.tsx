@@ -1,13 +1,17 @@
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AccountLink } from "@/components/AccountLink";
 import { HeaderMenu } from "@/components/HeaderMenu";
 import { FuelPriceBadge } from "@/components/FuelPriceBadge";
 import { HeaderShell } from "@/components/HeaderShell";
 import { MobileMenu } from "@/components/MobileMenu";
+import { NavLink } from "@/components/NavLink";
 import { SiteLogo } from "@/components/SiteLogo";
 import { HEADER_MENUS } from "@/lib/headerMenus";
+import { TRIAL } from "@/lib/trial";
 
 export function SiteNav() {
+  const t = useTranslations("Nav");
   // Small uppercase links; the current page turns cyan (HeaderMenu).
   const navItem =
     "whitespace-nowrap font-medium tracking-[0.08em] uppercase transition-colors hover:text-cyan-700 on-photo:hover:text-cyan-300";
@@ -32,6 +36,13 @@ export function SiteNav() {
               <HeaderMenu menu={menu} triggerClassName={navItem} />
             </li>
           ))}
+          {!TRIAL && (
+            <li>
+              <NavLink href="/community" className={navItem}>
+                {t("community")}
+              </NavLink>
+            </li>
+          )}
         </ul>
         <FuelPriceBadge className="ml-auto lg:ml-2 xl:ml-6" />
         <AccountLink placement="header" />

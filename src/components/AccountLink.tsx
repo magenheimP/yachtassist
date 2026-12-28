@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { useProfilePreview } from "@/lib/profilePreview";
+import { TRIAL } from "@/lib/trial";
 
 // "Sign up", or "My profile" once this browser has a profile (trial version,
 // see src/lib/profilePreview.ts). In the header from sm up; phones have no room
@@ -17,6 +18,8 @@ export function AccountLink({
   const t = useTranslations("Nav");
   const preview = useProfilePreview();
   const profile = preview?.profile ?? preview?.business;
+  if (!TRIAL) return null;
+
   const layout =
     placement === "header"
       ? "hidden min-h-11 shrink-0 text-sm sm:flex"

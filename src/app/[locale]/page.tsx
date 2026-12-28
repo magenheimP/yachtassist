@@ -4,6 +4,7 @@ import { CheckIcon } from "@/components/icons";
 import { Link } from "@/i18n/navigation";
 import { WORK_CATEGORIES } from "@/lib/contractors";
 import { HUB_HOME } from "@/lib/hub";
+import { TRIAL } from "@/lib/trial";
 
 // One screen, no scrolling: the photo covers the whole viewport, behind the
 // see-through header (HeaderShell), and the text is centred in the space below
@@ -39,10 +40,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <p className="mt-6 max-w-xl text-lg text-white/70">
             {t("heroSubtitle", { count: WORK_CATEGORIES.length })}
           </p>
-          <p className="mt-4 flex max-w-xl items-start gap-2.5 text-white">
-            <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-cyan-300" />
-            {t("checkedNote")}
-          </p>
+          {TRIAL && (
+            <p className="mt-4 flex max-w-xl items-start gap-2.5 text-white">
+              <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-cyan-300" />
+              {t("checkedNote")}
+            </p>
+          )}
           <div className="mt-6 flex flex-wrap gap-3 sm:mt-9">
             <Link
               href="/contractors"

@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { PageHeader } from "@/components/PageHeader";
 import { PortAgentList } from "@/components/PortAgentList";
 import { PortAgentQuotes } from "@/components/PortAgentQuotes";
+import { TRIAL } from "@/lib/trial";
 
 export async function generateMetadata({
   params,
@@ -28,7 +29,7 @@ export default async function PortAgentsPage({
     <div>
       <PageHeader kicker={t("kicker")} title={t("title")} intro={t("intro")} />
       <div className="mx-auto max-w-3xl px-6 py-10 sm:py-16">
-        <PortAgentQuotes />
+        {TRIAL && <PortAgentQuotes />}
         <PortAgentList />
 
         <p className="mt-14 border-l-2 border-cyan-500 pl-4 text-sm text-ink-soft">

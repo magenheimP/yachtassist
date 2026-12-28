@@ -310,7 +310,8 @@
   "Contractors": {
     "kicker": "Local services",
     "title": "Contractors",
-    "intro": "Local contractors who work on yachts in Montenegro, from engine servicing to cleaning. Pick a category and call them directly, or describe the job once and request a quote.",
+    "intro": "Local contractors who work on yachts in Montenegro, from engine servicing to cleaning. Pick a category, then call or email them directly.",
+    "introTrial": "Local contractors who work on yachts in Montenegro, from engine servicing to cleaning. Pick a category and call them directly, or describe the job once and request a quote.",
     "checkedNote": "Look for “Verified”: we called and checked who they are and what they do.",
     "save": {
       "save": "Save",
@@ -438,7 +439,8 @@
   "Supplies": {
     "kicker": "Local services",
     "title": "Supplies & Shore Services",
-    "intro": "What you need for the boat and the people on it, from spare parts and gas to laundry and flowers. Pick a category and call them directly, or say what you need once and request a quote.",
+    "intro": "What you need for the boat and the people on it, from spare parts and gas to laundry and flowers. Pick a category, then call or email them directly.",
+    "introTrial": "What you need for the boat and the people on it, from spare parts and gas to laundry and flowers. Pick a category and call them directly, or say what you need once and request a quote.",
     "searchPlaceholder": "Search categories, e.g. laundry",
     "seeContractors": "Need someone to work on the boat? See <link>Contractors</link>. For food and drinks, ask a <agents>port agent</agents>."
   },
@@ -450,7 +452,8 @@
   },
   "Community": {
     "title": "Community",
-    "intro": "Talk to other captains in Montenegro. Pick how.",
+    "intro": "A place for captains in Montenegro to ask questions and talk to each other.",
+    "introTrial": "Talk to other captains in Montenegro. Pick how.",
     "trialNote": "This is a trial version. The captains and messages here are made up, and nobody else sees what you write.",
     "guestTitle": "Talk to other captains",
     "guestText": "The chat is for captains with a profile. Signing up is free.",
@@ -532,6 +535,10 @@
         }
       }
     }
+  },
+  "ComingSoon": {
+    "kicker": "Coming soon",
+    "note": "We're building this page. Until then, the <guide>Montenegro Guide</guide> walks you through arriving and clearing in, and <contractors>Contractors</contractors> lists local services."
   },
   "PortAgents": {
     "kicker": "Clearance, paperwork & provisioning",
