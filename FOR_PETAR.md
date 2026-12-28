@@ -49,6 +49,9 @@ kontraktora, nova početna. Dugmad Save i Request a quote zavise od profila.
 
 ## Šta je promijenjeno na `partner`
 
+- **Stranica za kontraktore i agente** (`/for-businesses`, link u dnu sajta). Skrivena
+  je od Google-a dok nema pravih naloga; tada skini `robots` i dodaj je u
+  `sitemap.ts`. Na njoj piše da je besplatno do kraja 2027.
 - **Tekst o provjeri** na početnoj i na Contractors: „We call every contractor
   ourselves…“ Važi samo ako je Miloš stvarno zvao svakoga sa liste, pa to potvrdite
   prije pravog sajta (sadašnja lista je primjer).
@@ -84,6 +87,11 @@ Važi isto za contractore i port agente.
 Za bazu: odobrenje i plaćanje su dvije odvojene stvari. Vidljiv = odobren. Pun prikaz
 = odobren i `now < paid_until`. Podaci punog profila se čuvaju i kad ne plaća.
 Izmjena imena, vrste ili kategorije vraća profil na provjeru; slike i opis ne.
+
+**Do kraja 2027. sajt je besplatan za sve**, pa cijena još ne postoji i plaćanje ti
+zasad ne treba. Do tada svaki odobreni ima pun profil i dobija upite. Pravilo o
+plaćanju iznad važi od 2028. Probna dugmad „Mark as paid“ i „Subscription expired“
+pokazuju kako će tada raditi.
 
 ## Request a quote (Miloš, 28.12.2026)
 

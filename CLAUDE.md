@@ -134,6 +134,8 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   port agents: profile form, waiting / verified / paid, and buttons that stand in
   for the admin's approval and for payment. An approved one is listed on
   Contractors or Port Agents (`BusinessCard`). Rules in `src/lib/business.ts`.
+- **For contractors** (`/for-businesses`, noindex for now) — why and how contractors
+  and port agents get listed. Linked in the footer; the partner sends it to them.
 - **Request a quote** — **trial version**: a button next to each contractor
   category and on Port Agents. A captain describes the job with photos; it reaches
   only paid businesses in that category, who answer with an offer.
@@ -178,7 +180,8 @@ payment retries needed. A provider is *visible* if a simple derived rule holds (
 > is approved by the partner after a phone call. Approved but unpaid: name and
 > contact only. Paid: full profile, first in the category, and captains' quote
 > requests. When the payment runs out, back to name and contact; the listing does
-> **not** disappear. This replaces the visibility rule in §6 too. The third part is
+> **not** disappear. Until the end of 2027 the site is free for everyone, so there
+> are no prices yet. This replaces the visibility rule in §6 too. The third part is
 > a live chat, not a forum.
 
 ---
