@@ -101,12 +101,17 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   - **Laws** (`/laws`) — downloadable official PDFs grouped by topic (Yachts &
     Navigation, Border, Visas & Cash, Customs, Taxes), in
     `src/lib/lawDocuments.ts` and `public/documents/`. Mostly Montenegrin-only.
+  - **Emergency Numbers** (`/emergency`) — rescue at sea, 112, police, fire and
+    ambulance. Numbers and their sources are in `src/lib/emergencyNumbers.ts`;
+    never change one without an official source.
   - `/procedures` (the old Clearance tab) redirects to Clearance IN, `/guide` to
     Entering Montenegro.
 - **Contractors** (`/contractors`) — local contractors by category. Only the
   categories show at first; tapping one opens its contractors, and a search field
   picks one or more categories to show. A static list in
   `src/lib/contractors.ts` (from Porto Montenegro's contractor list), not the Phase 2 directory. It replaced the About page.
+  Medical and Vet were removed on purpose (the partner, Dec 2026); Emergency Numbers
+  took their place.
 - **Port Agents** (`/port-agents`) — port agents with their contact details. A
   static list in `src/lib/portAgents.ts` (from the partner's list).
 - **Community** (`/community`, noindex, out of the sitemap) — **trial version** of

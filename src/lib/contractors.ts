@@ -26,8 +26,6 @@ export const CONTRACTOR_CATEGORIES = [
   "gasWaste",
   "cleaning",
   "guardinage",
-  "medical",
-  "vet",
   "florists",
 ] as const;
 
@@ -430,70 +428,6 @@ export const CONTRACTORS: Contractor[] = [
     person: "Edward Daniel",
     phones: ["+382 69 845 613"],
     emails: ["edward@montenegromarineservices.com"],
-  },
-
-  // Medical & dental
-  {
-    // mansamedica.me no longer exists.
-    key: "mansaMedica",
-    name: "Mansa Medica",
-    categories: ["medical"],
-    phones: ["+382 32 674 397", "+382 68 086 152"],
-    emails: ["mansamedica@t-com.me"],
-    address: "II Dalmatinske 4",
-  },
-  {
-    key: "vitaFeminae",
-    name: "Vita Feminae",
-    categories: ["medical"],
-    phones: ["+382 32 330 909", "+382 69 238 298"],
-    website: "https://ginekologijakotor.com",
-    address: "Dobrota BB",
-  },
-  {
-    key: "mojLab",
-    name: "Moj Lab",
-    categories: ["medical"],
-    phones: ["+382 67 900 219"],
-    website: "https://mojlab.me",
-    address: "Trg od kulture",
-  },
-  {
-    key: "milmedika",
-    name: "Milmedika",
-    categories: ["medical"],
-    phones: ["+382 67 335 236"],
-    website: "https://milmedika.com",
-    address: "21. Novembar",
-  },
-  {
-    key: "drSevaljevic",
-    name: "Dr Sevaljevic",
-    categories: ["medical"],
-    phones: ["+382 32 671 977"],
-    emails: ["kontakt@drsevaljevic.me"],
-    website: "https://drsevaljevic.me",
-    address: "Njegoseva 1A",
-  },
-  {
-    key: "dentalSmile",
-    name: "Dental Smile",
-    categories: ["medical"],
-    phones: ["+382 69 521 875", "+382 68 466 142", "+382 69 670 892"],
-    emails: ["office@dentalsmiletivat.com"],
-    website: "https://dentalsmiletivat.com",
-    address: "Stari Put BB",
-  },
-
-  // Vet
-  {
-    key: "vetPort",
-    name: "Vet Port",
-    categories: ["vet"],
-    phones: ["+382 69 250 781", "+382 68 250 781"],
-    emails: ["reljace@yahoo.com"],
-    website: "https://vetport.me",
-    address: "Skaljari BB",
   },
 
   // Florists

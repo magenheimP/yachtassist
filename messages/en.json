@@ -61,7 +61,9 @@
     "clearanceOutTab": "Clearance OUT",
     "clearanceOutTabDescription": "Harbour Master, Border Police and Customs before you leave.",
     "lawsTab": "Laws",
-    "lawsTabDescription": "The official laws and decrees, ready to download."
+    "lawsTabDescription": "The official laws and decrees, ready to download.",
+    "emergencyTab": "Emergency Numbers",
+    "emergencyTabDescription": "Rescue at sea, police, fire and ambulance."
   },
   "Entering": {
     "title": "Entering Montenegro",
@@ -240,6 +242,49 @@
       }
     }
   },
+  "Emergency": {
+    "title": "Emergency Numbers",
+    "intro": "Tap a number to call it. At sea, call for help on VHF channel 16 too.",
+    "numbers": {
+      "sea": {
+        "title": "Emergency at sea",
+        "text": "Maritime search and rescue in Bar. On the radio: VHF channel 16."
+      },
+      "general": {
+        "title": "Any emergency",
+        "text": "One number for police, fire, ambulance and rescue. Call it if you're not sure who you need."
+      },
+      "police": {
+        "title": "Police",
+        "text": "Theft, violence, or an accident on the road."
+      },
+      "fire": {
+        "title": "Fire brigade",
+        "text": "Fire on board, in the marina or ashore."
+      },
+      "ambulance": {
+        "title": "Ambulance",
+        "text": "Someone is badly hurt or seriously ill."
+      },
+      "seaDirect": {
+        "title": "Maritime rescue, direct line",
+        "text": "The same centre in Bar, if you can't get through to 129."
+      },
+      "road": {
+        "title": "Road assistance",
+        "text": "If your car breaks down. Not an emergency service."
+      }
+    },
+    "sayTitle": "What to say",
+    "say": {
+      "where": "Where you are: your GPS position at sea, or the marina, berth and town.",
+      "who": "The yacht's name and what it looks like.",
+      "what": "What happened and what help you need.",
+      "people": "How many people are with you, and whether anyone is hurt.",
+      "stay": "A phone number to reach you. Don't hang up until they tell you to."
+    },
+    "checked": "We last checked these numbers on {date}."
+  },
   "FuelPrice": {
     "title": "Fuel Price",
     "intro": "Weekly fuel prices for Montenegro, updated by hand every week.",
@@ -335,14 +380,6 @@
         "title": "Guardinage",
         "description": "Someone to look after the boat while you're away."
       },
-      "medical": {
-        "title": "Medical & Dental",
-        "description": "Clinics, labs and dentists for crew and guests."
-      },
-      "vet": {
-        "title": "Vet",
-        "description": "Veterinary care for pets on board."
-      },
       "florists": {
         "title": "Florists",
         "description": "Flowers for the boat and for guests."
@@ -373,13 +410,7 @@
       "totalYachtCare": "Daily cleaning and polishing.",
       "polarClean": "Laundry.",
       "maxClean": "Laundry.",
-      "adriaticaWash": "Laundry.",
-      "mansaMedica": "General medical clinic.",
-      "vitaFeminae": "Gynecologist.",
-      "mojLab": "Blood tests and lab analysis.",
-      "milmedika": "Blood tests and lab analysis.",
-      "drSevaljevic": "Dental clinic.",
-      "dentalSmile": "Dental clinic."
+      "adriaticaWash": "Laundry."
     }
   },
   "Community": {

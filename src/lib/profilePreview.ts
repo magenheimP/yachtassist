@@ -8,6 +8,7 @@ import {
   type QuoteCategory,
   type QuoteRequest,
 } from "@/lib/business";
+import { CONTRACTOR_CATEGORIES } from "@/lib/contractors";
 import type { BoatType } from "@/lib/signupOptions";
 import type { VignetteUse } from "@/lib/vignette";
 
@@ -123,6 +124,10 @@ const listeners = new Set<() => void>();
 let cachedRaw: string | null = null;
 let cached: Stored = EMPTY;
 
+// Drops categories removed from the site since the browser stored them.
+const isCategory = (category: string) =>
+  (CONTRACTOR_CATEGORIES as readonly string[]).includes(category);
+
 function read(): Stored {
   let raw: string | null;
   try {
@@ -140,9 +145,18 @@ function read(): Stored {
       saved: Array.isArray(data.saved) ? data.saved : [],
       business: data.business
         ? // `approved` is from when only approved businesses were on the site.
-          newBusiness({ verified: data.business.approved, ...data.business })
+          newBusiness({
+            verified: data.business.approved,
+            ...data.business,
+            categories: (data.business.categories ?? []).filter(isCategory),
+          })
         : null,
-      requests: Array.isArray(data.requests) ? data.requests : [],
+      requests: Array.isArray(data.requests)
+        ? data.requests.filter(
+            ({ category }: QuoteRequest) =>
+              category === "portAgents" || isCategory(category),
+          )
+        : [],
       // `signedIn` is from before businesses could sign up.
       session:
         data.session ?? (data.profile && data.signedIn ? "captain" : null),

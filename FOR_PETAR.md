@@ -62,6 +62,9 @@ kontraktora, nova početna. Dugmad Save i Request a quote zavise od profila.
 - **Stranica za kontraktore i agente** (`/for-businesses`, link u dnu sajta). Skrivena
   je od Google-a dok nema pravih naloga; tada skini `robots` i dodaj je u
   `sitemap.ts`. Na njoj piše da je besplatno do kraja 2027.
+- **Novo: Emergency Numbers** (`/emergency`, u vodiču, u meniju i u dnu sajta). Brojevi
+  i izvori su u `src/lib/emergencyNumbers.ts`. Ovo je prava stranica, nije probna.
+- **Contractors:** uklonjene kategorije Medical & Dental i Vet, sa svim firmama u njima.
 - **Tekst o provjeri** na početnoj, Contractors i Port Agents: šta znači Verified.
   Firme sa sadašnje liste (primjer) nemaju tu oznaku.
 - **Početna:** novi naslov i tekst o kontraktorima, dva dugmeta (Contractors, vodič).
