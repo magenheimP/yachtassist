@@ -18,6 +18,7 @@ posjetioca (localStorage), bez servera:
 | Profil kapetana, brodovi, slike, sačuvani kontraktori | `src/lib/profilePreview.ts` (sve čuvanje je ovdje), `ProfileView.tsx`, `ProfileForm.tsx` |
 | Profil contractora i agenta, odobravanje, „plaćeno“ | pravila u `src/lib/business.ts`, `BusinessDashboard.tsx`, `BusinessForm.tsx`, `BusinessCard.tsx` |
 | Request a quote (upit kapetana i ponuda) | `QuoteDialog.tsx`, `QuoteRequestCard.tsx`, čuvanje u `profilePreview.ts` |
+| Milošev kontrolni panel (`/control`), izmišljeni brojevi | `ControlPanel.tsx`, `PanelCharts.tsx`, `src/content/samplePanel.ts` |
 | Live chat | `src/components/CommunityChat.tsx`, izmišljene poruke u `src/content/sampleChat.ts` |
 
 Polje za lozinku je lažno (`PasswordField.tsx`): ne čita se, ne šalje i ne čuva.
@@ -41,6 +42,14 @@ kontraktora, nova početna. Dugmad Save i Request a quote zavise od profila.
 4. **Odobravanje u adminu.** Miloš treba da vidi ko čeka provjeru, sa telefonom, i
    da klikne Approved ili odbije. Isto tu označava uplatu i do kad važi. Probna
    dugmad („Trial controls“) na profilu contractora se tada brišu.
+   Probni izgled je na `/control`. Prebaci ga **iza admin prijave** prije nego što
+   dobije prave podatke: sada ga može otvoriti svako ko zna adresu, a u njemu su
+   samo izmišljeni podaci. Za prave brojeve treba:
+   - statistika posjeta (npr. Plausible, Umami ili Vercel Web Analytics): posjetioci
+     po sedmici, najgledanije stranice i odakle dolaze;
+   - datum prijave i zadnje posjete za svaki nalog;
+   - broj upita i ponuda po kategoriji. Tekst upita Miloš ne vidi, samo brojeve.
+   - „Decline“ na panelu zasad ništa ne šalje firmi. Dogovorite da li dobija email.
 5. **Obavještenje o privatnosti**, jer skupljamo emailove.
 6. **Kontakt email.** Provjeri da je `NEXT_PUBLIC_CONTACT_EMAIL` podešen na Vercelu.
    Ako nije, stranica Contact prikazuje `hello@example.com`.

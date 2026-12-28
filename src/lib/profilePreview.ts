@@ -187,6 +187,16 @@ export function useProfilePreview(): Preview | null {
   };
 }
 
+// The browser's business whoever is signed in, for the control panel. Undefined
+// while the page starts.
+export function useStoredBusiness(): Business | null | undefined {
+  return useSyncExternalStore(
+    subscribe,
+    () => read().business,
+    () => undefined,
+  );
+}
+
 const sameEmail = (a: string, b: string) =>
   a.trim().toLowerCase() === b.trim().toLowerCase();
 

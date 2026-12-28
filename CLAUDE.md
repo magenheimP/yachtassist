@@ -136,6 +136,12 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   Contractors or Port Agents (`BusinessCard`). Rules in `src/lib/business.ts`.
 - **For contractors** (`/for-businesses`, noindex for now) — why and how contractors
   and port agents get listed. Linked in the footer; the partner sends it to them.
+- **Control panel** (`/control`, noindex, not linked anywhere) — **trial version**
+  of the partner's own page: what needs him today, visitors, sign-ups, businesses
+  waiting for his call (approve / decline), and which requested categories have
+  nobody approved. Numbers are invented (`src/content/samplePanel.ts`); only the
+  fuel price date and the browser's own business are real. It must move behind the
+  admin login before it shows real data.
 - **Request a quote** — **trial version**: a button next to each contractor
   category and on Port Agents. A captain describes the job with photos; it reaches
   approved businesses in that category (from 2028 only paid ones), who answer with

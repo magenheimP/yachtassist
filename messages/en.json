@@ -735,5 +735,98 @@
     "dutyFreeLabel": "Duty-free price (EUR/liter)",
     "save": "Save",
     "saved": "Saved."
+  },
+  "Control": {
+    "title": "Control panel",
+    "intro": "What needs you today, and how the site is doing.",
+    "trial": "Trial version. The numbers and the “Demo” businesses are made up. Only two things are real: the fuel price date, and a business you signed up in this browser. Approve it here and it appears on the trial site. Decisions about the Demo businesses reset when you reload the page.",
+    "portAgents": "Port Agents",
+    "own": "Signed up in this browser",
+    "approve": "Approve",
+    "approveName": "Approve {name}",
+    "decline": "Decline",
+    "declineName": "Decline {name}",
+    "todo": {
+      "title": "Needs you today",
+      "open": "Show",
+      "updateFuel": "Update",
+      "waiting": "{count, plural, =0 {No business is waiting for your call} one {# business is waiting for your call} other {# businesses are waiting for your call}}",
+      "fuel": "{days, plural, =0 {Fuel price updated today} one {Fuel price updated yesterday} other {Fuel price updated # days ago}}",
+      "fuelUnknown": "No fuel price entered yet",
+      "missing": "{count, plural, =0 {Every requested category has someone approved} one {Captains ask for # category with nobody approved} other {Captains ask for # categories with nobody approved}}",
+      "quiet": "{count, plural, =0 {Every approved business visited this month} one {# approved business hasn't visited in 30 days} other {# approved businesses haven't visited in 30 days}}"
+    },
+    "tiles": {
+      "title": "At a glance",
+      "visitors": "Visitors, last 7 days",
+      "signUps": "New sign-ups, last 7 days",
+      "captains": "Captains",
+      "captainsNote": "with an account",
+      "contractors": "Contractors approved",
+      "agents": "Port agents approved",
+      "requests": "Quote requests, last 30 days",
+      "weekBefore": "{count, number} the week before",
+      "waitingNote": "{count, plural, =0 {nobody waiting} other {# waiting}}",
+      "answered": "{percent}% got an offer"
+    },
+    "waiting": {
+      "title": "Waiting for your call",
+      "text": "Call them, check who they are and what they do, then approve. Nobody is on the site until you do.",
+      "none": "Nobody is waiting.",
+      "days": "{days, plural, =0 {Signed up today} one {Waiting for # day} other {Waiting for # days}}"
+    },
+    "visitors": {
+      "title": "Visitors",
+      "text": "Pages and sources are for the last four weeks.",
+      "weekly": "Visitors per week",
+      "week": "Week from {date}: {count, number}",
+      "weekFrom": "Week from",
+      "count": "Visitors",
+      "table": "Show as a table",
+      "pages": "Most viewed pages",
+      "sources": "How they found the site",
+      "countries": "Where captains are from",
+      "otherCountries": "Other countries"
+    },
+    "pages": {
+      "entering": "Entering Montenegro",
+      "fuel": "Fuel Price",
+      "vignette": "Vignette & Tourist Tax",
+      "contractors": "Contractors",
+      "clearanceIn": "Clearance IN",
+      "portAgents": "Port Agents"
+    },
+    "sources": {
+      "google": "Google",
+      "direct": "Typed the address",
+      "social": "Social media",
+      "links": "Links on other sites"
+    },
+    "demand": {
+      "title": "What captains ask for",
+      "text": "Quote requests in the last 30 days. Only the numbers: what captains write goes to the businesses, not here.",
+      "category": "Category",
+      "sent": "Requests",
+      "answered": "Got an offer",
+      "approved": "Approved businesses",
+      "callWaiting": "{count, plural, one {Nobody approved. # is waiting for your call.} other {Nobody approved. # are waiting for your call.}}",
+      "find": "Nobody approved. Find someone for this."
+    },
+    "list": {
+      "title": "All contractors and port agents",
+      "filters": {
+        "all": "All",
+        "waiting": "Waiting",
+        "approved": "Approved",
+        "declined": "Declined"
+      },
+      "none": "Nobody here.",
+      "lastSeen": "{days, plural, =0 {Last visit today} one {Last visit yesterday} other {Last visit # days ago}}",
+      "offers": "{count, plural, =0 {no offers sent in 30 days} one {# offer sent in 30 days} other {# offers sent in 30 days}}",
+      "quiet": "Hasn't visited in a while. Worth a call.",
+      "remove": "Take off the site",
+      "back": "Back to waiting",
+      "backName": "Move {name} back to waiting"
+    }
   }
 }
