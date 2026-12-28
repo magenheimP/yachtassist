@@ -131,14 +131,15 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   profile once a profile exists. Swap the storage for real accounts in Phase 2,
   before this goes to the live site.
 - **Business profile** (also `/profile`) — **trial version** for contractors and
-  port agents: profile form, waiting / verified / paid, and buttons that stand in
-  for the admin's approval and for payment. An approved one is listed on
+  port agents: profile form, waiting / approved, and buttons that stand in for the
+  admin's approval and show how paid and unpaid work from 2028. An approved one is listed on
   Contractors or Port Agents (`BusinessCard`). Rules in `src/lib/business.ts`.
 - **For contractors** (`/for-businesses`, noindex for now) — why and how contractors
   and port agents get listed. Linked in the footer; the partner sends it to them.
 - **Request a quote** — **trial version**: a button next to each contractor
   category and on Port Agents. A captain describes the job with photos; it reaches
-  only paid businesses in that category, who answer with an offer.
+  approved businesses in that category (from 2028 only paid ones), who answer with
+  an offer.
 - **Contact**.
 - **Admin** (`/admin`, password) — fuel price, Entering Montenegro, Clearance IN,
   Delivery of Goods, Clearance OUT and Duty-Free Fuel.
@@ -180,8 +181,8 @@ payment retries needed. A provider is *visible* if a simple derived rule holds (
 > is approved by the partner after a phone call. Approved but unpaid: name and
 > contact only. Paid: full profile, first in the category, and captains' quote
 > requests. When the payment runs out, back to name and contact; the listing does
-> **not** disappear. Until the end of 2027 the site is free for everyone, so there
-> are no prices yet. This replaces the visibility rule in §6 too. The third part is
+> **not** disappear. **Until the end of 2027 everyone approved gets everything for
+> free**, so there are no prices or payments yet. This replaces the visibility rule in §6 too. The third part is
 > a live chat, not a forum.
 
 ---

@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import {
+  hasFullListing,
   isInCategory,
   type Business,
   type QuoteCategory,
@@ -111,6 +112,7 @@ function newBusiness(details: Partial<Business>): Business {
     photos: [],
     approved: false,
     paid: false,
+    after2027: false,
     ...details,
   };
 }
@@ -259,7 +261,7 @@ export function saveBusiness(next: Business) {
 
 // Stands in for the admin (approval) and for payment.
 export function setBusinessStatus(
-  status: Partial<Pick<Business, "approved" | "paid">>,
+  status: Partial<Pick<Business, "approved" | "paid" | "after2027">>,
 ) {
   const stored = read();
   if (!stored.business) return false;
@@ -270,7 +272,7 @@ export function deleteBusiness() {
   return write({ ...read(), business: null, session: null });
 }
 
-// Reaches only businesses that are approved, paid, and in the category. Returns
+// Reaches only businesses with a full listing in the category. Returns
 // the name of the one that got it (null: nobody), or false if it wasn't saved.
 export function sendQuoteRequest(
   request: Omit<QuoteRequest, "id" | "sentAt" | "delivered" | "offer"> & {
@@ -280,8 +282,8 @@ export function sendQuoteRequest(
   const stored = read();
   const { business } = stored;
   const receiver =
-    business?.approved &&
-    business.paid &&
+    business &&
+    hasFullListing(business) &&
     isInCategory(business, request.category)
       ? business
       : null;

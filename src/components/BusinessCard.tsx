@@ -6,7 +6,7 @@ import {
   MailIcon,
   PhoneIcon,
 } from "@/components/icons";
-import type { Business } from "@/lib/business";
+import { hasFullListing, type Business } from "@/lib/business";
 
 const contactLink =
   "inline-flex min-w-0 items-start gap-2 text-cyan-700 wrap-anywhere hover:text-cyan-600";
@@ -20,20 +20,21 @@ const splitList = (text: string) =>
     .filter(Boolean);
 
 // How visitors see an approved contractor or port agent who signed up: name and
-// contact, or the whole profile if they pay. A list item for the same grids as
-// the other contractor cards; the paid one takes the full width.
+// contact, or the whole profile (see hasFullListing). A list item for the same
+// grids as the other contractor cards; the whole profile takes the full width.
 export function BusinessCard({ business }: { business: Business }) {
   const t = useTranslations("Business");
-  const { name, phone, email, paid } = business;
+  const { name, phone, email } = business;
+  const full = hasFullListing(business);
 
   return (
     <li
       className={`rounded-2xl border bg-white p-5 ${
-        paid ? "border-cyan-600 sm:col-span-2 sm:p-6" : "border-border-soft"
+        full ? "border-cyan-600 sm:col-span-2 sm:p-6" : "border-border-soft"
       }`}
     >
       <div className="flex items-start gap-4">
-        {paid && business.logo && (
+        {full && business.logo && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={business.logo}
@@ -43,7 +44,7 @@ export function BusinessCard({ business }: { business: Business }) {
         )}
         <div className="min-w-0">
           <h3
-            className={`font-semibold wrap-anywhere text-ink ${paid ? "text-xl" : ""}`}
+            className={`font-semibold wrap-anywhere text-ink ${full ? "text-xl" : ""}`}
           >
             {name}
           </h3>
@@ -52,12 +53,12 @@ export function BusinessCard({ business }: { business: Business }) {
               <CheckIcon className="h-3 w-3" />
               {t("verified")}
             </span>
-            {paid && (
+            {full && business.after2027 && (
               <span className="rounded-full bg-cyan-700 px-2.5 py-1 text-white">
                 {t("featured")}
               </span>
             )}
-            {paid && business.urgent && (
+            {full && business.urgent && (
               <span className="rounded-full bg-amber-50 px-2.5 py-1 text-amber-900">
                 {t("urgent")}
               </span>
@@ -66,7 +67,7 @@ export function BusinessCard({ business }: { business: Business }) {
         </div>
       </div>
 
-      {paid && business.about && (
+      {full && business.about && (
         <p className="mt-4 leading-relaxed whitespace-pre-line text-ink-soft">
           {business.about}
         </p>
@@ -81,7 +82,7 @@ export function BusinessCard({ business }: { business: Business }) {
             </a>
           </li>
         )}
-        {paid && business.whatsapp && phone && (
+        {full && business.whatsapp && phone && (
           <li>
             <a
               href={`https://wa.me/${phone.replace(/\D/g, "")}`}
@@ -99,7 +100,7 @@ export function BusinessCard({ business }: { business: Business }) {
             {email}
           </a>
         </li>
-        {paid && business.website && (
+        {full && business.website && (
           <li>
             <a
               href={business.website}
@@ -114,7 +115,7 @@ export function BusinessCard({ business }: { business: Business }) {
         )}
       </ul>
 
-      {paid && <FullProfile business={business} />}
+      {full && <FullProfile business={business} />}
     </li>
   );
 }

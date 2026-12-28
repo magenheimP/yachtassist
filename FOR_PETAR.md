@@ -90,15 +90,16 @@ Izmjena imena, vrste ili kategorije vraća profil na provjeru; slike i opis ne.
 
 **Do kraja 2027. sajt je besplatan za sve**, pa cijena još ne postoji i plaćanje ti
 zasad ne treba. Do tada svaki odobreni ima pun profil i dobija upite. Pravilo o
-plaćanju iznad važi od 2028. Probna dugmad „Mark as paid“ i „Subscription expired“
-pokazuju kako će tada raditi.
+plaćanju iznad važi od 2028. Probno dugme „See how it works
+from 2028“ na profilu firme pokazuje kako će tada raditi (`hasFullListing` u
+`src/lib/business.ts`; na pravom sajtu to ide po datumu, ne po dugmetu).
 
 ## Request a quote (Miloš, 28.12.2026)
 
 1. Pored svake kategorije (i kod port agenata) stoji Request a quote.
 2. Kapetan sa nalogom opiše problem, gdje je i kad mu treba, i doda slike.
-3. Upit stiže **samo onima koji plaćaju** u toj kategoriji. Ko ne plaća, vidi samo
-   koliko je upita propustio.
+3. Do kraja 2027. upit stiže svima odobrenima u toj kategoriji. Od 2028. **samo onima
+   koji plaćaju**; ko ne plaća, vidi samo koliko je upita propustio.
 4. Upiti **ne idu Milošu** (odluka 28.12.2026).
 5. Contractor pošalje ponudu (cijena i poruka), a kapetan je vidi na svom profilu.
 
@@ -108,6 +109,6 @@ stigne ponuda.
 
 ## Još otvoreno
 
-- Kad u kategoriji niko ne plaća, upit zasad ne stiže nikome. Da stigne Milošu je
+- Kad u kategoriji nema nikoga ko prima upite, upit zasad ne stiže nikome. Da stigne Milošu je
   ideja za kasnije. Do tada kapetanu treba jasno reći da niko nije primio upit.
 - Ko vidi profil kapetana: samo on ili i drugi (čeka se Miloš).

@@ -557,9 +557,14 @@
       "waiting": {
         "title": "Waiting for our call",
         "text": "Your profile isn't on the site yet. We'll call you to check who you are and what you do, and then it goes live.",
-        "preview": "Captains can't see you yet. Once you're approved, they see the first card. With a subscription, they see the second."
+        "preview": "Captains can't see you yet. This is what they'll see once you're approved."
       },
-      "free": {
+      "launch": {
+        "title": "You're verified and on the site",
+        "text": "Captains see your full profile, and their quote requests reach you here. It's all free until the end of 2027.",
+        "preview": "This is what captains see now."
+      },
+      "basic": {
         "title": "You're verified and on the site",
         "text": "Captains see your name and contact details. With a subscription, they see your full profile, you come first in your category, and you receive their quote requests.",
         "preview": "The first card is what captains see now. The second is what they see with a subscription."
@@ -572,8 +577,10 @@
     },
     "trial": {
       "title": "Trial controls",
-      "text": "Only for trying this out. On the finished site, we approve you after the call, and the subscription follows your payment.",
+      "text": "Only for trying this out. On the finished site, we approve you after the call, and nothing changes until 2028.",
       "approve": "Approve after the call",
+      "to2028": "See how it works from 2028",
+      "to2027": "Back to 2027",
       "pay": "Mark as paid",
       "expire": "Subscription expired",
       "reset": "Back to waiting"
@@ -636,8 +643,8 @@
     "send": "Send request",
     "error": "This couldn't be saved in your browser. Try removing a photo.",
     "sent": "Your request is sent. Offers show up on your profile.",
-    "trialReceived": "Trial version: {name}, the paid profile in this browser, received it.",
-    "trialNobody": "Trial version: there's no paid profile for this category in this browser, so nobody received it.",
+    "trialReceived": "Trial version: {name}, the business in this browser, received it.",
+    "trialNobody": "Trial version: there's no approved business for this category in this browser, so nobody received it.",
     "seeRequests": "See my requests",
     "signUpText": "Sign up as a captain to describe the job once and get offers from contractors.",
     "captainsOnly": "Only captains can request quotes.",

@@ -3,10 +3,10 @@ import type { ContractorCategory } from "@/lib/contractors";
 // A contractor's or port agent's own profile, and captains' quote requests.
 // The rules (the partner's, December 2026):
 // - Nobody is on the site until the partner has called and approved them.
-// - Approved: Verified, with name and contact only.
-// - Approved and paid: the full profile, on top of the category, and captains'
-//   quote requests for that category.
-// - When the payment runs out, back to name and contact.
+// - Until the end of 2027 the site is free: everyone approved is Verified, has
+//   the full profile, and gets captains' quote requests for their category.
+// - From 2028, that takes a subscription, which also puts them first in the
+//   category. Without one, they stay listed with name and contact only.
 
 export const BUSINESS_KINDS = ["contractor", "agent"] as const;
 export type BusinessKind = (typeof BUSINESS_KINDS)[number];
@@ -35,7 +35,14 @@ export type Business = {
   photos: string[];
   approved: boolean;
   paid: boolean;
+  // Trial only: shows how it works from 2028. The real site goes by the date.
+  after2027: boolean;
 };
+
+// The full profile and the quote requests, as opposed to name and contact.
+export function hasFullListing({ approved, paid, after2027 }: Business) {
+  return approved && (!after2027 || paid);
+}
 
 // Port agents have a page of their own instead of a contractor category.
 export type QuoteCategory = ContractorCategory | "portAgents";
@@ -53,7 +60,7 @@ export type QuoteRequest = {
   photos: string[];
   yacht: string;
   captain: { name: string; email: string; phone: string };
-  // Whether a paid profile in the category was there to receive it.
+  // Whether a business with a full listing in the category was there to receive it.
   delivered: boolean;
   offer?: {
     from: string;

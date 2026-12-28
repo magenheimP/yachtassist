@@ -5,7 +5,12 @@ import { useTranslations } from "next-intl";
 import { BusinessCard } from "@/components/BusinessCard";
 import { BusinessForm } from "@/components/BusinessForm";
 import { QuoteRequestCard } from "@/components/QuoteRequestCard";
-import { isInCategory, type Business, type QuoteRequest } from "@/lib/business";
+import {
+  hasFullListing,
+  isInCategory,
+  type Business,
+  type QuoteRequest,
+} from "@/lib/business";
 import {
   deleteBusiness,
   logOut,
@@ -18,7 +23,7 @@ const outline =
   "min-h-11 rounded-full border border-cyan-700 bg-white px-5 text-sm font-semibold text-cyan-700 transition-colors hover:bg-cyan-50";
 
 // The profile page of a signed-in contractor or port agent: where they stand
-// (waiting, verified, paid), their quote requests, and how captains see them.
+// (waiting, approved, and from 2028 paid or not), their quote requests, and how captains see them.
 export function BusinessDashboard({
   business,
   requests,
@@ -28,8 +33,15 @@ export function BusinessDashboard({
 }) {
   const t = useTranslations("Business");
   const [editing, setEditing] = useState(false);
-  const { approved, paid } = business;
-  const stage = !approved ? "waiting" : paid ? "paid" : "free";
+  const { approved, paid, after2027 } = business;
+  const full = hasFullListing(business);
+  const stage = !approved
+    ? "waiting"
+    : !after2027
+      ? "launch"
+      : paid
+        ? "paid"
+        : "basic";
 
   if (editing || !business.name) {
     return (
@@ -109,17 +121,32 @@ export function BusinessDashboard({
             )}
             {approved && (
               <>
+                {after2027 && (
+                  <button
+                    type="button"
+                    onClick={() => setBusinessStatus({ paid: !paid })}
+                    className={outline}
+                  >
+                    {paid ? t("trial.expire") : t("trial.pay")}
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={() => setBusinessStatus({ paid: !paid })}
+                  onClick={() =>
+                    setBusinessStatus({ after2027: !after2027, paid: false })
+                  }
                   className={outline}
                 >
-                  {paid ? t("trial.expire") : t("trial.pay")}
+                  {after2027 ? t("trial.to2027") : t("trial.to2028")}
                 </button>
                 <button
                   type="button"
                   onClick={() =>
-                    setBusinessStatus({ approved: false, paid: false })
+                    setBusinessStatus({
+                      approved: false,
+                      paid: false,
+                      after2027: false,
+                    })
                   }
                   className={outline}
                 >
@@ -134,14 +161,14 @@ export function BusinessDashboard({
       {approved && (
         <section>
           <h2 className={heading}>{t("requests")}</h2>
-          {!paid && (
+          {!full && (
             <p className="mt-3 leading-relaxed text-ink-soft">
               {missed > 0
                 ? t("missed", { count: missed })
                 : t("requestsLocked")}
             </p>
           )}
-          {paid && received.length === 0 && (
+          {full && received.length === 0 && (
             <p className="mt-3 text-ink-soft">{t("noRequests")}</p>
           )}
           {received.length > 0 && (
@@ -164,8 +191,11 @@ export function BusinessDashboard({
           {t(`stages.${stage}.preview`)}
         </p>
         <ul className="mt-5 grid gap-4 sm:grid-cols-2">
-          <BusinessCard business={business} />
-          {!paid && <BusinessCard business={{ ...business, paid: true }} />}
+          {/* While waiting: as it will be once approved. */}
+          <BusinessCard business={{ ...business, approved: true }} />
+          {stage === "basic" && (
+            <BusinessCard business={{ ...business, paid: true }} />
+          )}
         </ul>
       </section>
 
