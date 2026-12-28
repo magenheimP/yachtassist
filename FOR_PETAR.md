@@ -88,7 +88,8 @@ Izmjena imena, vrste ili kategorije vraća profil na provjeru; slike i opis ne.
 2. Kapetan sa nalogom opiše problem, gdje je i kad mu treba, i doda slike.
 3. Upit stiže **samo onima koji plaćaju** u toj kategoriji. Ko ne plaća, vidi samo
    koliko je upita propustio.
-4. Contractor pošalje ponudu (cijena i poruka), a kapetan je vidi na svom profilu.
+4. Upiti **ne idu Milošu** (odluka 28.12.2026).
+5. Contractor pošalje ponudu (cijena i poruka), a kapetan je vidi na svom profilu.
 
 Za bazu: jedan upit ide na više firmi i može da dobije više ponuda (u probnoj
 verziji samo jednu). Firma treba da dobije email kad stigne upit, a kapetan kad
@@ -97,5 +98,6 @@ stigne ponuda.
 ## Još otvoreno
 
 - Tekst o Miloševoj provjeri na početnoj i na Contractors (čeka se Miloš).
-- Šta biva kad u kategoriji niko ne plaća, a kapetan pošalje upit (čeka se Miloš).
+- Kad u kategoriji niko ne plaća, upit zasad ne stiže nikome. Da stigne Milošu je
+  ideja za kasnije. Do tada kapetanu treba jasno reći da niko nije primio upit.
 - Ko vidi profil kapetana: samo on ili i drugi (čeka se Miloš).
