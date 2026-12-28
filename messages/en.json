@@ -21,7 +21,9 @@
     "myProfile": "My profile",
     "forBusinesses": "For contractors",
     "supplies": "Supplies & Shore Services",
-    "suppliesDescription": "Parts, gas, laundry and flowers."
+    "suppliesDescription": "Parts, gas, laundry and flowers.",
+    "transfers": "Transfers",
+    "transfersDescription": "Taxi, private transfers and rent a car."
   },
   "Footer": {
     "tagline": "Independent yachting information for Montenegro.",
@@ -385,6 +387,18 @@
       "florists": {
         "title": "Florists",
         "description": "Flowers for the boat and for guests."
+      },
+      "taxi": {
+        "title": "Taxi",
+        "description": "Short rides in town and between marinas."
+      },
+      "privateTransfers": {
+        "title": "Private Transfers",
+        "description": "A car or van with a driver, booked ahead, for airports and day trips."
+      },
+      "rentACar": {
+        "title": "Rent a Car",
+        "description": "Cars to drive yourself, by the day or longer."
       }
     },
     "items": {
@@ -414,7 +428,8 @@
       "maxClean": "Laundry.",
       "adriaticaWash": "Laundry."
     },
-    "seeSupplies": "Need parts, gas, laundry or flowers? See <link>Supplies & Shore Services</link>."
+    "seeSupplies": "Need parts, gas, laundry or flowers? See <link>Supplies & Shore Services</link>.",
+    "empty": "Nobody is listed here yet. Is this your business? <link>See how to get listed</link>."
   },
   "Supplies": {
     "kicker": "Local services",
@@ -422,6 +437,12 @@
     "intro": "What you need for the boat and the people on it, from spare parts and gas to laundry and flowers. Pick a category and call them directly, or say what you need once and request a quote.",
     "searchPlaceholder": "Search categories, e.g. laundry",
     "seeContractors": "Need someone to work on the boat? See <link>Contractors</link>. For food and drinks, ask a <agents>port agent</agents>."
+  },
+  "Transfers": {
+    "kicker": "Local services",
+    "title": "Transfers",
+    "intro": "Getting around Montenegro for crew and guests: taxis, private transfers and rental cars. Pick a category and call directly, or describe your trip once and request a quote.",
+    "searchPlaceholder": "Search categories, e.g. taxi"
   },
   "Community": {
     "title": "Community",
@@ -705,7 +726,9 @@
     "sendOffer": "Send offer",
     "verifiedOnly": "Send only to Verified businesses",
     "verifiedOnlyNote": "We called them and checked who they are and what they do. You may get fewer offers.",
-    "onlyVerified": "Verified businesses only"
+    "onlyVerified": "Verified businesses only",
+    "problemPlaceholderTransfer": "From where to where, when, and how many people?",
+    "problemPlaceholderSupply": "What do you need, how much, and by when?"
   },
   "ForBusinesses": {
     "kicker": "For contractors and port agents",

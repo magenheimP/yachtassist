@@ -7,6 +7,7 @@ import {
   type Contractor,
   type ContractorCategory,
 } from "@/lib/contractors";
+import { Link } from "@/i18n/navigation";
 import { BusinessCard } from "@/components/BusinessCard";
 import { CategorySearch } from "@/components/CategorySearch";
 import { QuoteDialog } from "@/components/QuoteDialog";
@@ -24,7 +25,7 @@ import { useProfilePreview } from "@/lib/profilePreview";
 const contactLink =
   "inline-flex min-w-0 items-start gap-2 text-cyan-700 wrap-anywhere hover:text-cyan-600";
 
-// The list on Contractors and on Supplies & Shore Services.
+// The list on Contractors, Supplies & Shore Services and Transfers.
 // Only the categories show at first; tapping one opens its contractors right
 // below it. Native <details>, so every contractor is still in the
 // server-rendered HTML for search engines, and it works without JavaScript.
@@ -111,7 +112,21 @@ export function ContractorDirectory({
                 </button>
               </span>
             </summary>
-            <ul className="grid gap-4 px-4 pt-1 pb-4 sm:grid-cols-2 sm:px-5 sm:pb-5">
+            {countIn(category) === 0 && (
+              <p className="px-5 pt-1 pb-5 text-ink-soft">
+                {t.rich("empty", {
+                  link: (chunks) => (
+                    <Link
+                      href="/for-businesses"
+                      className="font-medium text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+                    >
+                      {chunks}
+                    </Link>
+                  ),
+                })}
+              </p>
+            )}
+            <ul className="grid gap-4 px-4 pt-1 pb-4 empty:hidden sm:grid-cols-2 sm:px-5 sm:pb-5">
               {listed && <BusinessCard business={listed} />}
               {contractors.map((contractor) => (
                 <ContractorCard key={contractor.key} contractor={contractor} />

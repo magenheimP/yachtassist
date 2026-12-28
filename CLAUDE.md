@@ -76,7 +76,7 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   two buttons: Contractors (main) and the Montenegro Guide.
   The footer is hidden here, and the header turns transparent over the photo.
 - **Header** (every page) — the logo, the site's three parts (a **Guide**
-  dropdown, a **Services** dropdown with Contractors, Supplies and Port Agents, and
+  dropdown, a **Services** dropdown with Contractors, Supplies, Transfers and Port Agents, and
   Community; see `src/lib/headerMenus.ts`), and an always-visible **fuel price badge**
   (retail and duty-free) with a **Sign up** button next to it (in the menu on
   phones). Contact is in the footer only. Below `lg` (phones, tablets)
@@ -117,6 +117,8 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   do that (the partner, Dec 2026). Same list and components
   as Contractors, which keeps only trades that work on the boat (`WORK_CATEGORIES`
   and `SUPPLY_CATEGORIES` in `src/lib/contractors.ts`).
+- **Transfers** (`/transfers`) — taxi, private transfers and rent a car
+  (`TRANSFER_CATEGORIES`, same list as Contractors). No companies yet.
 - **Port Agents** (`/port-agents`) — port agents with their contact details. A
   static list in `src/lib/portAgents.ts` (from the partner's list).
 - **Community** (`/community`, noindex, out of the sitemap) — **trial version** of

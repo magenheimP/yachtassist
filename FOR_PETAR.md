@@ -67,6 +67,8 @@ kontraktora, nova početna. Dugmad Save i Request a quote zavise od profila.
 - **Novo: Supplies & Shore Services** (`/supplies`, u meniju pod Services). Contractors
   su samo oni koji rade na brodu; oprema, gas, veš i cvijeće su ovdje.
   „Cleaning & Laundry“ je podijeljeno na dvije kategorije.
+- **Novo: Transfers** (`/transfers`, u meniju pod Services): Taxi, Private Transfers i
+  Rent a Car. Još nema nijedne firme, pa ne ide na pravi sajt dok ih Miloš ne pošalje.
 - **Provisioning** je uklonjen, jer to rade port agenti, koji imaju svoju stranicu.
   Bora Marine i South Star Provisioning nisu na spisku agenata, pa ih sada nema na
   sajtu (Miloš ne želi da se dodaju).

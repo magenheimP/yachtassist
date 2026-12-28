@@ -13,6 +13,7 @@ import {
   type QuoteCategory,
   type QuoteTime,
 } from "@/lib/business";
+import { SUPPLY_CATEGORIES, TRANSFER_CATEGORIES } from "@/lib/contractors";
 import {
   sendQuoteRequest,
   useProfilePreview,
@@ -114,6 +115,14 @@ export function QuoteDialog({
   );
 }
 
+function placeholderKey(category: QuoteCategory) {
+  if (category === "portAgents") return "problemPlaceholderAgent";
+  const isIn = (list: readonly string[]) => list.includes(category);
+  if (isIn(TRANSFER_CATEGORIES)) return "problemPlaceholderTransfer";
+  if (isIn(SUPPLY_CATEGORIES)) return "problemPlaceholderSupply";
+  return "problemPlaceholder";
+}
+
 const primary =
   "inline-flex min-h-12 items-center justify-center rounded-full bg-cyan-700 px-7 font-semibold text-white transition-colors hover:bg-cyan-800";
 
@@ -178,11 +187,7 @@ function QuoteForm({
           rows={5}
           required
           maxLength={2000}
-          placeholder={
-            category === "portAgents"
-              ? t("problemPlaceholderAgent")
-              : t("problemPlaceholder")
-          }
+          placeholder={t(placeholderKey(category))}
           value={problem}
           onChange={(event) => setProblem(event.target.value)}
           className={`${control} mt-2.5`}

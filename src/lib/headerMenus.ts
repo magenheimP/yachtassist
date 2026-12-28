@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { BagIcon, UsersIcon, WrenchIcon } from "@/components/icons";
+import { BagIcon, CarIcon, UsersIcon, WrenchIcon } from "@/components/icons";
 import { HUB_SECTIONS } from "@/lib/hub";
 
 // The header's two dropdowns, Guide and Services. Community is a plain link
@@ -38,6 +38,12 @@ export function useHeaderMenuItems(): Record<HeaderMenuKey, HeaderMenuItem[]> {
         icon: BagIcon,
         label: nav("supplies"),
         description: nav("suppliesDescription"),
+      },
+      {
+        href: "/transfers",
+        icon: CarIcon,
+        label: nav("transfers"),
+        description: nav("transfersDescription"),
       },
       {
         href: "/port-agents",

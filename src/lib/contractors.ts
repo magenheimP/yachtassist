@@ -1,5 +1,6 @@
 // The Contractors page (whoever works on the boat) and the Supplies & Shore
-// Services page (what you buy or need ashore), both grouped by category. Built from the
+// Services page (what you buy or need ashore) and the Transfers page, all grouped
+// by category. Built from the
 // Porto Montenegro contractor list (October 2026), with its catch-all "Small
 // work" section split into real trades and duplicate entries merged into one
 // contractor listed under several categories.
@@ -10,7 +11,8 @@
 // Contractors.items.<key> in the messages. Write phones as "+382 69 123 456".
 //
 // To add a category: add its key to WORK_CATEGORIES (Contractors) or
-// SUPPLY_CATEGORIES (Supplies & Shore Services), in page order, and
+// SUPPLY_CATEGORIES (Supplies & Shore Services) or TRANSFER_CATEGORIES (Transfers),
+// in page order, and
 // a title and description under Contractors.categories.<key>.
 export const WORK_CATEGORIES = [
   "engines",
@@ -35,9 +37,17 @@ export const SUPPLY_CATEGORIES = [
   "florists",
 ] as const;
 
+// Transfers. No companies yet: the partner will send them.
+export const TRANSFER_CATEGORIES = [
+  "taxi",
+  "privateTransfers",
+  "rentACar",
+] as const;
+
 export const CONTRACTOR_CATEGORIES = [
   ...WORK_CATEGORIES,
   ...SUPPLY_CATEGORIES,
+  ...TRANSFER_CATEGORIES,
 ] as const;
 
 export type ContractorCategory = (typeof CONTRACTOR_CATEGORIES)[number];

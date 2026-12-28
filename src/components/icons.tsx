@@ -323,6 +323,25 @@ export function BagIcon({ className }: IconProps) {
   );
 }
 
+export function CarIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="m5 11 1.6-4.6A2 2 0 0 1 8.5 5h7a2 2 0 0 1 1.9 1.4L19 11" />
+      <path d="M3 17v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4Z" />
+      <path d="M5.5 17v2M18.5 17v2M6.5 14h.01M17.5 14h.01" />
+    </svg>
+  );
+}
+
 export function DepartIcon({ className }: IconProps) {
   return (
     <svg
