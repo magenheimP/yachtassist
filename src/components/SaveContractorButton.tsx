@@ -11,11 +11,19 @@ import {
 
 // Saves a contractor to the captain's profile. For someone not signed in, it
 // still saves, then goes to Sign up.
-export function SaveContractorButton({ id, name }: { id: string; name: string }) {
+export function SaveContractorButton({
+  id,
+  name,
+}: {
+  id: string;
+  name: string;
+}) {
   const t = useTranslations("Contractors.save");
   const router = useRouter();
   const preview = useProfilePreview();
   const saved = preview?.saved.includes(id) ?? false;
+
+  if (preview?.business) return null; // Only captains save contractors.
 
   return (
     <button

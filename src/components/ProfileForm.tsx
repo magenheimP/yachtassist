@@ -1,33 +1,13 @@
 "use client";
 
-import { useId, useState, type ComponentProps, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { control, fieldLabel, SelectField } from "@/components/CalculatorParts";
 import { PhotoField } from "@/components/PhotoField";
+import { TextField } from "@/components/TextField";
 import { newYacht, type Profile, type Yacht } from "@/lib/profilePreview";
 import { BOAT_TYPES } from "@/lib/signupOptions";
 import { VIGNETTE_USES } from "@/lib/vignette";
-
-function TextField({
-  label,
-  ...input
-}: { label: string } & ComponentProps<"input">) {
-  const id = useId();
-  return (
-    <div>
-      <label htmlFor={id} className={fieldLabel}>
-        {label}
-      </label>
-      <input
-        id={id}
-        type="text"
-        maxLength={100}
-        {...input}
-        className={`${control} mt-2.5`}
-      />
-    </div>
-  );
-}
 
 const sectionHeading = "text-xl font-medium tracking-tight text-ink";
 
@@ -215,7 +195,9 @@ export function ProfileForm({
             onClick={() => set({ yachts: [...draft.yachts, newYacht()] })}
             className="min-h-11 rounded-full border border-cyan-700 px-5 text-sm font-semibold text-cyan-700 transition-colors hover:bg-cyan-50"
           >
-            {draft.yachts.length ? t("form.addAnotherYacht") : t("form.addYacht")}
+            {draft.yachts.length
+              ? t("form.addAnotherYacht")
+              : t("form.addYacht")}
           </button>
         </div>
       </section>

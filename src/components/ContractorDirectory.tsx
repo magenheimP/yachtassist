@@ -8,7 +8,9 @@ import {
   type Contractor,
   type ContractorCategory,
 } from "@/lib/contractors";
+import { BusinessCard } from "@/components/BusinessCard";
 import { CategorySearch } from "@/components/CategorySearch";
+import { QuoteDialog } from "@/components/QuoteDialog";
 import { SaveContractorButton } from "@/components/SaveContractorButton";
 import {
   ChevronDownIcon,
@@ -17,6 +19,8 @@ import {
   MapPinIcon,
   PhoneIcon,
 } from "@/components/icons";
+import { isInCategory } from "@/lib/business";
+import { useProfilePreview } from "@/lib/profilePreview";
 
 const contactLink =
   "inline-flex min-w-0 items-start gap-2 text-cyan-700 wrap-anywhere hover:text-cyan-600";
@@ -25,8 +29,18 @@ const contactLink =
 // below it. Native <details>, so every contractor is still in the
 // server-rendered HTML for search engines, and it works without JavaScript.
 // Picking categories in the search field leaves only those, already open.
+// "Request a quote" next to each category sends the job to its paying
+// contractors. The contractor who signed up in this browser is listed too, once
+// approved (trial version, src/lib/profilePreview.ts).
 export function ContractorDirectory() {
   const t = useTranslations("Contractors");
+  const quotes = useTranslations("Quotes");
+  const [quoteFor, setQuoteFor] = useState<ContractorCategory | null>(null);
+  const listing = useProfilePreview()?.listing;
+  const listingIn = (category: ContractorCategory) =>
+    listing && isInCategory(listing, category) ? listing : null;
+  const countIn = (category: ContractorCategory) =>
+    contractorsIn(category).length + (listingIn(category) ? 1 : 0);
   const [selected, setSelected] = useState<ContractorCategory[]>([]);
 
   const filtering = selected.length > 0;
@@ -42,7 +56,7 @@ export function ContractorDirectory() {
             value: category,
             label: t(`categories.${category}.title`),
             description: t(`categories.${category}.description`),
-            count: contractorsIn(category).length,
+            count: countIn(category),
           }))}
           selected={selected}
           onChange={setSelected}
@@ -50,6 +64,7 @@ export function ContractorDirectory() {
       </div>
       {shown.map((category) => {
         const contractors = contractorsIn(category);
+        const listed = listingIn(category);
         return (
           <details
             // A new key starts it open when picked, closed in the full list.
@@ -58,8 +73,8 @@ export function ContractorDirectory() {
             id={category}
             className="group scroll-mt-24 rounded-2xl border border-border-soft bg-white transition-colors open:bg-surface-alt hover:border-cyan-300"
           >
-            <summary className="flex cursor-pointer list-none items-center gap-4 rounded-2xl px-5 py-4 focus-visible:ring-4 focus-visible:ring-cyan-500/20 focus-visible:outline-none [&::-webkit-details-marker]:hidden">
-              <div className="min-w-0 flex-1">
+            <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl px-5 py-4 focus-visible:ring-4 focus-visible:ring-cyan-500/20 focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+              <div className="min-w-0 flex-1 basis-40">
                 <h2 className="text-lg font-semibold tracking-tight text-ink">
                   {t(`categories.${category}.title`)}
                 </h2>
@@ -67,12 +82,30 @@ export function ContractorDirectory() {
                   {t(`categories.${category}.description`)}
                 </p>
               </div>
-              <span className="rounded-full bg-cyan-50 px-2.5 py-1 text-xs font-semibold text-cyan-800">
-                {contractors.length}
+              <span className="rounded-full bg-cyan-50 px-2.5 py-1 text-xs font-semibold text-cyan-800 sm:order-2">
+                {countIn(category)}
               </span>
-              <ChevronDownIcon className="h-5 w-5 shrink-0 text-cyan-600 transition-transform group-open:rotate-180" />
+              <ChevronDownIcon className="h-5 w-5 shrink-0 text-cyan-600 transition-transform group-open:rotate-180 sm:order-3" />
+              {/* Next to the category; on phones on a line of its own. */}
+              <span className="w-full sm:order-1 sm:w-auto">
+                <button
+                  type="button"
+                  aria-label={quotes("buttonFor", {
+                    category: t(`categories.${category}.title`),
+                  })}
+                  onClick={(event) => {
+                    // Not a click on the category: don't open or close it.
+                    event.preventDefault();
+                    setQuoteFor(category);
+                  }}
+                  className="min-h-11 rounded-full border border-cyan-700 bg-white px-4 text-sm font-semibold text-cyan-700 transition-colors hover:bg-cyan-50"
+                >
+                  {quotes("button")}
+                </button>
+              </span>
             </summary>
             <ul className="grid gap-4 px-4 pt-1 pb-4 sm:grid-cols-2 sm:px-5 sm:pb-5">
+              {listed && <BusinessCard business={listed} />}
               {contractors.map((contractor) => (
                 <ContractorCard key={contractor.key} contractor={contractor} />
               ))}
@@ -80,6 +113,9 @@ export function ContractorDirectory() {
           </details>
         );
       })}
+      {quoteFor && (
+        <QuoteDialog category={quoteFor} onClose={() => setQuoteFor(null)} />
+      )}
     </div>
   );
 }

@@ -119,10 +119,9 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   below them the **Duty-Free Fuel** guide (eligibility, documents, bunkering
   steps), an article edited in `/admin` with built-in text in
   `src/content/dutyFreeFuel.ts`.
-- **Sign up** (`/sign-up`) — pick captain or contractor. **Trial flow**: a
-  captain goes straight to a profile (below); a contractor leaves an email, saved
-  in `NewsletterSignup` with a `role` (`src/lib/signup.ts`). Still needed: real
-  accounts (Phase 2), an admin list of sign-ups and a privacy notice.
+- **Sign up** (`/sign-up`) — pick captain or contractor (port agents too).
+  **Trial flow**: straight to a profile kept in the browser; nothing is sent.
+  Still needed: real accounts (Phase 2) and a privacy notice.
 - **Log in** (`/log-in`, noindex) — trial: finds the browser's profile by email.
   The password field on both pages is a dummy; it's never read, sent or stored.
 - **Captain's profile** (`/profile`, noindex) — **trial version**: details, yachts,
@@ -131,6 +130,13 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   Contractor cards have a Save button; the header's Sign up button becomes My
   profile once a profile exists. Swap the storage for real accounts in Phase 2,
   before this goes to the live site.
+- **Business profile** (also `/profile`) — **trial version** for contractors and
+  port agents: profile form, waiting / verified / paid, and buttons that stand in
+  for the admin's approval and for payment. An approved one is listed on
+  Contractors or Port Agents (`BusinessCard`). Rules in `src/lib/business.ts`.
+- **Request a quote** — **trial version**: a button next to each contractor
+  category and on Port Agents. A captain describes the job with photos; it reaches
+  only paid businesses in that category, who answer with an offer.
 - **Contact**.
 - **Admin** (`/admin`, password) — fuel price, Entering Montenegro, Clearance IN,
   Delivery of Goods, Clearance OUT and Duty-Free Fuel.
@@ -167,6 +173,13 @@ to the top of their category. IMPORTANT: these are **one-time, fixed-duration
 purchases, not recurring subscriptions** — no dunning, no auto-renew, no failed-
 payment retries needed. A provider is *visible* if a simple derived rule holds (see
 §6).
+
+> **Update (Dec 2026, the partner):** listings work differently now. Every business
+> is approved by the partner after a phone call. Approved but unpaid: name and
+> contact only. Paid: full profile, first in the category, and captains' quote
+> requests. When the payment runs out, back to name and contact; the listing does
+> **not** disappear. This replaces the visibility rule in §6 too. The third part is
+> a live chat, not a forum.
 
 ---
 

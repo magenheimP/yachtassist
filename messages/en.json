@@ -255,7 +255,7 @@
   "Contractors": {
     "kicker": "Local services",
     "title": "Contractors",
-    "intro": "Local contractors for yachts in Montenegro, from engine servicing to provisioning and help ashore. Pick a category, then call or email them directly.",
+    "intro": "Local contractors for yachts in Montenegro, from engine servicing to provisioning and help ashore. Pick a category and call them directly, or describe the job once and request a quote.",
     "save": {
       "save": "Save",
       "saved": "Saved",
@@ -427,7 +427,7 @@
   "SignUp": {
     "kicker": "Sign up",
     "title": "Join Yacht Assist",
-    "intro": "Captains can set up a profile, add their yacht and save contractors. Contractor accounts are opening soon.",
+    "intro": "Captains can add their yacht, save contractors and ask for quotes. Contractors and port agents can get listed.",
     "roleQuestion": "How will you use Yacht Assist?",
     "roles": {
       "captain": {
@@ -436,7 +436,7 @@
       },
       "contractor": {
         "title": "I'm a contractor",
-        "description": "For businesses that work on yachts in Montenegro."
+        "description": "For businesses that work on yachts in Montenegro, and port agents."
       }
     },
     "emailLabel": "Email address",
@@ -450,20 +450,14 @@
     },
     "submit": {
       "captain": "Create my profile",
-      "contractor": "Sign up as a contractor"
+      "contractor": "Create my business profile"
     },
-    "submitting": "Signing up…",
-    "error": "Something went wrong. Check your email address and try again.",
-    "note": {
-      "captain": "This is a trial version. Your profile is kept only in this browser, on this device.",
-      "contractor": "We'll only use your email to contact you about your Yacht Assist account."
-    },
+    "error": "This couldn't be saved in your browser. Please try again.",
+    "note": "This is a trial version. Your profile is kept only in this browser, on this device.",
     "exists": "There's already a profile with this email. Log in instead.",
     "haveAccount": "Already have an account? <link>Log in</link>",
     "alreadyTitle": "You're already signed up",
-    "openProfile": "Open my profile",
-    "successTitle": "You're on the list",
-    "successText": "We'll write to {email} when accounts open."
+    "openProfile": "Open my profile"
   },
   "LogIn": {
     "kicker": "Welcome back",
@@ -534,8 +528,127 @@
       "removeYacht": "Remove this yacht",
       "save": "Save profile",
       "cancel": "Cancel",
-      "saveError": "This couldn't be saved in your browser. Try removing a photo."
+      "saveError": "This couldn't be saved in your browser. Try removing a photo.",
+      "addPhotos": "{count, plural, one {Add a photo} other {Add photos (up to #)}}"
+    },
+    "quoteRequests": "My quote requests"
+  },
+  "Business": {
+    "verified": "Verified",
+    "featured": "Featured",
+    "urgent": "Takes urgent calls",
+    "viewFull": "View full profile",
+    "worksIn": "Works in",
+    "brands": "Brands",
+    "languages": "Languages",
+    "workPhoto": "Photo of their work {number}",
+    "kinds": {
+      "contractor": "Contractor",
+      "agent": "Port agent"
+    },
+    "createTitle": "Create your business profile",
+    "editTitle": "Edit your business profile",
+    "createIntro": "We call every business before it appears on the site, to check who you are and what you do.",
+    "edit": "Edit profile",
+    "stages": {
+      "waiting": {
+        "title": "Waiting for our call",
+        "text": "Your profile isn't on the site yet. We'll call you to check who you are and what you do, and then it goes live.",
+        "preview": "Captains can't see you yet. Once you're approved, they see the first card. With a subscription, they see the second."
+      },
+      "free": {
+        "title": "You're verified and on the site",
+        "text": "Captains see your name and contact details. With a subscription, they see your full profile, you come first in your category, and you receive their quote requests.",
+        "preview": "The first card is what captains see now. The second is what they see with a subscription."
+      },
+      "paid": {
+        "title": "Your full profile is live",
+        "text": "You come first in your category, and captains' quote requests reach you here.",
+        "preview": "This is what captains see now."
+      }
+    },
+    "trial": {
+      "title": "Trial controls",
+      "text": "Only for trying this out. On the finished site, we approve you after the call, and the subscription follows your payment.",
+      "approve": "Approve after the call",
+      "pay": "Mark as paid",
+      "expire": "Subscription expired",
+      "reset": "Back to waiting"
+    },
+    "requests": "Quote requests",
+    "noRequests": "No requests yet. They show up here as soon as a captain sends one in your category.",
+    "requestsLocked": "Captains' quote requests go only to businesses with a subscription.",
+    "missed": "{count, plural, one {You missed # quote request in your category.} other {You missed # quote requests in your category.}} They go only to businesses with a subscription.",
+    "previewTitle": "How captains see you",
+    "logOut": "Log out",
+    "delete": "Delete profile",
+    "deleteConfirm": "Delete your business profile from this browser? This can't be undone.",
+    "form": {
+      "kind": "What are you?",
+      "categories": "What do you do? Pick all that apply",
+      "name": "Business name",
+      "email": "Email",
+      "phone": "Phone",
+      "whatsapp": "This number is on WhatsApp",
+      "website": "Website (optional)",
+      "logo": "Logo",
+      "about": "About your business",
+      "aboutPlaceholder": "What you do, for how long, and what you're best at",
+      "areas": "Where you work",
+      "brands": "Brands you work with",
+      "brandsPlaceholder": "e.g. Volvo Penta, Yanmar",
+      "languages": "Languages",
+      "languagesPlaceholder": "e.g. English, Italian",
+      "urgent": "We take urgent calls, also at night and on weekends",
+      "photos": "Photos of your work",
+      "submit": "Send for approval",
+      "recheckNote": "If you change the business name or what you do, we'll call you again before your profile is back on the site.",
+      "errors": {
+        "category": "Pick at least one thing you do.",
+        "website": "That website address doesn't look right."
+      }
     }
+  },
+  "Quotes": {
+    "button": "Request a quote",
+    "buttonFor": "Request a quote: {category}",
+    "pitch": "Describe what you need once and let port agents send you their offers.",
+    "title": "Request a quote: {category}",
+    "close": "Close",
+    "intro": "Describe the job once. The more detail, the better the offers.",
+    "problem": "What do you need?",
+    "problemPlaceholder": "What's wrong, since when, and what have you tried?",
+    "problemPlaceholderAgent": "When do you arrive, where, and what should the agent handle?",
+    "photos": "Photos (optional)",
+    "place": "Where is the yacht?",
+    "placePlaceholder": "e.g. Porto Montenegro, Tivat",
+    "time": "When do you need it?",
+    "times": {
+      "asap": "As soon as possible",
+      "thisWeek": "This week",
+      "flexible": "I'm flexible"
+    },
+    "yacht": "Which yacht?",
+    "shareNote": "The businesses that receive this see your name, yacht, email and phone, so they can reach you.",
+    "send": "Send request",
+    "error": "This couldn't be saved in your browser. Try removing a photo.",
+    "sent": "Your request is sent. Offers show up on your profile.",
+    "trialReceived": "Trial version: {name}, the paid profile in this browser, received it.",
+    "trialNobody": "Trial version: there's no paid profile for this category in this browser, so nobody received it.",
+    "seeRequests": "See my requests",
+    "signUpText": "Sign up as a captain to describe the job once and get offers from contractors.",
+    "captainsOnly": "Only captains can request quotes.",
+    "signUp": "Sign up",
+    "logIn": "Log in",
+    "photoAlt": "Photo {number} from the captain",
+    "aCaptain": "A captain",
+    "waiting": "Waiting for offers",
+    "offerFrom": "Offer from {name}",
+    "yourOffer": "Your offer",
+    "price": "Your price",
+    "pricePlaceholder": "e.g. €350, or €60 per hour",
+    "offerText": "Message to the captain (optional)",
+    "sendOffer": "Send offer"
   },
   "Contact": {
     "title": "Contact",

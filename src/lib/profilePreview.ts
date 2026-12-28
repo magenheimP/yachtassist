@@ -1,14 +1,20 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import {
+  isInCategory,
+  type Business,
+  type QuoteCategory,
+  type QuoteRequest,
+} from "@/lib/business";
 import type { BoatType } from "@/lib/signupOptions";
 import type { VignetteUse } from "@/lib/vignette";
 
-// TRIAL VERSION of the captain's profile. There are no accounts yet (Phase 2),
-// so the profile and the saved contractors live only in this browser's
-// localStorage: no password, nothing sent to the server. Replace this file with
-// real, signed-in data when accounts exist; the components only use the
-// functions exported here.
+// TRIAL VERSION of accounts. There are none yet (Phase 2), so one captain, one
+// business (contractor or port agent) and the quote requests between them live
+// only in this browser's localStorage: no password, no payment, nothing sent to
+// the server. Replace this file with real, signed-in data when accounts exist;
+// the components only use the functions exported here.
 
 export type Yacht = {
   id: string;
@@ -32,15 +38,33 @@ export type Profile = {
   yachts: Yacht[];
 };
 
-// What the page sees: nothing at all unless someone is signed in. `saved` holds
-// contractor keys (src/lib/contractors.ts).
-type Preview = { profile: Profile | null; saved: string[] };
+// What the page sees. `profile` or `business` is whoever is signed in (one at a
+// time). `saved` holds the captain's contractor keys (src/lib/contractors.ts).
+type Preview = {
+  profile: Profile | null;
+  saved: string[];
+  business: Business | null;
+  // The business as visitors see it: only once approved, whoever is signed in.
+  listing: Business | null;
+  requests: QuoteRequest[];
+};
 // What the browser keeps, also after logging out.
-type Stored = Preview & { signedIn: boolean };
+type Stored = {
+  profile: Profile | null;
+  saved: string[];
+  business: Business | null;
+  requests: QuoteRequest[];
+  session: "captain" | "business" | null;
+};
 
 const STORAGE_KEY = "yachtassist-profile-preview";
-const SIGNED_OUT: Preview = { profile: null, saved: [] };
-const EMPTY: Stored = { ...SIGNED_OUT, signedIn: false };
+const EMPTY: Stored = {
+  profile: null,
+  saved: [],
+  business: null,
+  requests: [],
+  session: null,
+};
 
 export function newYacht(): Yacht {
   return {
@@ -69,6 +93,28 @@ export function newProfile(details: Partial<Profile> = {}): Profile {
   };
 }
 
+function newBusiness(details: Partial<Business>): Business {
+  return {
+    kind: "contractor",
+    name: "",
+    email: "",
+    phone: "",
+    whatsapp: false,
+    website: "",
+    categories: [],
+    areas: [],
+    about: "",
+    brands: "",
+    languages: "",
+    urgent: false,
+    logo: "",
+    photos: [],
+    approved: false,
+    paid: false,
+    ...details,
+  };
+}
+
 const listeners = new Set<() => void>();
 let cachedRaw: string | null = null;
 let cached: Stored = EMPTY;
@@ -88,7 +134,11 @@ function read(): Stored {
     cached = {
       profile: data.profile ? newProfile(data.profile) : null,
       saved: Array.isArray(data.saved) ? data.saved : [],
-      signedIn: Boolean(data.profile && data.signedIn),
+      business: data.business ? newBusiness(data.business) : null,
+      requests: Array.isArray(data.requests) ? data.requests : [],
+      // `signedIn` is from before businesses could sign up.
+      session:
+        data.session ?? (data.profile && data.signedIn ? "captain" : null),
     };
   } catch {
     cached = EMPTY;
@@ -123,37 +173,146 @@ export function useProfilePreview(): Preview | null {
     read,
     () => null,
   );
-  return stored && !stored.signedIn ? SIGNED_OUT : stored;
+  if (!stored) return null;
+  const { profile, saved, business, requests, session } = stored;
+  const captain = session === "captain" ? profile : null;
+  return {
+    profile: captain,
+    saved: captain ? saved : [],
+    business: session === "business" ? business : null,
+    listing: business?.approved ? business : null,
+    requests: session ? requests : [],
+  };
 }
 
 const sameEmail = (a: string, b: string) =>
   a.trim().toLowerCase() === b.trim().toLowerCase();
 
-// The browser keeps one profile: a new email replaces the earlier one.
+const emailTaken = ({ profile, business }: Stored, email: string) =>
+  [profile, business].some(
+    (account) => account && sameEmail(account.email, email),
+  );
+
+type SignUpResult = "ok" | "exists" | "failed";
+
+// The browser keeps one captain and one business: a new email replaces the
+// earlier one of the same kind.
 export function signUpCaptain(details: {
   email: string;
   country: string;
-}): "ok" | "exists" | "failed" {
+}): SignUpResult {
   const stored = read();
-  if (stored.profile && sameEmail(stored.profile.email, details.email))
-    return "exists";
+  if (emailTaken(stored, details.email)) return "exists";
   const ok = write({
+    ...stored,
     profile: newProfile(details),
     // A contractor saved just before signing up comes along.
     saved: stored.profile ? [] : stored.saved,
-    signedIn: true,
+    requests: [],
+    session: "captain",
+  });
+  return ok ? "ok" : "failed";
+}
+
+export function signUpBusiness(email: string): SignUpResult {
+  const stored = read();
+  if (emailTaken(stored, email)) return "exists";
+  const ok = write({
+    ...stored,
+    business: newBusiness({ email }),
+    // They went to the earlier business, not this one.
+    requests: stored.requests.map((request) => ({
+      ...request,
+      delivered: false,
+    })),
+    session: "business",
   });
   return ok ? "ok" : "failed";
 }
 
 export function logIn(email: string) {
   const stored = read();
-  if (!stored.profile || !sameEmail(stored.profile.email, email)) return false;
-  return write({ ...stored, signedIn: true });
+  if (stored.profile && sameEmail(stored.profile.email, email))
+    return write({ ...stored, session: "captain" });
+  if (stored.business && sameEmail(stored.business.email, email))
+    return write({ ...stored, session: "business" });
+  return false;
 }
 
 export function logOut() {
-  return write({ ...read(), signedIn: false });
+  return write({ ...read(), session: null });
+}
+
+// A new name, kind or category has to be checked again before it's shown.
+export function saveBusiness(next: Business) {
+  const stored = read();
+  const before = stored.business;
+  const sameIdentity =
+    before?.name === next.name &&
+    before.kind === next.kind &&
+    [...before.categories].sort().join() === [...next.categories].sort().join();
+  return write({
+    ...stored,
+    business: { ...next, approved: next.approved && sameIdentity },
+  });
+}
+
+// Stands in for the admin (approval) and for payment.
+export function setBusinessStatus(
+  status: Partial<Pick<Business, "approved" | "paid">>,
+) {
+  const stored = read();
+  if (!stored.business) return false;
+  return write({ ...stored, business: { ...stored.business, ...status } });
+}
+
+export function deleteBusiness() {
+  return write({ ...read(), business: null, session: null });
+}
+
+// Reaches only businesses that are approved, paid, and in the category. Returns
+// the name of the one that got it (null: nobody), or false if it wasn't saved.
+export function sendQuoteRequest(
+  request: Omit<QuoteRequest, "id" | "sentAt" | "delivered" | "offer"> & {
+    category: QuoteCategory;
+  },
+): string | null | false {
+  const stored = read();
+  const { business } = stored;
+  const receiver =
+    business?.approved &&
+    business.paid &&
+    isInCategory(business, request.category)
+      ? business
+      : null;
+  const ok = write({
+    ...stored,
+    requests: [
+      {
+        ...request,
+        id: crypto.randomUUID(),
+        sentAt: new Date().toISOString(),
+        delivered: receiver !== null,
+      },
+      ...stored.requests,
+    ],
+  });
+  return ok && (receiver?.name ?? null);
+}
+
+export function sendOffer(id: string, price: string, text: string) {
+  const stored = read();
+  const { business } = stored;
+  if (!business) return false;
+  const { name: from, phone, email } = business;
+  return write({
+    ...stored,
+    requests: stored.requests.map((request) =>
+      request.id === id
+        ? { ...request, offer: { from, phone, email, price, text } }
+        : request,
+    ),
+  });
 }
 
 export function saveProfile(profile: Profile) {
@@ -178,5 +337,11 @@ export function toggleSavedContractor(key: string) {
 }
 
 export function deleteProfile() {
-  return write(EMPTY);
+  return write({
+    ...read(),
+    profile: null,
+    saved: [],
+    requests: [],
+    session: null,
+  });
 }

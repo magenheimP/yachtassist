@@ -15,7 +15,8 @@ export function AccountLink({
   onClick?: () => void;
 }) {
   const t = useTranslations("Nav");
-  const profile = useProfilePreview()?.profile;
+  const preview = useProfilePreview();
+  const profile = preview?.profile ?? preview?.business;
   const layout =
     placement === "header"
       ? "hidden min-h-11 shrink-0 text-sm sm:flex"

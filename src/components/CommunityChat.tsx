@@ -21,10 +21,14 @@ import { useProfilePreview, type Profile } from "@/lib/profilePreview";
 export function CommunityChat() {
   const preview = useProfilePreview();
   if (!preview) return <div className="min-h-[34rem]" />;
-  return preview.profile ? <Chat profile={preview.profile} /> : <Guest />;
+  return preview.profile ? (
+    <Chat profile={preview.profile} />
+  ) : (
+    <Guest canSignUp={!preview.business} />
+  );
 }
 
-function Guest() {
+function Guest({ canSignUp }: { canSignUp: boolean }) {
   const t = useTranslations("Community");
   return (
     <div>
@@ -33,20 +37,22 @@ function Guest() {
           {t("guestTitle")}
         </h2>
         <p className="mt-2 leading-relaxed text-ink-soft">{t("guestText")}</p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Link
-            href="/sign-up"
-            className="inline-flex min-h-12 items-center rounded-full bg-cyan-700 px-7 font-semibold text-white transition-colors hover:bg-cyan-800"
-          >
-            {t("signUp")}
-          </Link>
-          <Link
-            href="/log-in"
-            className="font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
-          >
-            {t("logIn")}
-          </Link>
-        </div>
+        {canSignUp && (
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link
+              href="/sign-up"
+              className="inline-flex min-h-12 items-center rounded-full bg-cyan-700 px-7 font-semibold text-white transition-colors hover:bg-cyan-800"
+            >
+              {t("signUp")}
+            </Link>
+            <Link
+              href="/log-in"
+              className="font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+            >
+              {t("logIn")}
+            </Link>
+          </div>
+        )}
       </div>
       <ul className="mt-6 grid gap-4 sm:grid-cols-3">
         {CHAT_CHANNELS.map((channel) => (

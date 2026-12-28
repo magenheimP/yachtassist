@@ -6,7 +6,11 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { control, fieldLabel } from "@/components/CalculatorParts";
 import { PasswordField } from "@/components/PasswordField";
 import { AnchorIcon, WrenchIcon } from "@/components/icons";
-import { signUpCaptain, useProfilePreview } from "@/lib/profilePreview";
+import {
+  signUpBusiness,
+  signUpCaptain,
+  useProfilePreview,
+} from "@/lib/profilePreview";
 import {
   MAX_COUNTRY_LENGTH,
   MAX_EMAIL_LENGTH,
@@ -16,12 +20,9 @@ import {
 
 const ROLE_ICONS = { captain: AnchorIcon, contractor: WrenchIcon };
 
-type Status = "idle" | "submitting" | "success" | "error" | "exists";
-
-// Captain or contractor first; the short form appears once one is picked.
-// Trial version: a captain gets a profile kept in this browser and nothing is
-// sent (src/lib/profilePreview.ts); a contractor leaves an email for when
-// accounts open (src/lib/signup.ts).
+// Captain or contractor (port agents too) first; the short form appears once one
+// is picked. Trial version: the profile is kept in this browser and nothing is
+// sent (src/lib/profilePreview.ts).
 export function SignUpForm() {
   const t = useTranslations("SignUp");
   const [role, setRole] = useState<SignUpRole | null>(null);
@@ -29,34 +30,19 @@ export function SignUpForm() {
   const [country, setCountry] = useState("");
   const router = useRouter();
   const preview = useProfilePreview();
-  const [status, setStatus] = useState<Status>("idle");
+  const [error, setError] = useState<"exists" | "failed" | null>(null);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (role === "captain") {
-      const result = signUpCaptain({
-        email: email.trim(),
-        country: country.trim(),
-      });
-      if (result === "ok") router.push("/profile");
-      else setStatus(result === "exists" ? "exists" : "error");
-      return;
-    }
-    setStatus("submitting");
-    try {
-      const response = await fetch("/api/signup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ role, email }),
-      });
-      if (!response.ok) throw new Error("request_failed");
-      setStatus("success");
-    } catch {
-      setStatus("error");
-    }
+    const result =
+      role === "captain"
+        ? signUpCaptain({ email: email.trim(), country: country.trim() })
+        : signUpBusiness(email.trim());
+    if (result === "ok") router.push("/profile");
+    else setError(result);
   }
 
-  if (preview?.profile) {
+  if (preview?.profile || preview?.business) {
     return (
       <div className="rounded-2xl border border-border-soft bg-white p-6 sm:p-8">
         <h2 className="text-2xl font-medium tracking-tight text-ink">
@@ -68,22 +54,6 @@ export function SignUpForm() {
         >
           {t("openProfile")}
         </Link>
-      </div>
-    );
-  }
-
-  if (status === "success") {
-    return (
-      <div
-        role="status"
-        className="rounded-2xl border border-cyan-300 bg-cyan-50 p-6 sm:p-8"
-      >
-        <h2 className="text-2xl font-medium tracking-tight text-ink">
-          {t("successTitle")}
-        </h2>
-        <p className="mt-2 leading-relaxed text-ink-soft">
-          {t("successText", { email: email.trim() })}
-        </p>
       </div>
     );
   }
@@ -146,46 +116,36 @@ export function SignUpForm() {
             />
           </div>
 
+          <PasswordField id="sign-up-password" />
           {role === "captain" && (
-            <>
-              <PasswordField id="sign-up-password" />
-              <div>
-                <label htmlFor="sign-up-country" className={fieldLabel}>
-                  {t("countryLabel")}
-                </label>
-                <input
-                  id="sign-up-country"
-                  type="text"
-                  autoComplete="country-name"
-                  maxLength={MAX_COUNTRY_LENGTH}
-                  value={country}
-                  onChange={(event) => setCountry(event.target.value)}
-                  className={`${control} mt-2.5`}
-                />
-              </div>
-            </>
+            <div>
+              <label htmlFor="sign-up-country" className={fieldLabel}>
+                {t("countryLabel")}
+              </label>
+              <input
+                id="sign-up-country"
+                type="text"
+                autoComplete="country-name"
+                maxLength={MAX_COUNTRY_LENGTH}
+                value={country}
+                onChange={(event) => setCountry(event.target.value)}
+                className={`${control} mt-2.5`}
+              />
+            </div>
           )}
 
           <button
             type="submit"
-            disabled={status === "submitting"}
-            className="min-h-12 w-full rounded-full bg-cyan-700 px-8 py-3 font-semibold text-white transition-colors hover:bg-cyan-800 focus-visible:ring-4 focus-visible:ring-cyan-500/40 focus-visible:outline-none disabled:opacity-60 sm:w-auto"
+            className="min-h-12 w-full rounded-full bg-cyan-700 px-8 py-3 font-semibold text-white transition-colors hover:bg-cyan-800 focus-visible:ring-4 focus-visible:ring-cyan-500/40 focus-visible:outline-none sm:w-auto"
           >
-            {status === "submitting" ? t("submitting") : t(`submit.${role}`)}
+            {t(`submit.${role}`)}
           </button>
-          {status === "error" && (
+          {error && (
             <p role="alert" className="text-sm font-medium text-red-700">
-              {t("error")}
+              {t(error === "exists" ? "exists" : "error")}
             </p>
           )}
-          {status === "exists" && (
-            <p role="alert" className="text-sm font-medium text-red-700">
-              {t("exists")}
-            </p>
-          )}
-          <p className="text-sm leading-relaxed text-ink-soft">
-            {t(`note.${role}`)}
-          </p>
+          <p className="text-sm leading-relaxed text-ink-soft">{t("note")}</p>
         </div>
       )}
       <p className="mt-8 text-ink-soft">

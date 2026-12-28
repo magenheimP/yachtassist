@@ -4,8 +4,10 @@ import Image from "next/image";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { BusinessDashboard } from "@/components/BusinessDashboard";
 import { InfoIcon } from "@/components/icons";
 import { ProfileForm } from "@/components/ProfileForm";
+import { QuoteRequestCard } from "@/components/QuoteRequestCard";
 import { CONTRACTORS, type Contractor } from "@/lib/contractors";
 import {
   deleteProfile,
@@ -26,7 +28,8 @@ const outline =
 const textLink =
   "font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600";
 
-// The captain's profile page: trial version, kept in the browser (see
+// The profile page: the captain's, or BusinessDashboard for a contractor or
+// port agent. Trial version, kept in the browser (see
 // src/lib/profilePreview.ts).
 export function ProfileView() {
   const t = useTranslations("Profile");
@@ -35,7 +38,14 @@ export function ProfileView() {
   const [editing, setEditing] = useState<Profile | null>(null);
 
   if (!preview) return <div className="min-h-[70vh]" />;
-  const { profile, saved } = preview;
+  if (preview.business)
+    return (
+      <BusinessDashboard
+        business={preview.business}
+        requests={preview.requests}
+      />
+    );
+  const { profile, saved, requests } = preview;
   // Someone fresh from Sign up has an email but no name yet.
   const draft = editing ?? (profile && !profile.name ? profile : null);
 
@@ -175,6 +185,21 @@ export function ProfileView() {
                   : t("form.addYacht")}
               </button>
             </section>
+
+            {requests.length > 0 && (
+              <section>
+                <h2 className={heading}>{t("quoteRequests")}</h2>
+                <ul className="mt-5 space-y-4">
+                  {requests.map((request) => (
+                    <QuoteRequestCard
+                      key={request.id}
+                      request={request}
+                      viewer="captain"
+                    />
+                  ))}
+                </ul>
+              </section>
+            )}
 
             <section>
               <h2 className={heading}>{t("savedContractors")}</h2>

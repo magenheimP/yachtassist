@@ -1,5 +1,5 @@
-// The two kinds of account on the Sign up page. Stored as
-// NewsletterSignup.role. Labels are under SignUp.roles.<key> in the messages.
+// The two kinds of account on the Sign up page (port agents sign up as
+// contractors and say so in their profile). Labels are under SignUp.roles.<key> in the messages.
 export const SIGN_UP_ROLES = ["captain", "contractor"] as const;
 export type SignUpRole = (typeof SIGN_UP_ROLES)[number];
 

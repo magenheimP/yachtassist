@@ -16,12 +16,14 @@ posjetioca (localStorage), bez servera:
 |---|---|
 | Prijava kapetana, Log in, Log out | `src/components/SignUpForm.tsx`, `LogInForm.tsx` |
 | Profil kapetana, brodovi, slike, sačuvani kontraktori | `src/lib/profilePreview.ts` (sve čuvanje je ovdje), `ProfileView.tsx`, `ProfileForm.tsx` |
+| Profil contractora i agenta, odobravanje, „plaćeno“ | pravila u `src/lib/business.ts`, `BusinessDashboard.tsx`, `BusinessForm.tsx`, `BusinessCard.tsx` |
+| Request a quote (upit kapetana i ponuda) | `QuoteDialog.tsx`, `QuoteRequestCard.tsx`, čuvanje u `profilePreview.ts` |
 | Live chat | `src/components/CommunityChat.tsx`, izmišljene poruke u `src/content/sampleChat.ts` |
 
 Polje za lozinku je lažno (`PasswordField.tsx`): ne čita se, ne šalje i ne čuva.
 
 Ostalo je pravo i može na `dev` kad pregledaš: meni, kategorije i pretraga
-kontraktora, nova početna. Dugme Save na kontraktorima zavisi od profila.
+kontraktora, nova početna. Dugmad Save i Request a quote zavise od profila.
 
 ## Šta treba da uradiš
 
@@ -36,8 +38,9 @@ kontraktora, nova početna. Dugme Save na kontraktorima zavisi od profila.
 3. **Pravi live chat** umjesto foruma iz plana. Miloš želi raspored kao mIRC: ljudi
    u sobi lijevo, razgovor u sredini, sobe desno. Samo za kapetane sa nalogom.
    Treba servis za poruke uživo, čuvanje poruka, prijava (Report) i brisanje spama.
-4. **Spisak prijavljenih u adminu.** Contractor na Sign up ostavi email, koji se
-   čuva u `NewsletterSignup` sa `role = "contractor"`. Miloš to sada ne može da vidi.
+4. **Odobravanje u adminu.** Miloš treba da vidi ko čeka provjeru, sa telefonom, i
+   da klikne Approved ili odbije. Isto tu označava uplatu i do kad važi. Probna
+   dugmad („Trial controls“) na profilu contractora se tada brišu.
 5. **Obavještenje o privatnosti**, jer skupljamo emailove.
 6. **Kontakt email.** Provjeri da je `NEXT_PUBLIC_CONTACT_EMAIL` podešen na Vercelu.
    Ako nije, stranica Contact prikazuje `hello@example.com`.
@@ -49,8 +52,10 @@ kontraktora, nova početna. Dugme Save na kontraktorima zavisi od profila.
 - **Početna:** novi naslov i tekst o kontraktorima, dva dugmeta (Contractors, vodič).
 - **Meni:** Guide, Services (Contractors i Port Agents), Community.
 - **Contractors:** prvo samo kategorije, pretraga više kategorija, dugme Save.
-- **Sign up:** dugme pored cijene goriva; izbor kapetan ili contractor.
-- **Novo, probno:** Log in, profil kapetana, live chat.
+- **Sign up:** dugme pored cijene goriva; izbor kapetan ili contractor. Ništa se više
+  ne upisuje u `NewsletterSignup`; `/api/signup` je obrisan.
+- **Novo, probno:** Log in, profil kapetana, profil contractora i agenta, Request a
+  quote, live chat.
 
 Admin, baza (`prisma/`), cijene vinjete i takse i zakoni nisu dirani.
 
@@ -75,9 +80,22 @@ Važi isto za contractore i port agente.
 
 Za bazu: odobrenje i plaćanje su dvije odvojene stvari. Vidljiv = odobren. Pun prikaz
 = odobren i `now < paid_until`. Podaci punog profila se čuvaju i kad ne plaća.
+Izmjena imena, vrste ili kategorije vraća profil na provjeru; slike i opis ne.
+
+## Request a quote (Miloš, 28.12.2026)
+
+1. Pored svake kategorije (i kod port agenata) stoji Request a quote.
+2. Kapetan sa nalogom opiše problem, gdje je i kad mu treba, i doda slike.
+3. Upit stiže **samo onima koji plaćaju** u toj kategoriji. Ko ne plaća, vidi samo
+   koliko je upita propustio.
+4. Contractor pošalje ponudu (cijena i poruka), a kapetan je vidi na svom profilu.
+
+Za bazu: jedan upit ide na više firmi i može da dobije više ponuda (u probnoj
+verziji samo jednu). Firma treba da dobije email kad stigne upit, a kapetan kad
+stigne ponuda.
 
 ## Još otvoreno
 
 - Tekst o Miloševoj provjeri na početnoj i na Contractors (čeka se Miloš).
-- Profil za contractora (još nije rađen).
+- Šta biva kad u kategoriji niko ne plaća, a kapetan pošalje upit (čeka se Miloš).
 - Ko vidi profil kapetana: samo on ili i drugi (čeka se Miloš).
