@@ -4,7 +4,7 @@
 poslije svake izmjene koja se tiče tebe. Repo je javan: bez lozinki i privatnih
 podataka.
 
-Zadnja izmjena: 27.12.2026.
+Zadnja izmjena: 28.12.2026.
 Milošev link: https://yachtassist-milosh.vercel.app/en
 
 ## Prije nego što `partner` ide na pravi sajt
@@ -59,6 +59,22 @@ Admin, baza (`prisma/`), cijene vinjete i takse i zakoni nisu dirani.
 - Sajt ima tri dijela: informacije, usluge i community (live chat).
 - Miloš lično provjerava sve kontraktore, pa „verified“ u opisu sajta ostaje.
 - Redizajn sa žutom bojom je odbijen. Ostaje sadašnji izgled.
+
+## Kako rade liste (Miloš, 28.12.2026)
+
+Važi isto za contractore i port agente.
+
+1. Svako može da se prijavi i napravi pun profil.
+2. Profil se **ne vidi na sajtu** dok ga Miloš ne odobri. Miloš lično zove svakoga i
+   provjerava ko je i čime se bavi, pa tek onda daje Approved i oznaku Verified.
+3. **Ko plati**, vidi mu se pun profil: slike, logo, kontakti, opis, čime se bavi.
+4. **Ko ne plati**, vide mu se samo ime i kontakt, iako je popunio isti profil.
+5. **Kad pretplata istekne**, profil se vraća na besplatni prikaz (ime i kontakt).
+   Ne nestaje sa liste. Ovo mijenja plan iz `CLAUDE.md` (tačke 1 i 6), gdje istekli
+   profil nestaje.
+
+Za bazu: odobrenje i plaćanje su dvije odvojene stvari. Vidljiv = odobren. Pun prikaz
+= odobren i `now < paid_until`. Podaci punog profila se čuvaju i kad ne plaća.
 
 ## Još otvoreno
 
