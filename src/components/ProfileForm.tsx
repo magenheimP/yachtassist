@@ -84,12 +84,6 @@ export function ProfileForm({
             onChange={(event) => set({ phone: event.target.value })}
           />
           <TextField
-            label={t("experience")}
-            placeholder={t("form.experiencePlaceholder")}
-            value={draft.experience}
-            onChange={(event) => set({ experience: event.target.value })}
-          />
-          <TextField
             label={t("languages")}
             placeholder={t("form.languagesPlaceholder")}
             value={draft.languages}

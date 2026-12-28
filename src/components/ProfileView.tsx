@@ -96,10 +96,6 @@ export function ProfileView() {
   const contractors = saved.flatMap(
     (key) => CONTRACTORS.find((contractor) => contractor.key === key) ?? [],
   );
-  const facts = [
-    { label: t("experience"), value: profile.experience },
-    { label: t("languages"), value: profile.languages },
-  ].filter(({ value }) => value);
   const contact = [
     { label: t("email"), value: profile.email },
     { label: t("phone"), value: profile.phone },
@@ -233,10 +229,14 @@ export function ProfileView() {
                 <Facts facts={contact} />
               </section>
             )}
-            {facts.length > 0 && (
+            {profile.languages && (
               <section>
-                <h2 className="text-xl font-semibold text-ink">{t("atSea")}</h2>
-                <Facts facts={facts} />
+                <h2 className="text-xl font-semibold text-ink">
+                  {t("languages")}
+                </h2>
+                <p className="mt-3 font-semibold wrap-anywhere text-ink">
+                  {profile.languages}
+                </p>
               </section>
             )}
             <section>

@@ -36,7 +36,6 @@ export type Profile = {
   about: string;
   email: string;
   phone: string;
-  experience: string;
   languages: string;
   photo: string;
   yachts: Yacht[];
@@ -92,7 +91,6 @@ export function newProfile(details: Partial<Profile> = {}): Profile {
     about: "",
     email: "",
     phone: "",
-    experience: "",
     languages: "",
     photo: "",
     ...details,
