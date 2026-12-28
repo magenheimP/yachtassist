@@ -7,9 +7,10 @@ import { QuoteDialog } from "@/components/QuoteDialog";
 import { useProfilePreview } from "@/lib/profilePreview";
 
 // Above the list of port agents: "Request a quote", and the agent who signed up
-// in this browser, once approved (trial version, src/lib/profilePreview.ts).
+// in this browser (trial version, src/lib/profilePreview.ts).
 export function PortAgentQuotes() {
   const t = useTranslations("Quotes");
+  const contractors = useTranslations("Contractors");
   const [open, setOpen] = useState(false);
   const listing = useProfilePreview()?.listing;
 
@@ -17,7 +18,7 @@ export function PortAgentQuotes() {
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border-soft bg-surface-alt p-5">
         <p className="min-w-0 flex-1 basis-64 leading-relaxed text-ink-soft">
-          {t("pitch")}
+          {t("pitch")} {contractors("checkedNote")}
         </p>
         <button
           type="button"

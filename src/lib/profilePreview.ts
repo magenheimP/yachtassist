@@ -45,7 +45,8 @@ type Preview = {
   profile: Profile | null;
   saved: string[];
   business: Business | null;
-  // The business as visitors see it: only once approved, whoever is signed in.
+  // The business as visitors see it: once it has a name and unless it was taken
+  // off the site, whoever is signed in.
   listing: Business | null;
   requests: QuoteRequest[];
 };
@@ -110,7 +111,8 @@ function newBusiness(details: Partial<Business>): Business {
     urgent: false,
     logo: "",
     photos: [],
-    approved: false,
+    verified: false,
+    hidden: false,
     paid: false,
     after2027: false,
     ...details,
@@ -136,7 +138,10 @@ function read(): Stored {
     cached = {
       profile: data.profile ? newProfile(data.profile) : null,
       saved: Array.isArray(data.saved) ? data.saved : [],
-      business: data.business ? newBusiness(data.business) : null,
+      business: data.business
+        ? // `approved` is from when only approved businesses were on the site.
+          newBusiness({ verified: data.business.approved, ...data.business })
+        : null,
       requests: Array.isArray(data.requests) ? data.requests : [],
       // `signedIn` is from before businesses could sign up.
       session:
@@ -182,7 +187,7 @@ export function useProfilePreview(): Preview | null {
     profile: captain,
     saved: captain ? saved : [],
     business: session === "business" ? business : null,
-    listing: business?.approved ? business : null,
+    listing: business?.name && !business.hidden ? business : null,
     requests: session ? requests : [],
   };
 }
@@ -255,7 +260,7 @@ export function logOut() {
   return write({ ...read(), session: null });
 }
 
-// A new name, kind or category has to be checked again before it's shown.
+// A new name, kind or category loses the Verified mark until checked again.
 export function saveBusiness(next: Business) {
   const stored = read();
   const before = stored.business;
@@ -265,13 +270,13 @@ export function saveBusiness(next: Business) {
     [...before.categories].sort().join() === [...next.categories].sort().join();
   return write({
     ...stored,
-    business: { ...next, approved: next.approved && sameIdentity },
+    business: { ...next, verified: next.verified && sameIdentity },
   });
 }
 
-// Stands in for the admin (approval) and for payment.
+// Stands in for the admin (verifying, taking off the site) and for payment.
 export function setBusinessStatus(
-  status: Partial<Pick<Business, "approved" | "paid" | "after2027">>,
+  status: Partial<Pick<Business, "verified" | "hidden" | "paid" | "after2027">>,
 ) {
   const stored = read();
   if (!stored.business) return false;
@@ -316,12 +321,12 @@ export function sendOffer(id: string, price: string, text: string) {
   const stored = read();
   const { business } = stored;
   if (!business) return false;
-  const { name: from, phone, email } = business;
+  const { name: from, verified, phone, email } = business;
   return write({
     ...stored,
     requests: stored.requests.map((request) =>
       request.id === id
-        ? { ...request, offer: { from, phone, email, price, text } }
+        ? { ...request, offer: { from, verified, phone, email, price, text } }
         : request,
     ),
   });

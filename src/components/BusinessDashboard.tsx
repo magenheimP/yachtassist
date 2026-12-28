@@ -23,7 +23,7 @@ const outline =
   "min-h-11 rounded-full border border-cyan-700 bg-white px-5 text-sm font-semibold text-cyan-700 transition-colors hover:bg-cyan-50";
 
 // The profile page of a signed-in contractor or port agent: where they stand
-// (waiting, approved, and from 2028 paid or not), their quote requests, and how captains see them.
+// (on the site, verified or not, and from 2028 paid or not), their quote requests, and how captains see them.
 export function BusinessDashboard({
   business,
   requests,
@@ -33,10 +33,10 @@ export function BusinessDashboard({
 }) {
   const t = useTranslations("Business");
   const [editing, setEditing] = useState(false);
-  const { approved, paid, after2027 } = business;
+  const { verified, hidden, paid, after2027 } = business;
   const full = hasFullListing(business);
-  const stage = !approved
-    ? "waiting"
+  const stage = hidden
+    ? "hidden"
     : !after2027
       ? "launch"
       : paid
@@ -101,6 +101,11 @@ export function BusinessDashboard({
           <p className="mt-2 leading-relaxed text-ink-soft">
             {t(`stages.${stage}.text`)}
           </p>
+          {!hidden && (
+            <p className="mt-3 leading-relaxed text-ink">
+              {verified ? t("isVerified") : t("notVerified")}
+            </p>
+          )}
         </section>
 
         {/* Stands in for the partner's admin and for payment. */}
@@ -110,55 +115,36 @@ export function BusinessDashboard({
             {t("trial.text")}
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
-            {!approved && (
+            <button
+              type="button"
+              onClick={() => setBusinessStatus({ verified: !verified })}
+              className={outline}
+            >
+              {verified ? t("trial.unverify") : t("trial.verify")}
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setBusinessStatus({ after2027: !after2027, paid: false })
+              }
+              className={outline}
+            >
+              {after2027 ? t("trial.to2027") : t("trial.to2028")}
+            </button>
+            {after2027 && (
               <button
                 type="button"
-                onClick={() => setBusinessStatus({ approved: true })}
+                onClick={() => setBusinessStatus({ paid: !paid })}
                 className={outline}
               >
-                {t("trial.approve")}
+                {paid ? t("trial.expire") : t("trial.pay")}
               </button>
-            )}
-            {approved && (
-              <>
-                {after2027 && (
-                  <button
-                    type="button"
-                    onClick={() => setBusinessStatus({ paid: !paid })}
-                    className={outline}
-                  >
-                    {paid ? t("trial.expire") : t("trial.pay")}
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() =>
-                    setBusinessStatus({ after2027: !after2027, paid: false })
-                  }
-                  className={outline}
-                >
-                  {after2027 ? t("trial.to2027") : t("trial.to2028")}
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setBusinessStatus({
-                      approved: false,
-                      paid: false,
-                      after2027: false,
-                    })
-                  }
-                  className={outline}
-                >
-                  {t("trial.reset")}
-                </button>
-              </>
             )}
           </div>
         </section>
       </div>
 
-      {approved && (
+      {!hidden && (
         <section>
           <h2 className={heading}>{t("requests")}</h2>
           {!full && (
@@ -191,8 +177,7 @@ export function BusinessDashboard({
           {t(`stages.${stage}.preview`)}
         </p>
         <ul className="mt-5 grid gap-4 sm:grid-cols-2">
-          {/* While waiting: as it will be once approved. */}
-          <BusinessCard business={{ ...business, approved: true }} />
+          {!hidden && <BusinessCard business={business} />}
           {stage === "basic" && (
             <BusinessCard business={{ ...business, paid: true }} />
           )}

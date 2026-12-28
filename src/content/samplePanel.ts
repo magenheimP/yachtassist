@@ -5,7 +5,7 @@ import type { ContractorCategory } from "@/lib/contractors";
 // captain here is made up, so the page shows how it will work. Replace with real
 // data (accounts, quote requests, visitor statistics) behind the admin login.
 
-export type PanelStatus = "waiting" | "approved" | "declined";
+export type PanelStatus = "unverified" | "verified" | "hidden";
 
 export type PanelBusiness = {
   id: string;
@@ -37,7 +37,7 @@ const demo = (
   email: `demo${number}@example.com`,
   about: "",
   joinedDaysAgo: 30,
-  status: "approved",
+  status: "verified",
   offers: 0,
   lastSeenDaysAgo: 1,
   ...details,
@@ -49,21 +49,23 @@ export const SAMPLE_BUSINESSES: PanelBusiness[] = [
     areas: ["Tivat", "Kotor"],
     about: "Marine air conditioning and refrigeration, service and repair.",
     joinedDaysAgo: 6,
-    status: "waiting",
+    status: "unverified",
+    offers: 3,
   }),
   demo(2, "Demo Yacht Care", {
     categories: ["guardinage", "cleaning"],
     areas: ["Herceg Novi"],
     about: "Winter care, weekly checks and cleaning.",
     joinedDaysAgo: 3,
-    status: "waiting",
+    status: "unverified",
+    offers: 2,
   }),
   demo(3, "Demo Bar Agency", {
     kind: "agent",
     areas: ["Bar"],
     about: "Clearance and berths in Bar.",
     joinedDaysAgo: 1,
-    status: "waiting",
+    status: "unverified",
     lastSeenDaysAgo: 0,
   }),
   demo(4, "Demo Diesel Service", {
@@ -141,10 +143,10 @@ export const SAMPLE_REQUESTS: {
   { category: "electrical", sent: 9, answered: 7 },
   { category: "provisioning", sent: 8, answered: 7 },
   { category: "cleaning", sent: 7, answered: 6 },
-  { category: "airConditioning", sent: 6, answered: 0 },
+  { category: "airConditioning", sent: 6, answered: 3 },
   { category: "paintFiberglass", sent: 5, answered: 0 },
   { category: "sailsRigging", sent: 4, answered: 3 },
-  { category: "guardinage", sent: 3, answered: 0 },
+  { category: "guardinage", sent: 3, answered: 2 },
   { category: "cranes", sent: 2, answered: 2 },
 ];
 

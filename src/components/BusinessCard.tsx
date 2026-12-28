@@ -19,7 +19,7 @@ const splitList = (text: string) =>
     .map((item) => item.trim())
     .filter(Boolean);
 
-// How visitors see an approved contractor or port agent who signed up: name and
+// How visitors see a contractor or port agent who signed up: name and
 // contact, or the whole profile (see hasFullListing). A list item for the same
 // grids as the other contractor cards; the whole profile takes the full width.
 export function BusinessCard({ business }: { business: Business }) {
@@ -48,11 +48,8 @@ export function BusinessCard({ business }: { business: Business }) {
           >
             {name}
           </h3>
-          <p className="mt-1.5 flex flex-wrap gap-1.5 text-xs font-semibold">
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-emerald-800">
-              <CheckIcon className="h-3 w-3" />
-              {t("verified")}
-            </span>
+          <p className="mt-1.5 flex flex-wrap gap-1.5 text-xs font-semibold empty:hidden">
+            {business.verified && <VerifiedMark />}
             {full && business.after2027 && (
               <span className="rounded-full bg-cyan-700 px-2.5 py-1 text-white">
                 {t("featured")}
@@ -117,6 +114,17 @@ export function BusinessCard({ business }: { business: Business }) {
 
       {full && <FullProfile business={business} />}
     </li>
+  );
+}
+
+// The partner has called and checked this business.
+export function VerifiedMark() {
+  const t = useTranslations("Business");
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800">
+      <CheckIcon className="h-3 w-3" />
+      {t("verified")}
+    </span>
   );
 }
 

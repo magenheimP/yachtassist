@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useFormatter, useTranslations } from "next-intl";
+import { VerifiedMark } from "@/components/BusinessCard";
 import { control, fieldLabel } from "@/components/CalculatorParts";
 import { useQuoteCategoryName } from "@/components/QuoteDialog";
 import { TextField } from "@/components/TextField";
@@ -84,10 +85,11 @@ export function QuoteRequestCard({
 
       {offer ? (
         <div className="mt-4 rounded-xl bg-cyan-50 p-4">
-          <p className="text-sm text-ink-soft">
+          <p className="flex flex-wrap items-center gap-2 text-sm text-ink-soft">
             {viewer === "captain"
               ? t("offerFrom", { name: offer.from })
               : t("yourOffer")}
+            {viewer === "captain" && offer.verified && <VerifiedMark />}
           </p>
           <p className="mt-1 text-xl font-semibold text-ink">{offer.price}</p>
           {offer.text && (

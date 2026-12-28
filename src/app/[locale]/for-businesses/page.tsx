@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { CheckIcon } from "@/components/icons";
 
 const BENEFITS = ["profile", "quotes", "verified", "contact"] as const;
-const STEPS = ["signUp", "call", "live"] as const;
+const STEPS = ["signUp", "live", "call"] as const;
 const QUOTE_STEPS = ["ask", "receive", "offer"] as const;
 
 const heading = "text-2xl font-medium tracking-tight text-ink sm:text-3xl";

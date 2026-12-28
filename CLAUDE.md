@@ -131,20 +131,20 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   profile once a profile exists. Swap the storage for real accounts in Phase 2,
   before this goes to the live site.
 - **Business profile** (also `/profile`) — **trial version** for contractors and
-  port agents: profile form, waiting / approved, and buttons that stand in for the
-  admin's approval and show how paid and unpaid work from 2028. An approved one is listed on
+  port agents: profile form, and buttons that stand in for the admin (Verified) and
+  show how paid and unpaid work from 2028. It's listed right away on
   Contractors or Port Agents (`BusinessCard`). Rules in `src/lib/business.ts`.
 - **For contractors** (`/for-businesses`, noindex for now) — why and how contractors
   and port agents get listed. Linked in the footer; the partner sends it to them.
 - **Control panel** (`/control`, noindex, not linked anywhere) — **trial version**
   of the partner's own page: what needs him today, visitors, sign-ups, businesses
-  waiting for his call (approve / decline), and which requested categories have
-  nobody approved. Numbers are invented (`src/content/samplePanel.ts`); only the
+  waiting for his call (verify / take off the site), and which requested categories
+  have nobody on the site. Numbers are invented (`src/content/samplePanel.ts`); only the
   fuel price date and the browser's own business are real. It must move behind the
   admin login before it shows real data.
 - **Request a quote** — **trial version**: a button next to each contractor
   category and on Port Agents. A captain describes the job with photos; it reaches
-  approved businesses in that category (from 2028 only paid ones), who answer with
+  the businesses in that category (from 2028 only paid ones), who answer with
   an offer.
 - **Contact**.
 - **Admin** (`/admin`, password) — fuel price, Entering Montenegro, Clearance IN,
@@ -183,13 +183,14 @@ purchases, not recurring subscriptions** — no dunning, no auto-renew, no faile
 payment retries needed. A provider is *visible* if a simple derived rule holds (see
 §6).
 
-> **Update (Dec 2026, the partner):** listings work differently now. Every business
-> is approved by the partner after a phone call. Approved but unpaid: name and
-> contact only. Paid: full profile, first in the category, and captains' quote
-> requests. When the payment runs out, back to name and contact; the listing does
-> **not** disappear. **Until the end of 2027 everyone approved gets everything for
-> free**, so there are no prices or payments yet. This replaces the visibility rule in §6 too. The third part is
-> a live chat, not a forum.
+> **Update (28 Dec 2026, the partner):** listings work differently now. **Everyone
+> who signs up is on the site right away.** Verified is only a mark: the partner
+> has called and checked them. Paid: full profile, first in the category, and
+> captains' quote requests, verified or not. Unpaid or expired: name and contact
+> only; the listing does **not** disappear. The partner can take anyone off the
+> site. **Until the end of 2027 everyone gets everything for free**, so there are no
+> prices or payments yet. This replaces the visibility rule in §6 too. The third
+> part is a live chat, not a forum.
 
 ---
 

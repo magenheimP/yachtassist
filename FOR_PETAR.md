@@ -39,9 +39,10 @@ kontraktora, nova početna. Dugmad Save i Request a quote zavise od profila.
 3. **Pravi live chat** umjesto foruma iz plana. Miloš želi raspored kao mIRC: ljudi
    u sobi lijevo, razgovor u sredini, sobe desno. Samo za kapetane sa nalogom.
    Treba servis za poruke uživo, čuvanje poruka, prijava (Report) i brisanje spama.
-4. **Odobravanje u adminu.** Miloš treba da vidi ko čeka provjeru, sa telefonom, i
-   da klikne Approved ili odbije. Isto tu označava uplatu i do kad važi. Probna
-   dugmad („Trial controls“) na profilu contractora se tada brišu.
+4. **Verifikacija u adminu.** Miloš treba da vidi ko čeka provjeru, sa telefonom, i
+   da klikne Verified ili skine firmu sa sajta. Isto tu označava uplatu i do kad
+   važi. Probna dugmad („Trial controls“) na profilu contractora se tada brišu.
+   Pošto se svako vidi odmah, treba i potvrda emaila i zaštita od lažnih prijava.
    Probni izgled je na `/control`. Prebaci ga **iza admin prijave** prije nego što
    dobije prave podatke: sada ga može otvoriti svako ko zna adresu, a u njemu su
    samo izmišljeni podaci. Za prave brojeve treba:
@@ -49,7 +50,7 @@ kontraktora, nova početna. Dugmad Save i Request a quote zavise od profila.
      po sedmici, najgledanije stranice i odakle dolaze;
    - datum prijave i zadnje posjete za svaki nalog;
    - broj upita i ponuda po kategoriji. Tekst upita Miloš ne vidi, samo brojeve.
-   - „Decline“ na panelu zasad ništa ne šalje firmi. Dogovorite da li dobija email.
+   - Dogovorite da li firma dobija email kad je Miloš skine sa sajta.
 5. **Obavještenje o privatnosti**, jer skupljamo emailove.
 6. **Kontakt email.** Provjeri da je `NEXT_PUBLIC_CONTACT_EMAIL` podešen na Vercelu.
    Ako nije, stranica Contact prikazuje `hello@example.com`.
@@ -61,9 +62,8 @@ kontraktora, nova početna. Dugmad Save i Request a quote zavise od profila.
 - **Stranica za kontraktore i agente** (`/for-businesses`, link u dnu sajta). Skrivena
   je od Google-a dok nema pravih naloga; tada skini `robots` i dodaj je u
   `sitemap.ts`. Na njoj piše da je besplatno do kraja 2027.
-- **Tekst o provjeri** na početnoj i na Contractors: „We call every contractor
-  ourselves…“ Važi samo ako je Miloš stvarno zvao svakoga sa liste, pa to potvrdite
-  prije pravog sajta (sadašnja lista je primjer).
+- **Tekst o provjeri** na početnoj, Contractors i Port Agents: šta znači Verified.
+  Firme sa sadašnje liste (primjer) nemaju tu oznaku.
 - **Početna:** novi naslov i tekst o kontraktorima, dva dugmeta (Contractors, vodič).
 - **Meni:** Guide, Services (Contractors i Port Agents), Community.
 - **Contractors:** prvo samo kategorije, pretraga više kategorija, dugme Save.
@@ -77,28 +77,33 @@ Admin, baza (`prisma/`), cijene vinjete i takse i zakoni nisu dirani.
 ## Dogovoreno sa Milošem
 
 - Sajt ima tri dijela: informacije, usluge i community (live chat).
-- Miloš lično provjerava sve kontraktore, pa „verified“ u opisu sajta ostaje.
+- Miloš lično provjerava svakoga ko dobije Verified. Iz opisa sajta je izbačeno
+  „verified“, jer sada na sajtu mogu biti i neprovjereni.
 - Redizajn sa žutom bojom je odbijen. Ostaje sadašnji izgled.
 
 ## Kako rade liste (Miloš, 28.12.2026)
 
 Važi isto za contractore i port agente.
 
-1. Svako može da se prijavi i napravi pun profil.
-2. Profil se **ne vidi na sajtu** dok ga Miloš ne odobri. Miloš lično zove svakoga i
-   provjerava ko je i čime se bavi, pa tek onda daje Approved i oznaku Verified.
-3. **Ko plati**, vidi mu se pun profil: slike, logo, kontakti, opis, čime se bavi.
-4. **Ko ne plati**, vide mu se samo ime i kontakt, iako je popunio isti profil.
-5. **Kad pretplata istekne**, profil se vraća na besplatni prikaz (ime i kontakt).
-   Ne nestaje sa liste. Ovo mijenja plan iz `CLAUDE.md` (tačke 1 i 6), gdje istekli
-   profil nestaje.
+Pravilo je promijenjeno 28.12.2026. u 11:34; ranije se niko nije vidio bez odobrenja.
 
-Za bazu: odobrenje i plaćanje su dvije odvojene stvari. Vidljiv = odobren. Pun prikaz
-= odobren i `now < paid_until`. Podaci punog profila se čuvaju i kad ne plaća.
-Izmjena imena, vrste ili kategorije vraća profil na provjeru; slike i opis ne.
+1. Svako može da se prijavi i **odmah je na sajtu**.
+2. **Verified je samo oznaka.** Miloš lično zove i provjerava ko je firma i čime se
+   bavi, pa je dodijeli. Bez nje je firma i dalje na sajtu.
+3. **Ko plati** ima pun profil (slike, logo, opis, čime se bavi) i dobija upite,
+   bez obzira na to da li je Verified.
+4. **Ko ne plati**, vide mu se samo ime i kontakt i ne dobija upite.
+5. **Kad pretplata istekne**, vraća se na ime i kontakt. Ne nestaje sa liste. Ovo
+   mijenja plan iz `CLAUDE.md` (tačke 1 i 6), gdje istekli profil nestaje.
+6. Miloš može svakoga da skine sa sajta.
+
+Za bazu: Verified, plaćanje i „skinut sa sajta“ su tri odvojene stvari. Vidljiv =
+nije skinut. Pun prikaz i upiti = vidljiv i `now < paid_until`. Podaci punog profila
+se čuvaju i kad ne plaća. Izmjena imena, vrste ili kategorije skida oznaku Verified
+do nove provjere; slike i opis ne.
 
 **Do kraja 2027. sajt je besplatan za sve**, pa cijena još ne postoji i plaćanje ti
-zasad ne treba. Do tada svaki odobreni ima pun profil i dobija upite. Pravilo o
+zasad ne treba. Do tada svako ima pun profil i dobija upite. Pravilo o
 plaćanju iznad važi od 2028. Probno dugme „See how it works
 from 2028“ na profilu firme pokazuje kako će tada raditi (`hasFullListing` u
 `src/lib/business.ts`; na pravom sajtu to ide po datumu, ne po dugmetu).
@@ -107,7 +112,7 @@ from 2028“ na profilu firme pokazuje kako će tada raditi (`hasFullListing` u
 
 1. Pored svake kategorije (i kod port agenata) stoji Request a quote.
 2. Kapetan sa nalogom opiše problem, gdje je i kad mu treba, i doda slike.
-3. Do kraja 2027. upit stiže svima odobrenima u toj kategoriji. Od 2028. **samo onima
+3. Do kraja 2027. upit stiže svima u toj kategoriji. Od 2028. **samo onima
    koji plaćaju**; ko ne plaća, vidi samo koliko je upita propustio.
 4. Upiti **ne idu Milošu** (odluka 28.12.2026).
 5. Contractor pošalje ponudu (cijena i poruka), a kapetan je vidi na svom profilu.

@@ -2,7 +2,7 @@
   "Metadata": {
     "siteName": "Yacht Assist Montenegro",
     "title": "Yacht Assist Montenegro",
-    "description": "The single most useful place to plan and run a yacht visit to Montenegro: procedures, laws, fuel prices, and verified service providers."
+    "description": "The single most useful place to plan and run a yacht visit to Montenegro: procedures, laws, fuel prices, and local service providers."
   },
   "Nav": {
     "home": "Home",
@@ -38,7 +38,7 @@
   "Home": {
     "heroTitle": "Find the right people for your yacht in Montenegro",
     "heroSubtitle": "Engine trouble, torn sails or an empty fridge? Browse local contractors in {count} trades and call them directly.",
-    "checkedNote": "We call every contractor ourselves to check who they are and what they do.",
+    "checkedNote": "Look for the Verified mark: we called them and checked who they are and what they do.",
     "heroCta": "Find a contractor",
     "heroGuideCta": "Read the arrival guide"
   },
@@ -258,7 +258,7 @@
     "kicker": "Local services",
     "title": "Contractors",
     "intro": "Local contractors for yachts in Montenegro, from engine servicing to provisioning and help ashore. Pick a category and call them directly, or describe the job once and request a quote.",
-    "checkedNote": "We call every contractor ourselves to check who they are and what they do.",
+    "checkedNote": "Look for the Verified mark: we called them and checked who they are and what they do.",
     "save": {
       "save": "Save",
       "saved": "Saved",
@@ -551,21 +551,21 @@
     },
     "createTitle": "Create your business profile",
     "editTitle": "Edit your business profile",
-    "createIntro": "We call every business before it appears on the site, to check who you are and what you do.",
+    "createIntro": "Your profile goes on the site as soon as you publish it. Then we call you to check who you are and what you do, and you get the Verified mark.",
     "edit": "Edit profile",
     "stages": {
-      "waiting": {
-        "title": "Waiting for our call",
-        "text": "Your profile isn't on the site yet. We'll call you to check who you are and what you do, and then it goes live.",
-        "preview": "Captains can't see you yet. This is what they'll see once you're approved."
+      "hidden": {
+        "title": "Your profile is off the site",
+        "text": "We took it off, so captains can't see it. Contact us if you think that's a mistake.",
+        "preview": "Captains can't see you."
       },
       "launch": {
-        "title": "You're verified and on the site",
+        "title": "You're on the site",
         "text": "Captains see your full profile, and their quote requests reach you here. It's all free until the end of 2027.",
         "preview": "This is what captains see now."
       },
       "basic": {
-        "title": "You're verified and on the site",
+        "title": "You're on the site",
         "text": "Captains see your name and contact details. With a subscription, they see your full profile, you come first in your category, and you receive their quote requests.",
         "preview": "The first card is what captains see now. The second is what they see with a subscription."
       },
@@ -577,13 +577,13 @@
     },
     "trial": {
       "title": "Trial controls",
-      "text": "Only for trying this out. On the finished site, we approve you after the call, and nothing changes until 2028.",
-      "approve": "Approve after the call",
+      "text": "Only for trying this out. On the finished site, we give you the mark after the call, and nothing changes until 2028.",
+      "verify": "Verify after the call",
+      "unverify": "Remove the Verified mark",
       "to2028": "See how it works from 2028",
       "to2027": "Back to 2027",
       "pay": "Mark as paid",
-      "expire": "Subscription expired",
-      "reset": "Back to waiting"
+      "expire": "Subscription expired"
     },
     "requests": "Quote requests",
     "noRequests": "No requests yet. They show up here as soon as a captain sends one in your category.",
@@ -611,13 +611,15 @@
       "languagesPlaceholder": "e.g. English, Italian",
       "urgent": "We take urgent calls, also at night and on weekends",
       "photos": "Photos of your work",
-      "submit": "Send for approval",
-      "recheckNote": "If you change the business name or what you do, we'll call you again before your profile is back on the site.",
+      "submit": "Publish my profile",
+      "recheckNote": "If you change the business name or what you do, you lose the Verified mark until we've called you again.",
       "errors": {
         "category": "Pick at least one thing you do.",
         "website": "That website address doesn't look right."
       }
-    }
+    },
+    "isVerified": "You're Verified: captains see the mark next to your name.",
+    "notVerified": "You're not Verified yet. We'll call you to check who you are and what you do, and then captains see the mark next to your name."
   },
   "Quotes": {
     "button": "Request a quote",
@@ -644,7 +646,7 @@
     "error": "This couldn't be saved in your browser. Try removing a photo.",
     "sent": "Your request is sent. Offers show up on your profile.",
     "trialReceived": "Trial version: {name}, the business in this browser, received it.",
-    "trialNobody": "Trial version: there's no approved business for this category in this browser, so nobody received it.",
+    "trialNobody": "Trial version: there's no business for this category in this browser that gets requests, so nobody received it.",
     "seeRequests": "See my requests",
     "signUpText": "Sign up as a captain to describe the job once and get offers from contractors.",
     "captainsOnly": "Only captains can request quotes.",
@@ -679,7 +681,7 @@
       },
       "verified": {
         "title": "A Verified mark",
-        "text": "We call every business before it goes on the site, so captains know you're real."
+        "text": "We call you and check who you are and what you do. The mark next to your name shows captains we did."
       },
       "contact": {
         "title": "Direct contact",
@@ -707,13 +709,13 @@
         "title": "Create your profile",
         "text": "Tell captains what you do and add a few photos."
       },
-      "call": {
-        "title": "We call you",
-        "text": "A short call to check who you are and what you do."
-      },
       "live": {
         "title": "You're on the site",
-        "text": "Once we approve you, captains can find you and send you requests."
+        "text": "Right away. Captains can find you and send you requests."
+      },
+      "call": {
+        "title": "We call you",
+        "text": "A short call to check who you are and what you do. Then you get the Verified mark."
       }
     },
     "laterTitle": "What happens after 2027",
@@ -739,13 +741,9 @@
   "Control": {
     "title": "Control panel",
     "intro": "What needs you today, and how the site is doing.",
-    "trial": "Trial version. The numbers and the “Demo” businesses are made up. Only two things are real: the fuel price date, and a business you signed up in this browser. Approve it here and it appears on the trial site. Decisions about the Demo businesses reset when you reload the page.",
+    "trial": "Trial version. The numbers and the “Demo” businesses are made up. Only two things are real: the fuel price date, and a business you signed up in this browser. What you decide about that business happens on the trial site. Decisions about the Demo businesses reset when you reload the page.",
     "portAgents": "Port Agents",
     "own": "Signed up in this browser",
-    "approve": "Approve",
-    "approveName": "Approve {name}",
-    "decline": "Decline",
-    "declineName": "Decline {name}",
     "todo": {
       "title": "Needs you today",
       "open": "Show",
@@ -753,8 +751,8 @@
       "waiting": "{count, plural, =0 {No business is waiting for your call} one {# business is waiting for your call} other {# businesses are waiting for your call}}",
       "fuel": "{days, plural, =0 {Fuel price updated today} one {Fuel price updated yesterday} other {Fuel price updated # days ago}}",
       "fuelUnknown": "No fuel price entered yet",
-      "missing": "{count, plural, =0 {Every requested category has someone approved} one {Captains ask for # category with nobody approved} other {Captains ask for # categories with nobody approved}}",
-      "quiet": "{count, plural, =0 {Every approved business visited this month} one {# approved business hasn't visited in 30 days} other {# approved businesses haven't visited in 30 days}}"
+      "missing": "{count, plural, =0 {Every requested category has a business on the site} one {Captains ask for # category with nobody on the site} other {Captains ask for # categories with nobody on the site}}",
+      "quiet": "{count, plural, =0 {Every business visited this month} one {# business hasn't visited in 30 days} other {# businesses haven't visited in 30 days}}"
     },
     "tiles": {
       "title": "At a glance",
@@ -762,16 +760,16 @@
       "signUps": "New sign-ups, last 7 days",
       "captains": "Captains",
       "captainsNote": "with an account",
-      "contractors": "Contractors approved",
-      "agents": "Port agents approved",
+      "contractors": "Contractors on the site",
+      "agents": "Port agents on the site",
       "requests": "Quote requests, last 30 days",
       "weekBefore": "{count, number} the week before",
-      "waitingNote": "{count, plural, =0 {nobody waiting} other {# waiting}}",
-      "answered": "{percent}% got an offer"
+      "answered": "{percent}% got an offer",
+      "verifiedNote": "{count, number} verified"
     },
     "waiting": {
       "title": "Waiting for your call",
-      "text": "Call them, check who they are and what they do, then approve. Nobody is on the site until you do.",
+      "text": "They're already on the site, without the Verified mark. Call them, check who they are and what they do, then verify.",
       "none": "Nobody is waiting.",
       "days": "{days, plural, =0 {Signed up today} one {Waiting for # day} other {Waiting for # days}}"
     },
@@ -808,25 +806,29 @@
       "category": "Category",
       "sent": "Requests",
       "answered": "Got an offer",
-      "approved": "Approved businesses",
-      "callWaiting": "{count, plural, one {Nobody approved. # is waiting for your call.} other {Nobody approved. # are waiting for your call.}}",
-      "find": "Nobody approved. Find someone for this."
+      "find": "Nobody on the site. Find someone for this.",
+      "listed": "Businesses on the site"
     },
     "list": {
       "title": "All contractors and port agents",
       "filters": {
         "all": "All",
-        "waiting": "Waiting",
-        "approved": "Approved",
-        "declined": "Declined"
+        "unverified": "Not verified",
+        "verified": "Verified",
+        "hidden": "Off the site"
       },
       "none": "Nobody here.",
       "lastSeen": "{days, plural, =0 {Last visit today} one {Last visit yesterday} other {Last visit # days ago}}",
       "offers": "{count, plural, =0 {no offers sent in 30 days} one {# offer sent in 30 days} other {# offers sent in 30 days}}",
       "quiet": "Hasn't visited in a while. Worth a call.",
-      "remove": "Take off the site",
-      "back": "Back to waiting",
-      "backName": "Move {name} back to waiting"
-    }
+      "back": "Put back on the site",
+      "backName": "Put {name} back on the site",
+      "unverify": "Remove the mark",
+      "unverifyName": "Remove the Verified mark from {name}"
+    },
+    "verify": "Verify",
+    "verifyName": "Verify {name}",
+    "hide": "Take off the site",
+    "hideName": "Take {name} off the site"
   }
 }

@@ -2,11 +2,12 @@ import type { ContractorCategory } from "@/lib/contractors";
 
 // A contractor's or port agent's own profile, and captains' quote requests.
 // The rules (the partner's, December 2026):
-// - Nobody is on the site until the partner has called and approved them.
-// - Until the end of 2027 the site is free: everyone approved is Verified, has
-//   the full profile, and gets captains' quote requests for their category.
-// - From 2028, that takes a subscription, which also puts them first in the
-//   category. Without one, they stay listed with name and contact only.
+// - Everyone who signs up is on the site right away.
+// - Verified is a mark only: the partner has called and checked them.
+// - Quote requests and the full profile are for those who pay, verified or not.
+//   Everyone else is listed with name and contact only.
+// - Until the end of 2027 the site is free, so everyone gets all of it.
+// - The partner can take anyone off the site (`hidden`).
 
 export const BUSINESS_KINDS = ["contractor", "agent"] as const;
 export type BusinessKind = (typeof BUSINESS_KINDS)[number];
@@ -33,15 +34,16 @@ export type Business = {
   urgent: boolean;
   logo: string;
   photos: string[];
-  approved: boolean;
+  verified: boolean;
+  hidden: boolean;
   paid: boolean;
   // Trial only: shows how it works from 2028. The real site goes by the date.
   after2027: boolean;
 };
 
 // The full profile and the quote requests, as opposed to name and contact.
-export function hasFullListing({ approved, paid, after2027 }: Business) {
-  return approved && (!after2027 || paid);
+export function hasFullListing({ hidden, paid, after2027 }: Business) {
+  return !hidden && (!after2027 || paid);
 }
 
 // Port agents have a page of their own instead of a contractor category.
@@ -64,6 +66,7 @@ export type QuoteRequest = {
   delivered: boolean;
   offer?: {
     from: string;
+    verified?: boolean;
     phone: string;
     email: string;
     price: string;

@@ -30,8 +30,8 @@ const contactLink =
 // server-rendered HTML for search engines, and it works without JavaScript.
 // Picking categories in the search field leaves only those, already open.
 // "Request a quote" next to each category sends the job to its paying
-// contractors. The contractor who signed up in this browser is listed too, once
-// approved (trial version, src/lib/profilePreview.ts).
+// contractors. The contractor who signed up in this browser is listed too
+// (trial version, src/lib/profilePreview.ts).
 export function ContractorDirectory() {
   const t = useTranslations("Contractors");
   const quotes = useTranslations("Quotes");

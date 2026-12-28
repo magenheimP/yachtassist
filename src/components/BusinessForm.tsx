@@ -183,7 +183,7 @@ export function BusinessForm({
       />
 
       <div className="border-t border-border-soft pt-6">
-        {business.approved && (
+        {business.verified && (
           <p className="mb-4 text-sm leading-relaxed text-ink-soft">
             {t("form.recheckNote")}
           </p>

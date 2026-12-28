@@ -22,7 +22,7 @@ const OWN_ID = "this-browser";
 const DAY = 24 * 60 * 60 * 1000;
 // After this long without a visit, a business is worth a call.
 const QUIET_DAYS = 30;
-const FILTERS = ["all", "waiting", "approved", "declined"] as const;
+const FILTERS = ["all", "unverified", "verified", "hidden"] as const;
 const card = "rounded-2xl border border-border-soft bg-white p-5 sm:p-6";
 const outline =
   "min-h-11 rounded-full border border-cyan-700 bg-white px-5 text-sm font-semibold text-cyan-700 transition-colors hover:bg-cyan-50";
@@ -37,7 +37,7 @@ const isIn = (business: PanelBusiness, category: QuoteCategory) =>
     : business.categories.includes(category);
 
 function fromBrowser(business: Business): PanelBusiness {
-  const { name, kind, areas, phone, email, about, approved } = business;
+  const { name, kind, areas, phone, email, about, verified, hidden } = business;
   return {
     id: OWN_ID,
     name,
@@ -48,7 +48,7 @@ function fromBrowser(business: Business): PanelBusiness {
     email,
     about,
     joinedDaysAgo: null,
-    status: approved ? "approved" : "waiting",
+    status: hidden ? "hidden" : verified ? "verified" : "unverified",
     offers: 0,
     lastSeenDaysAgo: null,
   };
@@ -75,8 +75,8 @@ function Panel({
   const format = useFormatter();
   const locale = useLocale();
   const [now] = useState(() => Date.now());
-  // Decisions made here. They last until the page is reloaded, except approving
-  // the browser's own business, which really puts it on the (trial) site.
+  // Decisions about the made-up businesses last until the page is reloaded. The
+  // browser's own business really changes on the (trial) site.
   const [decisions, setDecisions] = useState<Record<string, PanelStatus>>({});
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("all");
 
@@ -85,22 +85,24 @@ function Panel({
     ...SAMPLE_BUSINESSES,
   ].map((business) => ({
     ...business,
-    status:
-      business.id === OWN_ID && business.status === "approved"
-        ? business.status
-        : (decisions[business.id] ?? business.status),
+    status: decisions[business.id] ?? business.status,
   }));
 
   function decide(id: string, status: PanelStatus) {
-    if (id === OWN_ID) setBusinessStatus({ approved: status === "approved" });
-    setDecisions((current) => ({ ...current, [id]: status }));
+    if (id === OWN_ID)
+      setBusinessStatus({
+        verified: status === "verified",
+        hidden: status === "hidden",
+      });
+    else setDecisions((current) => ({ ...current, [id]: status }));
   }
 
   const waiting = businesses
-    .filter(({ status }) => status === "waiting")
+    .filter(({ status }) => status === "unverified")
     .sort((a, b) => (b.joinedDaysAgo ?? 0) - (a.joinedDaysAgo ?? 0));
-  const approved = businesses.filter(({ status }) => status === "approved");
-  const quiet = approved.filter(
+  const onSite = businesses.filter(({ status }) => status !== "hidden");
+  const verified = businesses.filter(({ status }) => status === "verified");
+  const quiet = onSite.filter(
     ({ lastSeenDaysAgo }) => (lastSeenDaysAgo ?? 0) >= QUIET_DAYS,
   );
   const shown = businesses.filter(
@@ -109,13 +111,11 @@ function Panel({
 
   const demand = SAMPLE_REQUESTS.map((request) => ({
     ...request,
-    approved: approved.filter((b) => isIn(b, request.category)).length,
-    waiting: waiting.filter((b) => isIn(b, request.category)).length,
+    listed: onSite.filter((b) => isIn(b, request.category)).length,
   })).sort(
-    (a, b) =>
-      Number(a.approved > 0) - Number(b.approved > 0) || b.sent - a.sent,
+    (a, b) => Number(a.listed > 0) - Number(b.listed > 0) || b.sent - a.sent,
   );
-  const missing = demand.filter((row) => row.approved === 0);
+  const missing = demand.filter((row) => row.listed === 0);
 
   const [lastWeek, thisWeek] = SAMPLE_WEEKLY_VISITORS.slice(-2);
   const joined = (from: number, to: number) =>
@@ -128,7 +128,7 @@ function Panel({
   const captains = sum(SAMPLE_CAPTAIN_COUNTRIES.map(({ count }) => count));
   const requests = sum(SAMPLE_REQUESTS.map(({ sent }) => sent));
   const answered = sum(SAMPLE_REQUESTS.map((row) => row.answered));
-  const kindCount = (kind: PanelBusiness["kind"], list = approved) =>
+  const kindCount = (kind: PanelBusiness["kind"], list = onSite) =>
     list.filter((business) => business.kind === kind).length;
 
   const fuelDays = fuelUpdatedAt
@@ -157,12 +157,14 @@ function Panel({
     {
       key: "contractors",
       value: format.number(kindCount("contractor")),
-      note: t("tiles.waitingNote", { count: kindCount("contractor", waiting) }),
+      note: t("tiles.verifiedNote", {
+        count: kindCount("contractor", verified),
+      }),
     },
     {
       key: "agents",
       value: format.number(kindCount("agent")),
-      note: t("tiles.waitingNote", { count: kindCount("agent", waiting) }),
+      note: t("tiles.verifiedNote", { count: kindCount("agent", verified) }),
     },
     {
       key: "requests",
@@ -265,19 +267,19 @@ function Panel({
                 <div className="mt-4 flex flex-wrap gap-2">
                   <button
                     type="button"
-                    onClick={() => decide(business.id, "approved")}
-                    aria-label={t("approveName", { name: business.name })}
+                    onClick={() => decide(business.id, "verified")}
+                    aria-label={t("verifyName", { name: business.name })}
                     className="min-h-11 rounded-full bg-cyan-700 px-6 text-sm font-semibold text-white transition-colors hover:bg-cyan-800"
                   >
-                    {t("approve")}
+                    {t("verify")}
                   </button>
                   <button
                     type="button"
-                    onClick={() => decide(business.id, "declined")}
-                    aria-label={t("declineName", { name: business.name })}
+                    onClick={() => decide(business.id, "hidden")}
+                    aria-label={t("hideName", { name: business.name })}
                     className={outline}
                   >
-                    {t("decline")}
+                    {t("hide")}
                   </button>
                 </div>
               </li>
@@ -341,7 +343,7 @@ function Panel({
                   {t("demand.answered")}
                 </th>
                 <th className="pb-3 pl-3 text-right font-medium">
-                  {t("demand.approved")}
+                  {t("demand.listed")}
                 </th>
               </tr>
             </thead>
@@ -352,17 +354,15 @@ function Panel({
                     <span className="font-semibold text-ink">
                       {categoryName(row.category)}
                     </span>
-                    {row.approved === 0 && (
+                    {row.listed === 0 && (
                       <span className="mt-0.5 block font-medium text-amber-800">
-                        {row.waiting > 0
-                          ? t("demand.callWaiting", { count: row.waiting })
-                          : t("demand.find")}
+                        {t("demand.find")}
                       </span>
                     )}
                   </td>
                   <td className="py-3 pl-3 text-right">{row.sent}</td>
                   <td className="py-3 pl-3 text-right">{row.answered}</td>
-                  <td className="py-3 pl-3 text-right">{row.approved}</td>
+                  <td className="py-3 pl-3 text-right">{row.listed}</td>
                 </tr>
               ))}
             </tbody>
@@ -415,7 +415,7 @@ function Panel({
                   {business.lastSeenDaysAgo === null
                     ? t("own")
                     : t("list.lastSeen", { days: business.lastSeenDaysAgo })}
-                  {business.status === "approved" && business.id !== OWN_ID && (
+                  {business.status !== "hidden" && business.id !== OWN_ID && (
                     <> · {t("list.offers", { count: business.offers })}</>
                   )}
                 </p>
@@ -429,16 +429,44 @@ function Panel({
                 <PhoneIcon className="h-4 w-4 shrink-0" />
                 {business.phone}
               </a>
-              {business.status !== "waiting" && (
+              <button
+                type="button"
+                onClick={() =>
+                  decide(
+                    business.id,
+                    business.status === "hidden" ? "unverified" : "hidden",
+                  )
+                }
+                aria-label={
+                  business.status === "hidden"
+                    ? t("list.backName", { name: business.name })
+                    : t("hideName", { name: business.name })
+                }
+                className={outline}
+              >
+                {business.status === "hidden" ? t("list.back") : t("hide")}
+              </button>
+              {business.status !== "hidden" && (
                 <button
                   type="button"
-                  onClick={() => decide(business.id, "waiting")}
-                  aria-label={t("list.backName", { name: business.name })}
+                  onClick={() =>
+                    decide(
+                      business.id,
+                      business.status === "verified"
+                        ? "unverified"
+                        : "verified",
+                    )
+                  }
+                  aria-label={
+                    business.status === "verified"
+                      ? t("list.unverifyName", { name: business.name })
+                      : t("verifyName", { name: business.name })
+                  }
                   className={outline}
                 >
-                  {business.status === "approved"
-                    ? t("list.remove")
-                    : t("list.back")}
+                  {business.status === "verified"
+                    ? t("list.unverify")
+                    : t("verify")}
                 </button>
               )}
             </li>
@@ -512,9 +540,9 @@ function Todo({
 function StatusBadge({ status }: { status: PanelStatus }) {
   const t = useTranslations("Control.list.filters");
   const color = {
-    waiting: "bg-amber-50 text-amber-800",
-    approved: "bg-emerald-50 text-emerald-800",
-    declined: "bg-red-50 text-red-800",
+    unverified: "bg-amber-50 text-amber-800",
+    verified: "bg-emerald-50 text-emerald-800",
+    hidden: "bg-red-50 text-red-800",
   }[status];
   return (
     <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${color}`}>
