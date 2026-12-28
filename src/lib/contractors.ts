@@ -30,7 +30,6 @@ export const WORK_CATEGORIES = [
 // Supplies & Shore Services.
 export const SUPPLY_CATEGORIES = [
   "chandlery",
-  "provisioning",
   "gasWaste",
   "laundry",
   "florists",
@@ -352,45 +351,6 @@ export const CONTRACTORS: Contractor[] = [
     categories: ["chandlery"],
     phones: ["+382 67 991 163"],
     emails: ["info@ancorashop.me"],
-  },
-
-  // Provisioning
-  {
-    // The source list's a-provisioning.me is broken; a-yachting.me (their
-    // email domain) is the live A+ Yachting site.
-    key: "aPlusProvisioning",
-    name: "A+ Provisioning",
-    categories: ["provisioning"],
-    phones: ["+382 68 059 249", "+382 68 003 931"],
-    emails: ["provisioning@a-yachting.me"],
-    website: "https://a-yachting.me",
-    address: "Palih Boraca 26",
-  },
-  {
-    key: "monteVita",
-    name: "Monte Vita Yachting",
-    categories: ["provisioning"],
-    phones: ["+382 67 249 971", "+382 67 281 141"],
-    emails: ["monte.vita.groups@gmail.com"],
-    website: "https://yachtingmontevita.com",
-    address: "Porto Montenegro",
-  },
-  {
-    // boramarine.com didn't respond when checked (October 2026).
-    key: "boraMarine",
-    name: "Bora Marine",
-    categories: ["provisioning"],
-    phones: ["+382 69 432 482", "+382 69 432 484"],
-    emails: ["info@boramarine.com"],
-    address: "Dumidran BB / Villa Tara 202, Porto Montenegro",
-  },
-  {
-    key: "southStar",
-    name: "South Star Provisioning",
-    categories: ["provisioning"],
-    person: "Boris Perisic",
-    phones: ["+382 67 330 382"],
-    emails: ["info@southstarprovisions.me"],
   },
 
   // Gas & waste

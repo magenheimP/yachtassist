@@ -21,7 +21,7 @@
     "myProfile": "My profile",
     "forBusinesses": "For contractors",
     "supplies": "Supplies & Shore Services",
-    "suppliesDescription": "Parts, food, gas, laundry and flowers."
+    "suppliesDescription": "Parts, gas, laundry and flowers."
   },
   "Footer": {
     "tagline": "Independent yachting information for Montenegro.",
@@ -366,10 +366,6 @@
         "title": "Chandlery & Supplies",
         "description": "Yacht parts, equipment and supplies."
       },
-      "provisioning": {
-        "title": "Provisioning",
-        "description": "Food, drinks and supplies for the boat."
-      },
       "gasWaste": {
         "title": "Gas & Waste",
         "description": "Gas supply and black tank disposal."
@@ -418,12 +414,12 @@
       "maxClean": "Laundry.",
       "adriaticaWash": "Laundry."
     },
-    "seeSupplies": "Need parts, food, gas, laundry or flowers? See <link>Supplies & Shore Services</link>."
+    "seeSupplies": "Need parts, gas, laundry or flowers? See <link>Supplies & Shore Services</link>."
   },
   "Supplies": {
     "kicker": "Local services",
     "title": "Supplies & Shore Services",
-    "intro": "What you need for the boat and the people on it, from spare parts and food to laundry and flowers. Pick a category and call them directly, or say what you need once and request a quote.",
+    "intro": "What you need for the boat and the people on it, from spare parts and gas to laundry and flowers. Pick a category and call them directly, or say what you need once and request a quote.",
     "searchPlaceholder": "Search categories, e.g. laundry",
     "seeContractors": "Need someone to work on the boat? See <link>Contractors</link>."
   },

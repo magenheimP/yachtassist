@@ -104,8 +104,8 @@ export const SAMPLE_BUSINESSES: PanelBusiness[] = [
     joinedDaysAgo: 37,
     offers: 6,
   }),
-  demo(10, "Demo Provisions", {
-    categories: ["provisioning"],
+  demo(10, "Demo Laundry", {
+    categories: ["laundry"],
     areas: ["Tivat", "Budva"],
     joinedDaysAgo: 44,
     offers: 7,
@@ -141,7 +141,7 @@ export const SAMPLE_REQUESTS: {
   { category: "engines", sent: 14, answered: 12 },
   { category: "portAgents", sent: 11, answered: 10 },
   { category: "electrical", sent: 9, answered: 7 },
-  { category: "provisioning", sent: 8, answered: 7 },
+  { category: "laundry", sent: 8, answered: 7 },
   { category: "cleaning", sent: 7, answered: 6 },
   { category: "airConditioning", sent: 6, answered: 3 },
   { category: "paintFiberglass", sent: 5, answered: 0 },

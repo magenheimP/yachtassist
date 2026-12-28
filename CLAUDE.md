@@ -113,7 +113,8 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   Medical and Vet were removed on purpose (the partner, Dec 2026); Emergency Numbers
   took their place.
 - **Supplies & Shore Services** (`/supplies`) — what captains buy or need ashore:
-  chandlery, provisioning, gas & waste, laundry, florists. Same list and components
+  chandlery, gas & waste, laundry, florists. No provisioning on purpose: port agents
+  do that (the partner, Dec 2026). Same list and components
   as Contractors, which keeps only trades that work on the boat (`WORK_CATEGORIES`
   and `SUPPLY_CATEGORIES` in `src/lib/contractors.ts`).
 - **Port Agents** (`/port-agents`) — port agents with their contact details. A
