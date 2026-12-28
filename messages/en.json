@@ -13,7 +13,7 @@
     "contractorsDescription": "People who work on your boat, from engines to cleaning.",
     "community": "Community",
     "portAgents": "Port Agents",
-    "portAgentsDescription": "Clearance and paperwork handled for you.",
+    "portAgentsDescription": "Clearance, paperwork and provisioning.",
     "contact": "Contact",
     "menu": "Menu",
     "closeMenu": "Close menu",
@@ -421,7 +421,7 @@
     "title": "Supplies & Shore Services",
     "intro": "What you need for the boat and the people on it, from spare parts and gas to laundry and flowers. Pick a category and call them directly, or say what you need once and request a quote.",
     "searchPlaceholder": "Search categories, e.g. laundry",
-    "seeContractors": "Need someone to work on the boat? See <link>Contractors</link>."
+    "seeContractors": "Need someone to work on the boat? See <link>Contractors</link>. For food and drinks, ask a <agents>port agent</agents>."
   },
   "Community": {
     "title": "Community",
@@ -463,9 +463,9 @@
     "send": "Send"
   },
   "PortAgents": {
-    "kicker": "Clearance & paperwork",
+    "kicker": "Clearance, paperwork & provisioning",
     "title": "Port Agents",
-    "intro": "Port agents in Montenegro who can handle clearance and paperwork for you. Call or email them directly.",
+    "intro": "Port agents in Montenegro who can handle clearance, paperwork and provisioning for you. Call or email them directly.",
     "listingNote": "Run a port agency in Montenegro, or spotted outdated details? <contact>Get in touch</contact>."
   },
   "SignUp": {

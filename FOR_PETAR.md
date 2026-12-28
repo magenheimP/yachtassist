@@ -68,7 +68,8 @@ kontraktora, nova početna. Dugmad Save i Request a quote zavise od profila.
   su samo oni koji rade na brodu; oprema, gas, veš i cvijeće su ovdje.
   „Cleaning & Laundry“ je podijeljeno na dvije kategorije.
 - **Provisioning** je uklonjen, jer to rade port agenti, koji imaju svoju stranicu.
-  Bora Marine i South Star Provisioning nisu na spisku agenata, pa ih sada nema na sajtu.
+  Bora Marine i South Star Provisioning nisu na spisku agenata, pa ih sada nema na
+  sajtu (Miloš ne želi da se dodaju).
 - **Contractors:** uklonjene kategorije Medical & Dental i Vet, sa svim firmama u njima.
 - **Tekst o provjeri** na početnoj, Contractors i Port Agents: šta znači Verified.
   Firme sa sadašnje liste (primjer) nemaju tu oznaku.

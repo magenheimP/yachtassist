@@ -49,6 +49,14 @@ export default async function SuppliesPage({
                 {chunks}
               </Link>
             ),
+            agents: (chunks) => (
+              <Link
+                href="/port-agents"
+                className="font-medium text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+              >
+                {chunks}
+              </Link>
+            ),
           })}
         </p>
 
