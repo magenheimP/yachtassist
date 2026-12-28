@@ -8,7 +8,10 @@ const PATHS = [
   ...HUB_SECTIONS.filter((section) => !section.soon).map((s) => s.href),
   "/fuel-price",
   "/contractors",
+  "/supplies",
+  "/transfers",
   "/port-agents",
+  "/sign-up",
   "/contact",
 ];
 

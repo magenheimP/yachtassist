@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { CheckIcon } from "@/components/icons";
 import { Link } from "@/i18n/navigation";
+import { WORK_CATEGORIES } from "@/lib/contractors";
 import { HUB_HOME } from "@/lib/hub";
 
 // One screen, no scrolling: the photo covers the whole viewport, behind the
@@ -35,15 +37,27 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             {t("heroTitle")}
           </h1>
           <p className="mt-6 max-w-xl text-lg text-white/70">
-            {t("heroSubtitle")}
+            {t("heroSubtitle", { count: WORK_CATEGORIES.length })}
           </p>
-          <Link
-            href={HUB_HOME}
-            className="mt-9 inline-flex items-center gap-2 rounded-full bg-cyan-500 px-6 py-3 text-sm font-semibold text-navy-900 transition-colors hover:bg-cyan-400"
-          >
-            {t("heroCta")}
-            <span aria-hidden>&rarr;</span>
-          </Link>
+          <p className="mt-4 flex max-w-xl items-start gap-2.5 text-white">
+            <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-cyan-300" />
+            {t("checkedNote")}
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3 sm:mt-9">
+            <Link
+              href="/contractors"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-cyan-500 px-6 text-sm font-semibold text-navy-900 transition-colors hover:bg-cyan-400"
+            >
+              {t("heroCta")}
+              <span aria-hidden>&rarr;</span>
+            </Link>
+            <Link
+              href={HUB_HOME}
+              className="inline-flex min-h-12 items-center rounded-full border border-white/60 px-6 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+            >
+              {t("heroGuideCta")}
+            </Link>
+          </div>
         </div>
       </section>
     </>

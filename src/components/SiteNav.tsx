@@ -1,49 +1,41 @@
-import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { HubMenu } from "@/components/HubMenu";
+import { AccountLink } from "@/components/AccountLink";
+import { HeaderMenu } from "@/components/HeaderMenu";
 import { FuelPriceBadge } from "@/components/FuelPriceBadge";
 import { HeaderShell } from "@/components/HeaderShell";
 import { MobileMenu } from "@/components/MobileMenu";
-import { NavLink } from "@/components/NavLink";
 import { SiteLogo } from "@/components/SiteLogo";
+import { HEADER_MENUS } from "@/lib/headerMenus";
 
 export function SiteNav() {
-  const t = useTranslations("Nav");
-
-  // After the Montenegro Guide dropdown. Contact is in the footer.
-  const links = [
-    { href: "/contractors", label: t("contractors") },
-    { href: "/community", label: t("community") },
-    { href: "/port-agents", label: t("portAgents") },
-  ] as const;
-
-  // Small uppercase links; the current page turns cyan (NavLink, HubMenu).
+  // Small uppercase links; the current page turns cyan (HeaderMenu).
   const navItem =
     "whitespace-nowrap font-medium tracking-[0.08em] uppercase transition-colors hover:text-cyan-700 on-photo:hover:text-cyan-300";
 
   return (
     <HeaderShell>
       <nav className="mx-auto flex w-full max-w-[90rem] items-center gap-2 px-4 py-4 max-[359px]:px-3 sm:gap-4 sm:px-8 lg:px-10 lg:py-6">
-        <Link href="/" className="shrink-0" aria-label="Yacht Assist Montenegro">
+        <Link
+          href="/"
+          className="shrink-0"
+          aria-label="Yacht Assist Montenegro"
+        >
           <SiteLogo
             className="text-ink on-photo:text-white"
             accentClassName="text-cyan-600 on-photo:text-cyan-300"
           />
         </Link>
         <ul className="ml-auto hidden items-center gap-6 text-[13px] text-ink lg:flex xl:gap-9 on-photo:text-white">
-          <li>
-            <HubMenu triggerClassName={navItem} />
-          </li>
-          {links.map((link) => (
-            <li key={link.href}>
-              <NavLink href={link.href} className={navItem}>
-                {link.label}
-              </NavLink>
+          {/* The site's three parts. Contact is in the footer. */}
+          {HEADER_MENUS.map((menu) => (
+            <li key={menu}>
+              <HeaderMenu menu={menu} triggerClassName={navItem} />
             </li>
           ))}
         </ul>
-        <FuelPriceBadge className="ml-auto lg:ml-4 xl:ml-8" />
-        <MobileMenu links={links} />
+        <FuelPriceBadge className="ml-auto lg:ml-2 xl:ml-6" />
+        <AccountLink placement="header" />
+        <MobileMenu />
       </nav>
     </HeaderShell>
   );

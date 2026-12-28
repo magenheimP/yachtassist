@@ -2,18 +2,32 @@
   "Metadata": {
     "siteName": "Yacht Assist Montenegro",
     "title": "Yacht Assist Montenegro",
-    "description": "The single most useful place to plan and run a yacht visit to Montenegro: procedures, laws, fuel prices, and verified service providers."
+    "description": "The single most useful place to plan and run a yacht visit to Montenegro: procedures, laws, fuel prices, and local service providers."
   },
   "Nav": {
     "home": "Home",
-    "guide": "Montenegro Guide",
+    "guide": "Guide",
+    "services": "Services",
     "fuelPrice": "Fuel Price",
     "contractors": "Contractors",
+    "contractorsDescription": "People who work on your boat, from engines to cleaning.",
     "community": "Community",
     "portAgents": "Port Agents",
+    "portAgentsDescription": "Clearance, paperwork and provisioning.",
     "contact": "Contact",
     "menu": "Menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "signUp": "Sign up",
+    "myProfile": "My profile",
+    "forBusinesses": "For contractors",
+    "supplies": "Supplies & Shore Services",
+    "suppliesDescription": "Parts, gas, laundry and flowers.",
+    "transfers": "Transfers",
+    "transfersDescription": "Taxi, private transfers and rent a car.",
+    "forum": "Forum",
+    "forumDescription": "Ask a question and read the answers any time.",
+    "chat": "Live Chat",
+    "chatDescription": "Talk to captains who are online now."
   },
   "Footer": {
     "tagline": "Independent yachting information for Montenegro.",
@@ -30,9 +44,11 @@
     "invalidEmail": "Please enter a valid email address."
   },
   "Home": {
-    "heroTitle": "Everything you need to facilitate your stay in Montenegro",
-    "heroSubtitle": "Clearance, customs, duty-free fuel, insurance, and the rules of Boka Bay — in one place, kept current.",
-    "heroCta": "Read the guide"
+    "heroTitle": "Find the right people for your yacht in Montenegro",
+    "heroSubtitle": "Engine trouble, torn sails or a dead battery? Browse local contractors in {count} trades and call them directly.",
+    "checkedNote": "Look for “Verified”: we called and checked who they are and what they do.",
+    "heroCta": "Find a contractor",
+    "heroGuideCta": "Read the arrival guide"
   },
   "Hub": {
     "kicker": "Bring your yacht to Montenegro",
@@ -53,7 +69,9 @@
     "clearanceOutTab": "Clearance OUT",
     "clearanceOutTabDescription": "Harbour Master, Border Police and Customs before you leave.",
     "lawsTab": "Laws",
-    "lawsTabDescription": "The official laws and decrees, ready to download."
+    "lawsTabDescription": "The official laws and decrees, ready to download.",
+    "emergencyTab": "Emergency Numbers",
+    "emergencyTabDescription": "Rescue at sea, police, fire and ambulance."
   },
   "Entering": {
     "title": "Entering Montenegro",
@@ -232,6 +250,49 @@
       }
     }
   },
+  "Emergency": {
+    "title": "Emergency Numbers",
+    "intro": "Tap a number to call it. At sea, call for help on VHF channel 16 too.",
+    "numbers": {
+      "sea": {
+        "title": "Emergency at sea",
+        "text": "Maritime search and rescue in Bar. On the radio: VHF channel 16."
+      },
+      "general": {
+        "title": "Any emergency",
+        "text": "One number for police, fire, ambulance and rescue. Call it if you're not sure who you need."
+      },
+      "police": {
+        "title": "Police",
+        "text": "Theft, violence, or an accident on the road."
+      },
+      "fire": {
+        "title": "Fire brigade",
+        "text": "Fire on board, in the marina or ashore."
+      },
+      "ambulance": {
+        "title": "Ambulance",
+        "text": "Someone is badly hurt or seriously ill."
+      },
+      "seaDirect": {
+        "title": "Maritime rescue, direct line",
+        "text": "The same centre in Bar, if you can't get through to 129."
+      },
+      "road": {
+        "title": "Road assistance",
+        "text": "If your car breaks down. Not an emergency service."
+      }
+    },
+    "sayTitle": "What to say",
+    "say": {
+      "where": "Where you are: your GPS position at sea, or the marina, berth and town.",
+      "who": "The yacht's name and what it looks like.",
+      "what": "What happened and what help you need.",
+      "people": "How many people are with you, and whether anyone is hurt.",
+      "stay": "A phone number to reach you. Don't hang up until they tell you to."
+    },
+    "checked": "We last checked these numbers on {date}."
+  },
   "FuelPrice": {
     "title": "Fuel Price",
     "intro": "Weekly fuel prices for Montenegro, updated by hand every week.",
@@ -249,10 +310,21 @@
   "Contractors": {
     "kicker": "Local services",
     "title": "Contractors",
-    "intro": "Local contractors for yachts in Montenegro, from engine servicing to provisioning and help ashore. Pick a category, then call or email them directly.",
-    "filterLabel": "Filter by category",
-    "all": "All",
-    "allCategories": "All categories",
+    "intro": "Local contractors who work on yachts in Montenegro, from engine servicing to cleaning. Pick a category and call them directly, or describe the job once and request a quote.",
+    "checkedNote": "Look for “Verified”: we called and checked who they are and what they do.",
+    "save": {
+      "save": "Save",
+      "saved": "Saved",
+      "label": "Save {name} to your profile"
+    },
+    "search": {
+      "label": "Search categories",
+      "placeholder": "Search categories, e.g. engines",
+      "noMatches": "No category matches. Try another word.",
+      "done": "Done",
+      "remove": "Remove {category}",
+      "showAll": "Show all categories"
+    },
     "marinaNote": "Berthed in a marina? Check with the marina office before a contractor starts work on board. Some marinas, Porto Montenegro among them, require contractors to announce their work in advance.",
     "listingNote": "Run a yacht service in Montenegro, or spotted outdated details? <contact>Get in touch</contact>.",
     "categories": {
@@ -300,33 +372,37 @@
         "title": "Chandlery & Supplies",
         "description": "Yacht parts, equipment and supplies."
       },
-      "provisioning": {
-        "title": "Provisioning",
-        "description": "Food, drinks and supplies for the boat."
-      },
       "gasWaste": {
         "title": "Gas & Waste",
         "description": "Gas supply and black tank disposal."
       },
+      "laundry": {
+        "title": "Laundry",
+        "description": "Laundry and dry cleaning for crew and guests."
+      },
       "cleaning": {
-        "title": "Cleaning & Laundry",
-        "description": "Laundry, and cleaning and polishing on board."
+        "title": "Cleaning",
+        "description": "Cleaning and polishing on board."
       },
       "guardinage": {
         "title": "Guardinage",
         "description": "Someone to look after the boat while you're away."
       },
-      "medical": {
-        "title": "Medical & Dental",
-        "description": "Clinics, labs and dentists for crew and guests."
-      },
-      "vet": {
-        "title": "Vet",
-        "description": "Veterinary care for pets on board."
-      },
       "florists": {
         "title": "Florists",
         "description": "Flowers for the boat and for guests."
+      },
+      "taxi": {
+        "title": "Taxi",
+        "description": "Short rides in town and between marinas."
+      },
+      "privateTransfers": {
+        "title": "Private Transfers",
+        "description": "A car or van with a driver, booked ahead, for airports and day trips."
+      },
+      "rentACar": {
+        "title": "Rent a Car",
+        "description": "Cars to drive yourself, by the day or longer."
       }
     },
     "items": {
@@ -354,28 +430,415 @@
       "totalYachtCare": "Daily cleaning and polishing.",
       "polarClean": "Laundry.",
       "maxClean": "Laundry.",
-      "adriaticaWash": "Laundry.",
-      "mansaMedica": "General medical clinic.",
-      "vitaFeminae": "Gynecologist.",
-      "mojLab": "Blood tests and lab analysis.",
-      "milmedika": "Blood tests and lab analysis.",
-      "drSevaljevic": "Dental clinic.",
-      "dentalSmile": "Dental clinic."
-    }
+      "adriaticaWash": "Laundry."
+    },
+    "seeSupplies": "Need parts, gas, laundry or flowers? See <link>Supplies & Shore Services</link>.",
+    "empty": "Nobody is listed here yet. Is this your business? <link>See how to get listed</link>."
+  },
+  "Supplies": {
+    "kicker": "Local services",
+    "title": "Supplies & Shore Services",
+    "intro": "What you need for the boat and the people on it, from spare parts and gas to laundry and flowers. Pick a category and call them directly, or say what you need once and request a quote.",
+    "searchPlaceholder": "Search categories, e.g. laundry",
+    "seeContractors": "Need someone to work on the boat? See <link>Contractors</link>. For food and drinks, ask a <agents>port agent</agents>."
+  },
+  "Transfers": {
+    "kicker": "Local services",
+    "title": "Transfers",
+    "intro": "Getting around Montenegro for crew and guests: taxis, private transfers and rental cars. Pick a category and call directly, or describe your trip once and request a quote.",
+    "searchPlaceholder": "Search categories, e.g. taxi"
   },
   "Community": {
     "title": "Community",
-    "intro": "Questions and answers from captains and crew cruising Montenegro."
+    "intro": "Talk to other captains in Montenegro. Pick how.",
+    "trialNote": "This is a trial version. The captains and messages here are made up, and nobody else sees what you write.",
+    "guestTitle": "Talk to other captains",
+    "guestText": "The chat is for captains with a profile. Signing up is free.",
+    "signUp": "Sign up",
+    "logIn": "Log in",
+    "channelsLabel": "Rooms",
+    "channels": {
+      "general": {
+        "name": "#general",
+        "topic": "Anything about sailing in Montenegro."
+      },
+      "bokaBay": {
+        "name": "#boka-bay",
+        "topic": "Anchorages, berths and weather inside the bay."
+      },
+      "help": {
+        "name": "#help",
+        "topic": "Something broke, or you're stuck? Ask here."
+      }
+    },
+    "unread": "new messages",
+    "online": "{count} online",
+    "onlineLabel": "online",
+    "you": "You",
+    "me": "{name} (you)",
+    "yesterday": "Yesterday",
+    "today": "Today",
+    "joined": "{name} has joined {channel}",
+    "captainOf": "Captain of {yacht}",
+    "report": "Report",
+    "reportTrial": "In the final version, this will tell the site's team. Nothing was sent now.",
+    "close": "Close",
+    "messageLabel": "Your message",
+    "messagePlaceholder": "Write a message",
+    "send": "Send",
+    "chat": {
+      "title": "Live Chat",
+      "intro": "Talk to captains in Montenegro who are online now."
+    },
+    "forum": {
+      "title": "Forum",
+      "intro": "Ask a question, read the answers any time, and help others.",
+      "trialNote": "This is a trial version. The captains and posts here are made up, and nobody else sees what you write. It disappears when you leave the page.",
+      "guestTitle": "Ask other captains",
+      "guestText": "The forum is for captains with a profile. Signing up is free.",
+      "all": "All",
+      "newTopic": "New topic",
+      "empty": "Nothing here yet. Start the first topic.",
+      "replies": "{count, plural, =0 {no replies} one {# reply} other {# replies}}",
+      "ago": "{days, plural, =0 {today} one {yesterday} other {# days ago}}",
+      "lastPost": "last post by {name}, {days, plural, =0 {today} one {yesterday} other {# days ago}}",
+      "you": "You",
+      "back": "All topics",
+      "reply": "Your reply",
+      "postReply": "Post reply",
+      "reportName": "Report {name}'s post",
+      "topicTitle": "Title",
+      "topicTitlePlaceholder": "Your question in one line",
+      "section": "Section",
+      "topicText": "Your post",
+      "postTopic": "Post topic",
+      "cancel": "Cancel",
+      "sections": {
+        "sailing": {
+          "name": "Sailing & Anchorages",
+          "text": "Routes, weather, berths and places to stop."
+        },
+        "boat": {
+          "name": "Boat & Repairs",
+          "text": "Something broke, or needs looking after."
+        },
+        "paperwork": {
+          "name": "Paperwork",
+          "text": "Clearance, the vignette, customs and fuel."
+        },
+        "crew": {
+          "name": "Crew",
+          "text": "Finding crew, or a place on board."
+        }
+      }
+    }
   },
   "PortAgents": {
-    "kicker": "Clearance & paperwork",
+    "kicker": "Clearance, paperwork & provisioning",
     "title": "Port Agents",
-    "intro": "Port agents in Montenegro who can handle clearance and paperwork for you. Call or email them directly.",
+    "intro": "Port agents in Montenegro who can handle clearance, paperwork and provisioning for you. Call or email them directly.",
     "listingNote": "Run a port agency in Montenegro, or spotted outdated details? <contact>Get in touch</contact>."
   },
-  "ComingSoon": {
-    "kicker": "Coming soon",
-    "note": "We're building this page. Until then, the <guide>Montenegro Guide</guide> walks you through arriving and clearing in, and <contractors>Contractors</contractors> lists local services."
+  "SignUp": {
+    "kicker": "Sign up",
+    "title": "Join Yacht Assist",
+    "intro": "Captains can add their yacht, save contractors and ask for quotes. Contractors and port agents can get listed.",
+    "roleQuestion": "How will you use Yacht Assist?",
+    "roles": {
+      "captain": {
+        "title": "I'm a captain",
+        "description": "For captains, owners and crew visiting Montenegro."
+      },
+      "contractor": {
+        "title": "I'm a contractor",
+        "description": "For businesses that work on yachts in Montenegro, and port agents."
+      }
+    },
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "countryLabel": "Country (optional)",
+    "boatTypes": {
+      "sailing": "Sailing yacht",
+      "motor": "Motor yacht",
+      "multihull": "Multihull",
+      "other": "Other"
+    },
+    "submit": {
+      "captain": "Create my profile",
+      "contractor": "Create my business profile"
+    },
+    "error": "This couldn't be saved in your browser. Please try again.",
+    "note": "This is a trial version. Your profile is kept only in this browser, on this device.",
+    "exists": "There's already a profile with this email. Log in instead.",
+    "haveAccount": "Already have an account? <link>Log in</link>",
+    "alreadyTitle": "You're already signed up",
+    "openProfile": "Open my profile"
+  },
+  "LogIn": {
+    "kicker": "Welcome back",
+    "title": "Log in",
+    "emailLabel": "Email address",
+    "passwordLabel": "Password",
+    "passwordNote": "Trial version: type anything here. It isn't checked or saved, so don't use a real password.",
+    "submit": "Log in",
+    "notFound": "There's no profile with this email in this browser.",
+    "noAccount": "New here? <link>Sign up</link>"
+  },
+  "Profile": {
+    "title": "My profile",
+    "trialNote": "This is a trial version. Your profile is kept only in this browser, on this device, and nobody else can see it.",
+    "emptyTitle": "Your captain's profile",
+    "emptyText": "Sign up or log in to add yourself and your yacht, and keep the contractors you want to call in one place.",
+    "signUp": "Sign up",
+    "logIn": "Log in",
+    "logOut": "Log out",
+    "createTitle": "Create your profile",
+    "editTitle": "Edit your profile",
+    "edit": "Edit profile",
+    "captain": "Captain",
+    "captainFrom": "Captain from {country}",
+    "about": "About me",
+    "yachts": "My yacht",
+    "yacht": {
+      "make": "Make",
+      "model": "Model",
+      "type": "Type",
+      "length": "Length",
+      "metres": "{length} m",
+      "flag": "Flag",
+      "use": "Use"
+    },
+    "savedContractors": "Saved contractors",
+    "noneSaved": "Nothing saved yet. Tap Save on a contractor to keep them here.",
+    "findContractors": "Find more contractors",
+    "remove": "Remove",
+    "removeSaved": "Remove {name}",
+    "call": "Call",
+    "callSaved": "Call {name}",
+    "emailSaved": "Email {name}",
+    "contact": "Contact",
+    "private": "Only you can see this.",
+    "email": "Email",
+    "phone": "Phone",
+    "languages": "Languages",
+    "account": "Account",
+    "delete": "Delete profile",
+    "deleteConfirm": "Delete your profile and saved contractors from this browser? This can't be undone.",
+    "form": {
+      "yourPhoto": "Your photo",
+      "yachtPhoto": "Photo of the yacht",
+      "addPhoto": "Add photo",
+      "changePhoto": "Change photo",
+      "removePhoto": "Remove",
+      "photoError": "That photo couldn't be opened. Try a JPG or PNG.",
+      "name": "Name",
+      "country": "Country",
+      "languagesPlaceholder": "e.g. German, English",
+      "yachtName": "Yacht name",
+      "length": "Length (m)",
+      "select": "Select",
+      "addYacht": "Add a yacht",
+      "addAnotherYacht": "Add another yacht",
+      "removeYacht": "Remove this yacht",
+      "save": "Save profile",
+      "cancel": "Cancel",
+      "saveError": "This couldn't be saved in your browser. Try removing a photo.",
+      "addPhotos": "{count, plural, one {Add a photo} other {Add photos (up to #)}}",
+      "makePlaceholder": "e.g. Beneteau",
+      "modelPlaceholder": "e.g. Oceanis 46.1"
+    },
+    "quoteRequests": "My quote requests"
+  },
+  "Business": {
+    "verified": "Verified",
+    "featured": "Featured",
+    "urgent": "Takes urgent calls",
+    "viewFull": "View full profile",
+    "worksIn": "Works in",
+    "brands": "Brands",
+    "languages": "Languages",
+    "workPhoto": "Photo of their work {number}",
+    "kinds": {
+      "contractor": "Contractor",
+      "agent": "Port agent"
+    },
+    "createTitle": "Create your business profile",
+    "editTitle": "Edit your business profile",
+    "createIntro": "Your profile goes on the site as soon as you publish it. Then we call you to check who you are and what you do, and you get the Verified mark.",
+    "edit": "Edit profile",
+    "stages": {
+      "hidden": {
+        "title": "Your profile is off the site",
+        "text": "We took it off, so captains can't see it. Contact us if you think that's a mistake.",
+        "preview": "Captains can't see you."
+      },
+      "launch": {
+        "title": "You're on the site",
+        "text": "Captains see your full profile, and their quote requests reach you here. It's all free until the end of 2027.",
+        "preview": "This is what captains see now."
+      },
+      "basic": {
+        "title": "You're on the site",
+        "text": "Captains see your name and contact details. With a subscription, they see your full profile, you come first in your category, and you receive their quote requests.",
+        "preview": "The first card is what captains see now. The second is what they see with a subscription."
+      },
+      "paid": {
+        "title": "Your full profile is live",
+        "text": "You come first in your category, and captains' quote requests reach you here.",
+        "preview": "This is what captains see now."
+      }
+    },
+    "trial": {
+      "title": "Trial controls",
+      "text": "Only for trying this out. On the finished site, we give you the mark after the call, and nothing changes until 2028.",
+      "verify": "Verify after the call",
+      "unverify": "Remove the Verified mark",
+      "to2028": "See how it works from 2028",
+      "to2027": "Back to 2027",
+      "pay": "Mark as paid",
+      "expire": "Subscription expired"
+    },
+    "requests": "Quote requests",
+    "noRequests": "No requests yet. They show up here as soon as a captain sends one in your category.",
+    "requestsLocked": "Captains' quote requests go only to businesses with a subscription.",
+    "missed": "{count, plural, one {You missed # quote request in your category.} other {You missed # quote requests in your category.}} They go only to businesses with a subscription.",
+    "previewTitle": "How captains see you",
+    "logOut": "Log out",
+    "delete": "Delete profile",
+    "deleteConfirm": "Delete your business profile from this browser? This can't be undone.",
+    "form": {
+      "kind": "What are you?",
+      "categories": "What do you do? Pick all that apply",
+      "name": "Business name",
+      "email": "Email",
+      "phone": "Phone",
+      "whatsapp": "This number is on WhatsApp",
+      "website": "Website (optional)",
+      "logo": "Logo",
+      "about": "About your business",
+      "aboutPlaceholder": "What you do, for how long, and what you're best at",
+      "areas": "Where you work",
+      "brands": "Brands you work with",
+      "brandsPlaceholder": "e.g. Volvo Penta, Yanmar",
+      "languages": "Languages",
+      "languagesPlaceholder": "e.g. English, Italian",
+      "urgent": "We take urgent calls, also at night and on weekends",
+      "photos": "Photos of your work",
+      "submit": "Publish my profile",
+      "recheckNote": "If you change the business name or what you do, you lose the Verified mark until we've called you again.",
+      "errors": {
+        "category": "Pick at least one thing you do.",
+        "website": "That website address doesn't look right."
+      }
+    },
+    "isVerified": "You're Verified: captains see the mark next to your name.",
+    "notVerified": "You're not Verified yet. We'll call you to check who you are and what you do, and then captains see the mark next to your name.",
+    "missedMark": "{count, plural, one {You missed # request that went to Verified businesses only.} other {You missed # requests that went to Verified businesses only.}} We'll call you to check who you are, and then you get those too."
+  },
+  "Quotes": {
+    "button": "Request a quote",
+    "buttonFor": "Request a quote: {category}",
+    "pitch": "Describe what you need once and let port agents send you their offers.",
+    "title": "Request a quote: {category}",
+    "close": "Close",
+    "intro": "Describe the job once. The more detail, the better the offers.",
+    "problem": "What do you need?",
+    "problemPlaceholder": "What's wrong, since when, and what have you tried?",
+    "problemPlaceholderAgent": "When do you arrive, where, and what should the agent handle?",
+    "photos": "Photos (optional)",
+    "place": "Where is the yacht?",
+    "placePlaceholder": "e.g. Porto Montenegro, Tivat",
+    "time": "When do you need it?",
+    "times": {
+      "asap": "As soon as possible",
+      "thisWeek": "This week",
+      "flexible": "I'm flexible"
+    },
+    "yacht": "Which yacht?",
+    "shareNote": "The businesses that receive this see your name, yacht, email and phone, so they can reach you.",
+    "send": "Send request",
+    "error": "This couldn't be saved in your browser. Try removing a photo.",
+    "sent": "Your request is sent. Offers show up on your profile.",
+    "trialReceived": "Trial version: {name}, the business in this browser, received it.",
+    "trialNobody": "Trial version: no business in this browser gets this request, so nobody received it.",
+    "seeRequests": "See my requests",
+    "signUpText": "Sign up as a captain to describe the job once and get offers from contractors.",
+    "captainsOnly": "Only captains can request quotes.",
+    "signUp": "Sign up",
+    "logIn": "Log in",
+    "photoAlt": "Photo {number} from the captain",
+    "aCaptain": "A captain",
+    "waiting": "Waiting for offers",
+    "offerFrom": "Offer from {name}",
+    "yourOffer": "Your offer",
+    "price": "Your price",
+    "pricePlaceholder": "e.g. €350, or €60 per hour",
+    "offerText": "Message to the captain (optional)",
+    "sendOffer": "Send offer",
+    "verifiedOnly": "Send only to Verified businesses",
+    "verifiedOnlyNote": "We called them and checked who they are and what they do. You may get fewer offers.",
+    "onlyVerified": "Verified businesses only",
+    "problemPlaceholderTransfer": "From where to where, when, and how many people?",
+    "problemPlaceholderSupply": "What do you need, how much, and by when?"
+  },
+  "ForBusinesses": {
+    "kicker": "For contractors and port agents",
+    "title": "Get found by captains in Montenegro",
+    "intro": "Yacht Assist shows captains who can help them here. If you work on yachts or handle their paperwork, you should be on it.",
+    "cta": "Create your profile",
+    "freeTitle": "Free until the end of 2027",
+    "freeText": "Everything on this page, for every contractor and port agent. There's nothing to pay.",
+    "benefitsTitle": "What you get",
+    "benefits": {
+      "profile": {
+        "title": "Your full profile",
+        "text": "Logo, photos of your work, what you do, where you work, and every way to reach you."
+      },
+      "quotes": {
+        "title": "Quote requests from captains",
+        "text": "Captains describe the job and send photos. You get the request and answer with your offer."
+      },
+      "verified": {
+        "title": "A Verified mark",
+        "text": "We call you and check who you are and what you do. Captains see the mark, and some send requests only to Verified businesses."
+      },
+      "contact": {
+        "title": "Direct contact",
+        "text": "Your phone and email are on your profile, so captains can also reach you right away."
+      }
+    },
+    "quotesTitle": "How quote requests work",
+    "quoteSteps": {
+      "ask": {
+        "title": "A captain describes the job",
+        "text": "What's wrong, where the yacht is, when they need it, and photos."
+      },
+      "receive": {
+        "title": "You receive it",
+        "text": "It goes to the businesses in that category, with the captain's contact details."
+      },
+      "offer": {
+        "title": "You send your offer",
+        "text": "Your price and a message. The captain compares the offers and picks one, so getting the job depends on your offer."
+      }
+    },
+    "stepsTitle": "How to get listed",
+    "steps": {
+      "signUp": {
+        "title": "Create your profile",
+        "text": "Tell captains what you do and add a few photos."
+      },
+      "live": {
+        "title": "You're on the site",
+        "text": "Right away. Captains can find you and send you requests."
+      },
+      "call": {
+        "title": "We call you",
+        "text": "A short call to check who you are and what you do. Then you get the Verified mark."
+      }
+    },
+    "laterTitle": "What happens after 2027",
+    "laterText": "A subscription will keep your full profile and quote requests. Without one, you stay on the site with your name and contact details."
   },
   "Contact": {
     "title": "Contact",
@@ -393,5 +856,98 @@
     "dutyFreeLabel": "Duty-free price (EUR/liter)",
     "save": "Save",
     "saved": "Saved."
+  },
+  "Control": {
+    "title": "Control panel",
+    "intro": "What needs you today, and how the site is doing.",
+    "trial": "Trial version. The numbers and the “Demo” businesses are made up. Only two things are real: the fuel price date, and a business you signed up in this browser. What you decide about that business happens on the trial site. Decisions about the Demo businesses reset when you reload the page.",
+    "portAgents": "Port Agents",
+    "own": "Signed up in this browser",
+    "todo": {
+      "title": "Needs you today",
+      "open": "Show",
+      "updateFuel": "Update",
+      "waiting": "{count, plural, =0 {No business is waiting for your call} one {# business is waiting for your call} other {# businesses are waiting for your call}}",
+      "fuel": "{days, plural, =0 {Fuel price updated today} one {Fuel price updated yesterday} other {Fuel price updated # days ago}}",
+      "fuelUnknown": "No fuel price entered yet",
+      "missing": "{count, plural, =0 {Every requested category has a business on the site} one {Captains ask for # category with nobody on the site} other {Captains ask for # categories with nobody on the site}}",
+      "quiet": "{count, plural, =0 {Every business visited this month} one {# business hasn't visited in 30 days} other {# businesses haven't visited in 30 days}}"
+    },
+    "tiles": {
+      "title": "At a glance",
+      "visitors": "Visitors, last 7 days",
+      "signUps": "New sign-ups, last 7 days",
+      "captains": "Captains",
+      "captainsNote": "with an account",
+      "contractors": "Contractors on the site",
+      "agents": "Port agents on the site",
+      "requests": "Quote requests, last 30 days",
+      "weekBefore": "{count, number} the week before",
+      "answered": "{percent}% got an offer",
+      "verifiedNote": "{count, number} verified"
+    },
+    "waiting": {
+      "title": "Waiting for your call",
+      "text": "They're already on the site, without the Verified mark. Call them, check who they are and what they do, then verify.",
+      "none": "Nobody is waiting.",
+      "days": "{days, plural, =0 {Signed up today} one {Waiting for # day} other {Waiting for # days}}"
+    },
+    "visitors": {
+      "title": "Visitors",
+      "text": "Pages and sources are for the last four weeks.",
+      "weekly": "Visitors per week",
+      "week": "Week from {date}: {count, number}",
+      "weekFrom": "Week from",
+      "count": "Visitors",
+      "table": "Show as a table",
+      "pages": "Most viewed pages",
+      "sources": "How they found the site",
+      "countries": "Where captains are from",
+      "otherCountries": "Other countries"
+    },
+    "pages": {
+      "entering": "Entering Montenegro",
+      "fuel": "Fuel Price",
+      "vignette": "Vignette & Tourist Tax",
+      "contractors": "Contractors",
+      "clearanceIn": "Clearance IN",
+      "portAgents": "Port Agents"
+    },
+    "sources": {
+      "google": "Google",
+      "direct": "Typed the address",
+      "social": "Social media",
+      "links": "Links on other sites"
+    },
+    "demand": {
+      "title": "What captains ask for",
+      "text": "Quote requests in the last 30 days. Only the numbers: what captains write goes to the businesses, not here.",
+      "category": "Category",
+      "sent": "Requests",
+      "answered": "Got an offer",
+      "find": "Nobody on the site. Find someone for this.",
+      "listed": "Businesses on the site"
+    },
+    "list": {
+      "title": "All contractors and port agents",
+      "filters": {
+        "all": "All",
+        "unverified": "Not verified",
+        "verified": "Verified",
+        "hidden": "Off the site"
+      },
+      "none": "Nobody here.",
+      "lastSeen": "{days, plural, =0 {Last visit today} one {Last visit yesterday} other {Last visit # days ago}}",
+      "offers": "{count, plural, =0 {no offers sent in 30 days} one {# offer sent in 30 days} other {# offers sent in 30 days}}",
+      "quiet": "Hasn't visited in a while. Worth a call.",
+      "back": "Put back on the site",
+      "backName": "Put {name} back on the site",
+      "unverify": "Remove the mark",
+      "unverifyName": "Remove the Verified mark from {name}"
+    },
+    "verify": "Verify",
+    "verifyName": "Verify {name}",
+    "hide": "Take off the site",
+    "hideName": "Take {name} off the site"
   }
 }

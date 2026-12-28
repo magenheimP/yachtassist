@@ -4,6 +4,7 @@ import {
   ClipboardIcon,
   DepartIcon,
   PackageIcon,
+  PhoneIcon,
   ScaleIcon,
 } from "@/components/icons";
 
@@ -62,6 +63,12 @@ export const HUB_SECTIONS: HubSection[] = [
     icon: DepartIcon,
   },
   { href: "/laws", key: "laws", namespace: "Laws", icon: ScaleIcon },
+  {
+    href: "/emergency",
+    key: "emergency",
+    namespace: "Emergency",
+    icon: PhoneIcon,
+  },
 ];
 
 export const HUB_HOME = HUB_SECTIONS[0].href;

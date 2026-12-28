@@ -3,31 +3,31 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
+import { AccountLink } from "@/components/AccountLink";
 import { SoonPill } from "@/components/HubTabs";
-import { HUB_SECTIONS } from "@/lib/hub";
+import {
+  HEADER_MENUS,
+  useHeaderMenuItems,
+  type HeaderMenuKey,
+} from "@/lib/headerMenus";
 import { ChevronDownIcon, CloseIcon, MenuIcon } from "@/components/icons";
 
 // Header navigation below lg (phones, tablets): a menu button that opens a
 // panel under the header with the same top-level items as the desktop header.
-// Montenegro Guide expands in place to list its sections (collapsed each time
-// the menu opens). Closes on picking a link, Escape, focus leaving, or tapping
+// They expand in place, one at a time (collapsed each time the
+// menu opens). Closes on picking a link, Escape, focus leaving, or tapping
 // outside. The panel positions against the sticky header (HeaderShell) and
 // scrolls if it's taller than the screen.
-export function MobileMenu({
-  links,
-}: {
-  links: readonly { href: string; label: string }[];
-}) {
+export function MobileMenu() {
   const nav = useTranslations("Nav");
   const hub = useTranslations("Hub");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [guideOpen, setGuideOpen] = useState(false);
+  const [expandedMenu, setExpandedMenu] = useState<HeaderMenuKey | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
-  const guideId = useId();
-  const inHub = HUB_SECTIONS.some((section) => section.href === pathname);
+  const items = useHeaderMenuItems();
 
   useEffect(() => {
     if (!open) return;
@@ -67,7 +67,7 @@ export function MobileMenu({
         aria-label={open ? nav("closeMenu") : nav("menu")}
         onClick={() => {
           setOpen((o) => !o);
-          setGuideOpen(false);
+          setExpandedMenu(null);
         }}
         className="-mr-2 flex h-11 w-11 items-center justify-center rounded-xl text-ink transition-colors hover:bg-surface-alt on-photo:text-white on-photo:hover:bg-white/10"
       >
@@ -86,61 +86,51 @@ export function MobileMenu({
       >
         <div className="mx-auto max-w-3xl px-4 py-4 sm:px-8">
           <ul>
-            <li>
-              <button
-                type="button"
-                aria-expanded={guideOpen}
-                aria-controls={guideId}
-                onClick={() => setGuideOpen((o) => !o)}
-                className={`${item(inHub)} w-full text-left`}
-              >
-                {nav("guide")}
-                <ChevronDownIcon
-                  className={`ml-auto h-4 w-4 shrink-0 transition-transform ${guideOpen ? "rotate-180" : ""}`}
-                />
-              </button>
-              <ul
-                id={guideId}
-                hidden={!guideOpen}
-                className="mb-1 ml-3 border-l border-border-soft pl-2 on-photo:border-white/15"
-              >
-                {HUB_SECTIONS.map((section) => {
-                  const active = pathname === section.href;
-                  return (
-                    <li key={section.href}>
-                      <Link
-                        href={section.href}
-                        aria-current={active ? "page" : undefined}
-                        onClick={() => setOpen(false)}
-                        className={item(active)}
-                      >
-                        <section.icon className="h-5 w-5 shrink-0 text-cyan-600 on-photo:text-cyan-300" />
-                        <span className="min-w-0">
-                          {hub(`${section.key}Tab`)}
-                        </span>
-                        {section.soon && <SoonPill label={hub("soon")} />}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </li>
-            {links.map((link) => {
-              const active = pathname === link.href;
+            {HEADER_MENUS.map((menu) => {
+              const expanded = expandedMenu === menu;
+              const current = items[menu].some(({ href }) => href === pathname);
               return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => setOpen(false)}
-                    className={item(active)}
+                <li key={menu}>
+                  <button
+                    type="button"
+                    aria-expanded={expanded}
+                    aria-controls={`${menuId}-${menu}`}
+                    onClick={() => setExpandedMenu(expanded ? null : menu)}
+                    className={`${item(current)} w-full text-left`}
                   >
-                    {link.label}
-                  </Link>
+                    {nav(menu)}
+                    <ChevronDownIcon
+                      className={`ml-auto h-4 w-4 shrink-0 transition-transform ${expanded ? "rotate-180" : ""}`}
+                    />
+                  </button>
+                  <ul
+                    id={`${menuId}-${menu}`}
+                    hidden={!expanded}
+                    className="mb-1 ml-3 border-l border-border-soft pl-2 on-photo:border-white/15"
+                  >
+                    {items[menu].map(({ href, label, icon: Icon, soon }) => {
+                      const active = pathname === href;
+                      return (
+                        <li key={href}>
+                          <Link
+                            href={href}
+                            aria-current={active ? "page" : undefined}
+                            onClick={() => setOpen(false)}
+                            className={item(active)}
+                          >
+                            <Icon className="h-5 w-5 shrink-0 text-cyan-600 on-photo:text-cyan-300" />
+                            <span className="min-w-0">{label}</span>
+                            {soon && <SoonPill label={hub("soon")} />}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </li>
               );
             })}
           </ul>
+          <AccountLink placement="menu" onClick={() => setOpen(false)} />
         </div>
       </div>
     </div>

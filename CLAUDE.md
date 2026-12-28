@@ -54,6 +54,9 @@ and follow these rules:
    price and the Entering Montenegro, Clearance IN, Delivery of Goods, Clearance
    OUT and Duty-Free Fuel articles. Point him there instead of changing code.
 9. **The repository is public.** Never put passwords, keys, or personal data in code.
+10. **Keep `FOR_PETAR.md` up to date.** It's the partner's running list for Petar, in
+    Montenegrin: what changed on `partner`, what is only a trial, and what needs
+    Petar. Update it in the same commit as any change that concerns him.
 
 ### Preview links
 
@@ -69,13 +72,16 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
 ## Current site map (as of 2026-10-23)
 
 - **Home** (`/`) — one screen, no scrolling: a background photo
-  (`public/images/hero.webp`), the title, and a button into the Montenegro Guide.
+  (`public/images/hero.webp`), a title about finding contractors, and
+  two buttons: Contractors (main) and the Montenegro Guide.
   The footer is hidden here, and the header turns transparent over the photo.
-- **Header** (every page) — the logo, a **Montenegro Guide** dropdown,
-  Contractors, Community, Port Agents, and an always-visible **fuel price badge**
-  (retail and duty-free). Contact is in the footer only. Below `lg` (phones,
-  tablets) the links move into a menu button (`MobileMenu`) so the header stays
-  one row; the guide sections fold under Montenegro Guide there until tapped.
+- **Header** (every page) — the logo, the site's three parts (a **Guide**
+  dropdown, a **Services** dropdown with Contractors, Supplies, Transfers and Port Agents, and
+  a **Community** dropdown with Forum and Live Chat; see `src/lib/headerMenus.ts`), and an always-visible **fuel price badge**
+  (retail and duty-free) with a **Sign up** button next to it (in the menu on
+  phones). Contact is in the footer only. Below `lg` (phones, tablets)
+  the links move into a menu button (`MobileMenu`) so the header stays
+  one row; Guide and Services fold there until tapped.
   Check new header items at 360px wide.
 - **Montenegro Guide** — one panel with pill tabs (a dropdown on phones) and
   previous / next links at the bottom. The tab list lives in `src/lib/hub.ts`;
@@ -95,19 +101,66 @@ Each push to a branch rebuilds its link in 1–2 minutes. Vercel project:
   - **Laws** (`/laws`) — downloadable official PDFs grouped by topic (Yachts &
     Navigation, Border, Visas & Cash, Customs, Taxes), in
     `src/lib/lawDocuments.ts` and `public/documents/`. Mostly Montenegrin-only.
+  - **Emergency Numbers** (`/emergency`) — rescue at sea, 112, police, fire and
+    ambulance. Numbers and their sources are in `src/lib/emergencyNumbers.ts`;
+    never change one without an official source.
   - `/procedures` (the old Clearance tab) redirects to Clearance IN, `/guide` to
     Entering Montenegro.
-- **Contractors** (`/contractors`) — local contractors by category, with a category
-  filter. A static list in `src/lib/contractors.ts` (from Porto Montenegro's
-  contractor list), not the Phase 2 directory. It replaced the About page.
+- **Contractors** (`/contractors`) — local contractors by category. Only the
+  categories show at first; tapping one opens its contractors, and a search field
+  picks one or more categories to show. A static list in
+  `src/lib/contractors.ts` (from Porto Montenegro's contractor list), not the Phase 2 directory. It replaced the About page.
+  Medical and Vet were removed on purpose (the partner, Dec 2026); Emergency Numbers
+  took their place.
+- **Supplies & Shore Services** (`/supplies`) — what captains buy or need ashore:
+  chandlery, gas & waste, laundry, florists. No provisioning on purpose: port agents
+  do that (the partner, Dec 2026). Same list and components
+  as Contractors, which keeps only trades that work on the boat (`WORK_CATEGORIES`
+  and `SUPPLY_CATEGORIES` in `src/lib/contractors.ts`).
+- **Transfers** (`/transfers`) — taxi, private transfers and rent a car
+  (`TRANSFER_CATEGORIES`, same list as Contractors). No companies yet.
 - **Port Agents** (`/port-agents`) — port agents with their contact details. A
   static list in `src/lib/portAgents.ts` (from the partner's list).
-- **Community** (`/community`) — a "coming soon" placeholder (noindex, out of the
-  sitemap).
+- **Community** (noindex, out of the sitemap) — a header dropdown with two parts,
+  both **trial versions** for captains with a profile (`/community` itself offers
+  the same choice). Everything in them is invented and nothing is sent; the real
+  ones need accounts, a database and moderation.
+  - **Forum** (`/community/forum`) — topics in four sections, with replies
+    (`CommunityForum`, `src/content/sampleForum.ts`).
+  - **Live Chat** (`/community/chat`) — like mIRC: who's in the room on the left,
+    messages in the middle, rooms on the right (`src/content/sampleChat.ts`). The
+    real one also needs a realtime service.
 - **Fuel Price** (`/fuel-price`) — the weekly retail and duty-free prices, and
   below them the **Duty-Free Fuel** guide (eligibility, documents, bunkering
   steps), an article edited in `/admin` with built-in text in
   `src/content/dutyFreeFuel.ts`.
+- **Sign up** (`/sign-up`) — pick captain or contractor (port agents too).
+  **Trial flow**: straight to a profile kept in the browser; nothing is sent.
+  Still needed: real accounts (Phase 2) and a privacy notice.
+- **Log in** (`/log-in`, noindex) — trial: finds the browser's profile by email.
+  The password field on both pages is a dummy; it's never read, sent or stored.
+- **Captain's profile** (`/profile`, noindex) — **trial version**: details, yachts,
+  photos and saved contractors, with log in / log out, kept only in the browser's localStorage
+  (`src/lib/profilePreview.ts`); nothing is sent to the server.
+  Contractor cards have a Save button; the header's Sign up button becomes My
+  profile once a profile exists. Swap the storage for real accounts in Phase 2,
+  before this goes to the live site.
+- **Business profile** (also `/profile`) — **trial version** for contractors and
+  port agents: profile form, and buttons that stand in for the admin (Verified) and
+  show how paid and unpaid work from 2028. It's listed right away on
+  Contractors or Port Agents (`BusinessCard`). Rules in `src/lib/business.ts`.
+- **For contractors** (`/for-businesses`, noindex for now) — why and how contractors
+  and port agents get listed. Linked in the footer; the partner sends it to them.
+- **Control panel** (`/control`, noindex, not linked anywhere) — **trial version**
+  of the partner's own page: what needs him today, visitors, sign-ups, businesses
+  waiting for his call (verify / take off the site), and which requested categories
+  have nobody on the site. Numbers are invented (`src/content/samplePanel.ts`); only the
+  fuel price date and the browser's own business are real. It must move behind the
+  admin login before it shows real data.
+- **Request a quote** — **trial version**: a button next to each contractor
+  category and on Port Agents. A captain describes the job with photos; it reaches
+  the businesses in that category (from 2028 only paid ones), or only the Verified
+  ones if the captain picks that. They answer with an offer.
 - **Contact**.
 - **Admin** (`/admin`, password) — fuel price, Entering Montenegro, Clearance IN,
   Delivery of Goods, Clearance OUT and Duty-Free Fuel.
@@ -144,6 +197,15 @@ to the top of their category. IMPORTANT: these are **one-time, fixed-duration
 purchases, not recurring subscriptions** — no dunning, no auto-renew, no failed-
 payment retries needed. A provider is *visible* if a simple derived rule holds (see
 §6).
+
+> **Update (28 Dec 2026, the partner):** listings work differently now. **Everyone
+> who signs up is on the site right away.** Verified is only a mark: the partner
+> has called and checked them. Paid: full profile, first in the category, and
+> captains' quote requests, verified or not. Unpaid or expired: name and contact
+> only; the listing does **not** disappear. The partner can take anyone off the
+> site. **Until the end of 2027 everyone gets everything for free**, so there are no
+> prices or payments yet. This replaces the visibility rule in §6 too. The third
+> part has both a forum and a live chat.
 
 ---
 

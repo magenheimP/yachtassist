@@ -1,4 +1,6 @@
-// The Contractors page: local contractors grouped by category. Built from the
+// The Contractors page (whoever works on the boat) and the Supplies & Shore
+// Services page (what you buy or need ashore) and the Transfers page, all grouped
+// by category. Built from the
 // Porto Montenegro contractor list (October 2026), with its catch-all "Small
 // work" section split into real trades and duplicate entries merged into one
 // contractor listed under several categories.
@@ -8,9 +10,11 @@
 // stay here; a description of what they do (if any) goes under
 // Contractors.items.<key> in the messages. Write phones as "+382 69 123 456".
 //
-// To add a category: add its key to CONTRACTOR_CATEGORIES (in page order) and
+// To add a category: add its key to WORK_CATEGORIES (Contractors) or
+// SUPPLY_CATEGORIES (Supplies & Shore Services) or TRANSFER_CATEGORIES (Transfers),
+// in page order, and
 // a title and description under Contractors.categories.<key>.
-export const CONTRACTOR_CATEGORIES = [
+export const WORK_CATEGORIES = [
   "engines",
   "electrical",
   "airConditioning",
@@ -21,14 +25,29 @@ export const CONTRACTOR_CATEGORIES = [
   "cranes",
   "surveyors",
   "safety",
-  "chandlery",
-  "provisioning",
-  "gasWaste",
   "cleaning",
   "guardinage",
-  "medical",
-  "vet",
+] as const;
+
+// Supplies & Shore Services.
+export const SUPPLY_CATEGORIES = [
+  "chandlery",
+  "gasWaste",
+  "laundry",
   "florists",
+] as const;
+
+// Transfers. No companies yet: the partner will send them.
+export const TRANSFER_CATEGORIES = [
+  "taxi",
+  "privateTransfers",
+  "rentACar",
+] as const;
+
+export const CONTRACTOR_CATEGORIES = [
+  ...WORK_CATEGORIES,
+  ...SUPPLY_CATEGORIES,
+  ...TRANSFER_CATEGORIES,
 ] as const;
 
 export type ContractorCategory = (typeof CONTRACTOR_CATEGORIES)[number];
@@ -344,45 +363,6 @@ export const CONTRACTORS: Contractor[] = [
     emails: ["info@ancorashop.me"],
   },
 
-  // Provisioning
-  {
-    // The source list's a-provisioning.me is broken; a-yachting.me (their
-    // email domain) is the live A+ Yachting site.
-    key: "aPlusProvisioning",
-    name: "A+ Provisioning",
-    categories: ["provisioning"],
-    phones: ["+382 68 059 249", "+382 68 003 931"],
-    emails: ["provisioning@a-yachting.me"],
-    website: "https://a-yachting.me",
-    address: "Palih Boraca 26",
-  },
-  {
-    key: "monteVita",
-    name: "Monte Vita Yachting",
-    categories: ["provisioning"],
-    phones: ["+382 67 249 971", "+382 67 281 141"],
-    emails: ["monte.vita.groups@gmail.com"],
-    website: "https://yachtingmontevita.com",
-    address: "Porto Montenegro",
-  },
-  {
-    // boramarine.com didn't respond when checked (October 2026).
-    key: "boraMarine",
-    name: "Bora Marine",
-    categories: ["provisioning"],
-    phones: ["+382 69 432 482", "+382 69 432 484"],
-    emails: ["info@boramarine.com"],
-    address: "Dumidran BB / Villa Tara 202, Porto Montenegro",
-  },
-  {
-    key: "southStar",
-    name: "South Star Provisioning",
-    categories: ["provisioning"],
-    person: "Boris Perisic",
-    phones: ["+382 67 330 382"],
-    emails: ["info@southstarprovisions.me"],
-  },
-
   // Gas & waste
   {
     key: "popaj",
@@ -403,21 +383,21 @@ export const CONTRACTORS: Contractor[] = [
   {
     key: "polarClean",
     name: "Polar Clean",
-    categories: ["cleaning"],
+    categories: ["laundry"],
     phones: ["+382 69 146 146", "+382 69 146 004"],
     emails: ["polardryclean@t-com.me"],
   },
   {
     key: "maxClean",
     name: "Max Clean",
-    categories: ["cleaning"],
+    categories: ["laundry"],
     phones: ["+382 69 211 522"],
     emails: ["cistiona.podgorica@gmail.com"],
   },
   {
     key: "adriaticaWash",
     name: "Adriatica Wash",
-    categories: ["cleaning"],
+    categories: ["laundry"],
     phones: ["+382 67 635 207"],
     emails: ["adriaticavs@gmail.com"],
   },
@@ -430,70 +410,6 @@ export const CONTRACTORS: Contractor[] = [
     person: "Edward Daniel",
     phones: ["+382 69 845 613"],
     emails: ["edward@montenegromarineservices.com"],
-  },
-
-  // Medical & dental
-  {
-    // mansamedica.me no longer exists.
-    key: "mansaMedica",
-    name: "Mansa Medica",
-    categories: ["medical"],
-    phones: ["+382 32 674 397", "+382 68 086 152"],
-    emails: ["mansamedica@t-com.me"],
-    address: "II Dalmatinske 4",
-  },
-  {
-    key: "vitaFeminae",
-    name: "Vita Feminae",
-    categories: ["medical"],
-    phones: ["+382 32 330 909", "+382 69 238 298"],
-    website: "https://ginekologijakotor.com",
-    address: "Dobrota BB",
-  },
-  {
-    key: "mojLab",
-    name: "Moj Lab",
-    categories: ["medical"],
-    phones: ["+382 67 900 219"],
-    website: "https://mojlab.me",
-    address: "Trg od kulture",
-  },
-  {
-    key: "milmedika",
-    name: "Milmedika",
-    categories: ["medical"],
-    phones: ["+382 67 335 236"],
-    website: "https://milmedika.com",
-    address: "21. Novembar",
-  },
-  {
-    key: "drSevaljevic",
-    name: "Dr Sevaljevic",
-    categories: ["medical"],
-    phones: ["+382 32 671 977"],
-    emails: ["kontakt@drsevaljevic.me"],
-    website: "https://drsevaljevic.me",
-    address: "Njegoseva 1A",
-  },
-  {
-    key: "dentalSmile",
-    name: "Dental Smile",
-    categories: ["medical"],
-    phones: ["+382 69 521 875", "+382 68 466 142", "+382 69 670 892"],
-    emails: ["office@dentalsmiletivat.com"],
-    website: "https://dentalsmiletivat.com",
-    address: "Stari Put BB",
-  },
-
-  // Vet
-  {
-    key: "vetPort",
-    name: "Vet Port",
-    categories: ["vet"],
-    phones: ["+382 69 250 781", "+382 68 250 781"],
-    emails: ["reljace@yahoo.com"],
-    website: "https://vetport.me",
-    address: "Skaljari BB",
   },
 
   // Florists

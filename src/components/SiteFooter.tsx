@@ -16,7 +16,11 @@ export function SiteFooter() {
     })),
     { href: "/fuel-price", label: nav("fuelPrice") },
     { href: "/contractors", label: nav("contractors") },
+    { href: "/supplies", label: nav("supplies") },
+    { href: "/transfers", label: nav("transfers") },
     { href: "/port-agents", label: nav("portAgents") },
+    { href: "/for-businesses", label: nav("forBusinesses") },
+    { href: "/sign-up", label: nav("signUp") },
     { href: "/contact", label: nav("contact") },
   ];
 
