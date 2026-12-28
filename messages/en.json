@@ -38,7 +38,7 @@
   "Home": {
     "heroTitle": "Find the right people for your yacht in Montenegro",
     "heroSubtitle": "Engine trouble, torn sails or an empty fridge? Browse local contractors in {count} trades and call them directly.",
-    "checkedNote": "Look for the Verified mark: we called them and checked who they are and what they do.",
+    "checkedNote": "Look for “Verified”: we called and checked who they are and what they do.",
     "heroCta": "Find a contractor",
     "heroGuideCta": "Read the arrival guide"
   },
@@ -258,7 +258,7 @@
     "kicker": "Local services",
     "title": "Contractors",
     "intro": "Local contractors for yachts in Montenegro, from engine servicing to provisioning and help ashore. Pick a category and call them directly, or describe the job once and request a quote.",
-    "checkedNote": "Look for the Verified mark: we called them and checked who they are and what they do.",
+    "checkedNote": "Look for “Verified”: we called and checked who they are and what they do.",
     "save": {
       "save": "Save",
       "saved": "Saved",
