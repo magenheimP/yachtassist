@@ -152,6 +152,10 @@ This describes the partner's version. For what `dev` and the live site hide, see
   below them the **Duty-Free Fuel** guide (eligibility, documents, bunkering
   steps), an article edited in `/admin` with built-in text in
   `src/content/dutyFreeFuel.ts`.
+- **Weather & Wind** (`/weather`) — seven days for Tivat, Herceg Novi, Kotor, Budva
+  and Bar from MET Norway (`src/lib/weather.ts`; free, keep the credit, no gusts or
+  waves). The header has a badge next to the fuel price (`WeatherBadge`, via
+  `/api/weather`); on phones it's a strip under the header.
 - **Sign up** (`/sign-up`) — pick captain or contractor (port agents too).
   **Trial flow**: straight to a profile kept in the browser; nothing is sent.
   Still needed: real accounts (Phase 2) and a privacy notice.

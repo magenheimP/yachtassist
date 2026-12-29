@@ -16,6 +16,7 @@ export function SiteFooter() {
       label: hub(`${section.key}Tab`),
     })),
     { href: "/fuel-price", label: nav("fuelPrice") },
+    { href: "/weather", label: nav("weather") },
     { href: "/contractors", label: nav("contractors") },
     { href: "/supplies", label: nav("supplies") },
     ...(TRIAL ? [{ href: "/transfers", label: nav("transfers") }] : []),

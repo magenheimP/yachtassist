@@ -27,7 +27,8 @@
     "forum": "Forum",
     "forumDescription": "Ask a question and read the answers any time.",
     "chat": "Live Chat",
-    "chatDescription": "Talk to captains who are online now."
+    "chatDescription": "Talk to captains who are online now.",
+    "weather": "Weather & Wind"
   },
   "Footer": {
     "tagline": "Independent yachting information for Montenegro.",
@@ -306,6 +307,62 @@
     "badgeRetail": "Retail",
     "badgeDutyFree": "Duty-free",
     "badgeLabel": "Fuel prices per liter: retail {retail}, duty-free yacht {dutyFree}. Updated {updated}."
+  },
+  "Weather": {
+    "metaTitle": "Weather & Wind in Montenegro",
+    "kicker": "Forecast",
+    "title": "Weather & Wind",
+    "intro": "Seven days for Boka Bay, Budva and Bar, with wind in knots.",
+    "badgeLabel": "{place} now: {temperature}°C, {sky}, wind from the {from} at {speed} knots. Open the forecast.",
+    "places": "Place",
+    "now": "Right now",
+    "wind": "Wind",
+    "days": "Next seven days",
+    "time": "Time",
+    "sky": "Weather",
+    "rain": "Rain",
+    "degrees": "{value}°",
+    "degreesC": "{value} °C",
+    "range": "{low}° to {high}°",
+    "knots": "{speed} kn",
+    "upTo": "up to {speed} kn",
+    "mm": "{amount} mm",
+    "from": "From the {direction}",
+    "strong": "strong wind",
+    "updated": "Forecast issued {time}, Montenegro time. Wind is the average, not gusts.",
+    "unavailable": "We can't show the forecast right now. Try again in a few minutes.",
+    "caution": "This is a general forecast. Gusts aren't in it, and the bura can blow much harder than shown here, above all in Boka Bay. Before you leave, check the official forecast and warnings of <link>Montenegro's weather service</link>.",
+    "credit": "Based on data from <source>MET Norway</source>, <license>CC BY 4.0</license>. We round it and group the hours.",
+    "skies": {
+      "clear": "Clear",
+      "partlyCloudy": "Partly cloudy",
+      "cloudy": "Cloudy",
+      "fog": "Fog",
+      "rain": "Rain",
+      "heavyRain": "Heavy rain",
+      "snow": "Snow or sleet",
+      "thunder": "Thunderstorms"
+    },
+    "compass": {
+      "N": "N",
+      "NE": "NE",
+      "E": "E",
+      "SE": "SE",
+      "S": "S",
+      "SW": "SW",
+      "W": "W",
+      "NW": "NW"
+    },
+    "compassLong": {
+      "N": "north",
+      "NE": "northeast",
+      "E": "east",
+      "SE": "southeast",
+      "S": "south",
+      "SW": "southwest",
+      "W": "west",
+      "NW": "northwest"
+    }
   },
   "Contractors": {
     "kicker": "Local services",

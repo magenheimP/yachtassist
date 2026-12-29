@@ -6,6 +6,7 @@ import { FuelPriceBadge } from "@/components/FuelPriceBadge";
 import { HeaderShell } from "@/components/HeaderShell";
 import { MobileMenu } from "@/components/MobileMenu";
 import { NavLink } from "@/components/NavLink";
+import { WeatherBadge } from "@/components/WeatherBadge";
 import { SiteLogo } from "@/components/SiteLogo";
 import { HEADER_MENUS } from "@/lib/headerMenus";
 import { TRIAL } from "@/lib/trial";
@@ -45,9 +46,11 @@ export function SiteNav() {
           )}
         </ul>
         <FuelPriceBadge className="ml-auto lg:ml-2 xl:ml-6" />
+        <WeatherBadge />
         <AccountLink placement="header" />
         <MobileMenu />
       </nav>
+      <WeatherBadge strip />
     </HeaderShell>
   );
 }

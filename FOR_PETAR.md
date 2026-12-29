@@ -115,6 +115,9 @@ Redom: prvo A, jer sve ostalo zavisi od naloga. „Gotovo“ znači kad to radi.
 - **Stranica za kontraktore i agente** (`/for-businesses`, link u dnu sajta). Skrivena
   je od Google-a dok nema pravih naloga; tada skini `robots` i dodaj je u
   `sitemap.ts`. Na njoj piše da je besplatno do kraja 2027.
+- **Novo: Weather & Wind** (`/weather`, okvir pored cijene goriva). Prava stranica, nije
+  probna. Podaci su sa MET Norway: besplatno i bez ključa, ali izvor mora da ostane
+  naveden. Kad sajt dobije domen, upiši ga u `USER_AGENT` u `src/lib/weather.ts`.
 - **Novo: Emergency Numbers** (`/emergency`, u vodiču, u meniju i u dnu sajta). Brojevi
   i izvori su u `src/lib/emergencyNumbers.ts`. Ovo je prava stranica, nije probna.
 - **Novo: Supplies & Shore Services** (`/supplies`, u meniju pod Services). Contractors
