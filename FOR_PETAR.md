@@ -220,3 +220,13 @@ stigne ponuda, a svim firmama koje su poslale ponudu kad kapetan izabere.
   ideja za kasnije. Do tada kapetanu treba jasno reći da niko nije primio upit.
 - Ko vidi profil kapetana: samo on ili i drugi (čeka se Miloš). Isto važi za grad u kojem
   se trenutno nalazi (`town`): sad ga vidi samo on, a firma ga dobije tek u upitu.
+
+## Dje smo stali (Miloš, 29.12.2026)
+
+Sljedeće što Miloš hoće, još nije urađeno:
+
+- U `/control`, dio „Jobs agreed through the site“: izbor perioda (30 dana, ova godina,
+  ukupno). Treba mu pred kraj 2027, da firmama pokaže koliko su poslova dobile preko sajta.
+  Zato na pravom sajtu poslove treba čuvati od prvog dana.
+
+Odbijeno, ne predlagati ponovo: dugme „Need help now“ i servisna knjiga jahte.
