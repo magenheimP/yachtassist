@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { VerifiedMark } from "@/components/BusinessCard";
 import { control, fieldLabel } from "@/components/CalculatorParts";
@@ -48,7 +48,21 @@ export function QuoteRequestCard({
         </p>
       </div>
       {viewer === "business" ? (
-        <TranslatedProblem request={request} />
+        <Translated
+          available={Boolean(request.translation)}
+          startTranslated
+          originalNote={t("translation.captainsWords")}
+          trialNote={t("translation.trialRequest")}
+        >
+          {(translated) => (
+            <p
+              className={problemText}
+              lang={translated ? "sr-Latn-ME" : undefined}
+            >
+              {translated ? request.translation : request.problem}
+            </p>
+          )}
+        </Translated>
       ) : (
         <p className={problemText}>{request.problem}</p>
       )}
@@ -107,20 +121,47 @@ export function QuoteRequestCard({
               : t("yourOffer")}
             {viewer === "captain" && offer.verified && <VerifiedMark />}
           </p>
-          <p className="mt-1 text-xl font-semibold text-ink">{offer.price}</p>
-          {offer.text && (
-            <p className="mt-1 leading-relaxed whitespace-pre-line wrap-anywhere text-ink">
-              {offer.text}
-            </p>
-          )}
+          <Translated
+            available={Boolean(offer.translation)}
+            startTranslated={viewer === "captain"}
+            originalNote={
+              viewer === "captain"
+                ? t("translation.businessWords")
+                : t("translation.captainGets")
+            }
+            trialNote={
+              viewer === "captain"
+                ? t("translation.trialOffer")
+                : t("translation.trialYourOffer")
+            }
+          >
+            {(translated) => {
+              const { price, text } =
+                (translated && offer.translation) || offer;
+              return (
+                <div lang={translated ? "en" : undefined}>
+                  <p className="mt-1 text-xl font-semibold wrap-anywhere text-ink">
+                    {price}
+                  </p>
+                  {text && (
+                    <p className="mt-1 leading-relaxed whitespace-pre-line wrap-anywhere text-ink">
+                      {text}
+                    </p>
+                  )}
+                </div>
+              );
+            }}
+          </Translated>
           {viewer === "captain" && (
             <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm max-sm:flex-col max-sm:gap-y-0">
-              <a
-                href={`tel:${offer.phone.replace(/\s/g, "")}`}
-                className={link}
-              >
-                {offer.phone}
-              </a>
+              {offer.phone && (
+                <a
+                  href={`tel:${offer.phone.replace(/\s/g, "")}`}
+                  className={link}
+                >
+                  {offer.phone}
+                </a>
+              )}
               <a href={`mailto:${offer.email}`} className={link}>
                 {offer.email}
               </a>
@@ -138,34 +179,44 @@ export function QuoteRequestCard({
   );
 }
 
-// The business reads the captain's message in Montenegrin and can switch to the
-// captain's own words, in case the translation got something wrong.
-function TranslatedProblem({ request }: { request: QuoteRequest }) {
+// Captains and businesses write in their own language and read in their own, and
+// both can switch between the translation and the original, in case the
+// translation got something wrong.
+function Translated({
+  available,
+  startTranslated,
+  originalNote,
+  trialNote,
+  children,
+}: {
+  available: boolean;
+  startTranslated: boolean;
+  originalNote: string;
+  trialNote: string;
+  children: (translated: boolean) => ReactNode;
+}) {
   const t = useTranslations("Quotes.translation");
-  const [original, setOriginal] = useState(false);
-  const { problem, translation } = request;
+  const [translated, setTranslated] = useState(startTranslated);
 
-  if (!translation) {
+  if (!available) {
     return (
       <>
-        <p className={problemText}>{problem}</p>
-        <p className="mt-2 text-sm text-ink-soft">{t("trial")}</p>
+        {children(false)}
+        <p className="mt-2 text-sm text-ink-soft">{trialNote}</p>
       </>
     );
   }
   return (
     <>
-      <p className={problemText} lang={original ? undefined : "sr-Latn-ME"}>
-        {original ? problem : translation}
-      </p>
+      {children(translated)}
       <p className="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-ink-soft">
-        {original ? t("original") : t("automatic")}
+        {translated ? t("automatic") : originalNote}
         <button
           type="button"
-          onClick={() => setOriginal(!original)}
+          onClick={() => setTranslated(!translated)}
           className="min-h-11 font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
         >
-          {original ? t("showTranslation") : t("showOriginal")}
+          {translated ? t("showOriginal") : t("showTranslation")}
         </button>
       </p>
     </>

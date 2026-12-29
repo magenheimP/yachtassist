@@ -186,7 +186,8 @@ This describes the partner's version. For what `dev` and the live site hide, see
   category and on Port Agents. A captain describes the job with photos; it reaches
   the businesses in that category (from 2028 only paid ones), or only the Verified
   ones if the captain picks that. The business
-  reads the message in Montenegrin and can open the original; no translation service
+  reads the message in Montenegrin and the captain reads the offer in English, and both
+  can open the original; no translation service
   is connected yet, so only the example on `/for-businesses` is translated. They answer
   with an offer.
 - **Contact**.

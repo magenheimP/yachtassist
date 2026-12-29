@@ -77,6 +77,8 @@ export type QuoteRequest = {
     email: string;
     price: string;
     text: string;
+    // The same in English, for the captain.
+    translation?: { price: string; text: string };
   };
 };
 

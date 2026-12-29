@@ -196,10 +196,11 @@ from 2028“ na profilu firme pokazuje kako će tada raditi (`hasFullListing` u
 5. Upiti **ne idu Milošu** (odluka 28.12.2026).
 6. Contractor pošalje ponudu (cijena i poruka), a kapetan je vidi na svom profilu.
 7. Firma čita poruku kapetana **na crnogorskom**, a jednim klikom otvara original
-   (Miloš, 29.12.2026). Prevod je zasad samo u primjeru na `/for-businesses`.
+   (Miloš, 29.12.2026). Isto i obrnuto: firma piše ponudu na crnogorskom, a kapetan je čita
+   na engleskom, sa originalom na klik. Prevod je zasad samo u primjeru na `/for-businesses`.
    Treba izabrati uslugu za prevođenje (vjerovatno se plaća). Prevedi jednom, kad upit
-   stigne, i sačuvaj uz original (`translation` u `QuoteRequest`). Usluzi šalji samo tekst
-   problema, bez imena, telefona i emaila kapetana.
+   stigne, i sačuvaj uz original (`translation` u `QuoteRequest` i u ponudi). Usluzi šalji samo
+   tekst problema i ponude, bez imena, telefona i emaila kapetana.
 
 Za bazu: jedan upit ide na više firmi i može da dobije više ponuda (u probnoj
 verziji samo jednu). Firma treba da dobije email kad stigne upit, a kapetan kad

@@ -858,10 +858,14 @@
     "problemPlaceholderSupply": "What do you need, how much, and by when?",
     "translation": {
       "automatic": "Translated automatically",
-      "original": "The captain's own words",
       "showOriginal": "Show original",
       "showTranslation": "Show translation",
-      "trial": "Trial version: translation isn't connected yet. On the real site you read this in Montenegrin and can still open the original."
+      "captainsWords": "The captain's own words",
+      "businessWords": "The business's own words",
+      "captainGets": "The captain reads this in English.",
+      "trialRequest": "Trial version: translation isn't connected yet. On the real site you read this in Montenegrin and can still open the original.",
+      "trialOffer": "Trial version: translation isn't connected yet. On the real site you read this in English, whatever language it was written in, and can still open the original.",
+      "trialYourOffer": "Trial version: translation isn't connected yet. On the real site you write in Montenegrin and the captain reads it in English."
     }
   },
   "ForBusinesses": {
@@ -879,7 +883,7 @@
       },
       "quotes": {
         "title": "Quote requests from captains",
-        "text": "Captains describe the job and send photos. You read it in Montenegrin and answer with your offer."
+        "text": "Captains describe the job and send photos. You read it and answer in Montenegrin, and the captain gets your offer in English."
       },
       "verified": {
         "title": "A Verified mark",
@@ -907,7 +911,7 @@
       },
       "offer": {
         "title": "You send your offer",
-        "text": "Your price and a message. The captain compares the offers and picks one, so getting the job depends on your offer."
+        "text": "Your price and a message, in Montenegrin if you like: the captain reads it in English. The captain compares the offers and picks one, so getting the job depends on your offer."
       }
     },
     "exampleRequest": {
