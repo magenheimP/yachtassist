@@ -32,7 +32,7 @@ export function CommunityGuest({
             </Link>
             <Link
               href="/log-in"
-              className="font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+              className="inline-flex min-h-11 items-center font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
             >
               {t("logIn")}
             </Link>

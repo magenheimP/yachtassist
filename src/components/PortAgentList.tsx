@@ -1,8 +1,6 @@
 import { PORT_AGENTS, type PortAgent } from "@/lib/portAgents";
 import { GlobeIcon, MailIcon, PhoneIcon } from "@/components/icons";
-
-const contactLink =
-  "inline-flex min-w-0 items-start gap-2 text-cyan-700 wrap-anywhere hover:text-cyan-600";
+import { contactLink } from "@/lib/contactLink";
 
 // Every port agent as a card with its contact details (same cards as on the
 // Contractors page).
@@ -23,7 +21,7 @@ function PortAgentCard({ agent }: { agent: PortAgent }) {
     <li className="rounded-2xl border border-border-soft bg-white p-5">
       <h2 className="font-semibold text-ink">{name}</h2>
 
-      <ul className="mt-4 space-y-1.5 border-t border-border-soft pt-4 text-sm">
+      <ul className="mt-4 border-t border-border-soft pt-4 text-sm max-sm:pt-2 sm:space-y-1.5">
         {phones?.map((phone) => (
           <li key={phone}>
             <a href={`tel:${phone.replace(/\s/g, "")}`} className={contactLink}>

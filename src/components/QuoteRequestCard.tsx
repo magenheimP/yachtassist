@@ -9,7 +9,8 @@ import { TextField } from "@/components/TextField";
 import type { QuoteRequest } from "@/lib/business";
 import { sendOffer } from "@/lib/profilePreview";
 
-const link = "font-semibold text-cyan-700 wrap-anywhere hover:text-cyan-600";
+const link =
+  "inline-flex items-center font-semibold text-cyan-700 wrap-anywhere hover:text-cyan-600 max-sm:min-h-11 max-sm:text-base";
 
 // One quote request with its offer, as the captain sees it or as the business
 // that received it does (who can answer it).

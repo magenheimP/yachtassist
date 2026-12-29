@@ -32,7 +32,8 @@
   },
   "Footer": {
     "tagline": "Independent yachting information for Montenegro.",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "more": "More"
   },
   "Newsletter": {
     "heading": "Stay current",
@@ -72,7 +73,8 @@
     "lawsTab": "Laws",
     "lawsTabDescription": "The official laws and decrees, ready to download.",
     "emergencyTab": "Emergency Numbers",
-    "emergencyTabDescription": "Rescue at sea, police, fire and ambulance."
+    "emergencyTabDescription": "Rescue at sea, police, fire and ambulance.",
+    "onThisPage": "On this page"
   },
   "Entering": {
     "title": "Entering Montenegro",
@@ -1015,5 +1017,11 @@
     "verifyName": "Verify {name}",
     "hide": "Take off the site",
     "hideName": "Take {name} off the site"
+  },
+  "NotFound": {
+    "title": "This page doesn't exist",
+    "text": "The link may be old, or the address has a typo. Try one of these.",
+    "guide": "Guide to entering Montenegro",
+    "emergency": "Emergency numbers"
   }
 }

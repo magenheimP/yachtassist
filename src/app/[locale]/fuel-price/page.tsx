@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { fuelPriceFormatter, getLatestFuelPrice } from "@/lib/fuelPrice";
 import { getArticle } from "@/lib/articles";
 import { ArticleBody } from "@/components/ArticleBody";
+import { ArticleContents } from "@/components/ArticleContents";
 import { PageHeader } from "@/components/PageHeader";
 
 export const dynamic = "force-dynamic";
@@ -39,7 +40,11 @@ export default async function FuelPricePage({
 
   return (
     <div>
-      <PageHeader kicker="Updated weekly" title={t("title")} intro={t("intro")} />
+      <PageHeader
+        kicker="Updated weekly"
+        title={t("title")}
+        intro={t("intro")}
+      />
 
       <div className="mx-auto max-w-3xl px-6 py-10 sm:py-16">
         {fuelPrice ? (
@@ -84,6 +89,7 @@ export default async function FuelPricePage({
               {t("guideSubtitle")}
             </p>
             <div className="mt-10">
+              <ArticleContents body={guide.body} />
               <ArticleBody body={guide.body} />
             </div>
           </section>

@@ -1,6 +1,21 @@
 import { Link } from "@/i18n/navigation";
 import { InfoIcon } from "@/components/icons";
 
+// Normalize CRLF so blocks still split on rows saved with Windows line breaks.
+const splitBlocks = (body: string) =>
+  body.replace(/\r\n?/g, "\n").trim().split(/\n\n+/);
+
+const sectionId = (blockIndex: number) => `section-${blockIndex}`;
+
+// The "## " headings, for a list of links to them (ArticleContents).
+export function articleSections(body: string) {
+  return splitBlocks(body).flatMap((block, i) =>
+    block.trim().startsWith("## ")
+      ? { id: sectionId(i), title: block.trim().split("\n")[0].slice(3) }
+      : [],
+  );
+}
+
 // Renders the constrained plain-text format articles are authored in:
 // "## " headings, "### " subheadings, "- " / "1. " list items, "> " notes
 // (an info box, e.g. which law a section comes from), blank-line separated
@@ -9,8 +24,7 @@ import { InfoIcon } from "@/components/icons";
 // this much structure, and it keeps the render path free of
 // dangerouslySetInnerHTML.
 export function ArticleBody({ body }: { body: string }) {
-  // Normalize CRLF so blocks still split on rows saved with Windows line breaks.
-  const blocks = body.replace(/\r\n?/g, "\n").trim().split(/\n\n+/);
+  const blocks = splitBlocks(body);
 
   return (
     <div className="space-y-5 text-[17px]">
@@ -32,7 +46,8 @@ export function ArticleBody({ body }: { body: string }) {
           return (
             <h2
               key={i}
-              className="mt-10 border-l-2 border-cyan-500 pl-4 text-2xl font-medium tracking-tight text-ink first:mt-0"
+              id={sectionId(i)}
+              className="mt-10 scroll-mt-28 border-l-2 border-cyan-500 pl-4 text-2xl font-medium tracking-tight text-ink first:mt-0"
             >
               {lines[0].slice(3)}
             </h2>
@@ -41,7 +56,10 @@ export function ArticleBody({ body }: { body: string }) {
 
         if (lines.every((l) => l.startsWith("- "))) {
           return (
-            <ul key={i} className="list-disc space-y-2 pl-5 marker:text-cyan-500">
+            <ul
+              key={i}
+              className="list-disc space-y-2 pl-5 marker:text-cyan-500"
+            >
               {lines.map((l, j) => (
                 <li key={j}>{renderInline(l.slice(2))}</li>
               ))}
@@ -51,7 +69,10 @@ export function ArticleBody({ body }: { body: string }) {
 
         if (lines.every((l) => /^\d+\.\s/.test(l))) {
           return (
-            <ol key={i} className="list-decimal space-y-2 pl-5 marker:text-cyan-600 marker:font-semibold">
+            <ol
+              key={i}
+              className="list-decimal space-y-2 pl-5 marker:text-cyan-600 marker:font-semibold"
+            >
               {lines.map((l, j) => (
                 <li key={j}>{renderInline(l.replace(/^\d+\.\s/, ""))}</li>
               ))}

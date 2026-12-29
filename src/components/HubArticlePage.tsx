@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { type ArticleSlug, getArticle } from "@/lib/articles";
 import { ArticleBody } from "@/components/ArticleBody";
+import { ArticleContents } from "@/components/ArticleContents";
 import { InfoIcon } from "@/components/icons";
 
 // Heading, intro and content column shared by every Montenegro Guide tab.
@@ -45,6 +46,7 @@ export async function HubArticlePage({
     <HubPage title={article?.title ?? t("title")} intro={t("intro")}>
       {article && (
         <div className="mt-10 border-t border-border-soft pt-10">
+          <ArticleContents body={article.body} />
           <ArticleBody body={article.body} />
         </div>
       )}

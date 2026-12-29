@@ -72,7 +72,7 @@ export function WeatherBadge({ strip = false }: { strip?: boolean }) {
       <Link
         href="/weather"
         aria-label={label}
-        className="flex min-h-9 items-center justify-center gap-2 border-t border-border-soft/70 px-4 text-xs text-ink-soft md:hidden on-photo:border-white/15 on-photo:text-white/80"
+        className="flex min-h-10 items-center justify-center gap-2 border-b border-border-soft/70 bg-white px-4 text-xs text-ink-soft md:hidden on-photo:border-y on-photo:border-white/15 on-photo:bg-transparent on-photo:text-white/80"
       >
         {now && wind ? (
           <>

@@ -7,9 +7,8 @@ import {
   PhoneIcon,
 } from "@/components/icons";
 import { hasFullListing, type Business } from "@/lib/business";
+import { contactLink } from "@/lib/contactLink";
 
-const contactLink =
-  "inline-flex min-w-0 items-start gap-2 text-cyan-700 wrap-anywhere hover:text-cyan-600";
 const pill =
   "rounded-full bg-cyan-50 px-2.5 py-1 text-xs font-medium text-cyan-800";
 
@@ -70,7 +69,7 @@ export function BusinessCard({ business }: { business: Business }) {
         </p>
       )}
 
-      <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-border-soft pt-4 text-sm">
+      <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-border-soft pt-4 text-sm max-sm:flex-col max-sm:gap-y-0 max-sm:pt-2">
         {phone && (
           <li>
             <a href={`tel:${phone.replace(/\s/g, "")}`} className={contactLink}>

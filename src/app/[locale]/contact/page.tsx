@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/PageHeader";
 
-const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@example.com";
+const CONTACT_EMAIL =
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@example.com";
 
 export async function generateMetadata({
   params,
@@ -28,13 +29,13 @@ export default async function ContactPage({
       <PageHeader kicker="Get in touch" title={t("title")} intro={t("intro")} />
 
       <div className="mx-auto max-w-3xl px-6 py-10 sm:py-16">
-        <div className="rounded-2xl border border-border-soft bg-white p-8">
+        <div className="rounded-2xl border border-border-soft bg-white p-6 sm:p-8">
           <p className="text-sm font-semibold tracking-wide text-ink-soft uppercase">
             {t("emailLabel")}
           </p>
           <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="mt-2 block text-2xl font-medium tracking-tight text-cyan-700 hover:text-cyan-600"
+            className="mt-1 flex min-h-11 items-center text-xl font-medium tracking-tight wrap-anywhere sm:text-2xl text-cyan-700 hover:text-cyan-600"
           >
             {CONTACT_EMAIL}
           </a>

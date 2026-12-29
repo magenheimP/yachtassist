@@ -22,9 +22,7 @@ import {
 import { isInCategory } from "@/lib/business";
 import { useProfilePreview } from "@/lib/profilePreview";
 import { TRIAL } from "@/lib/trial";
-
-const contactLink =
-  "inline-flex min-w-0 items-start gap-2 text-cyan-700 wrap-anywhere hover:text-cyan-600";
+import { contactLink } from "@/lib/contactLink";
 
 // The list on Contractors, Supplies & Shore Services and Transfers.
 // Only the categories show at first; tapping one opens its contractors right
@@ -176,7 +174,7 @@ function ContractorCard({ contractor }: { contractor: Contractor }) {
         <p className="mt-3 text-sm leading-relaxed text-ink-soft">{t(key)}</p>
       )}
 
-      <ul className="mt-4 space-y-1.5 border-t border-border-soft pt-4 text-sm">
+      <ul className="mt-4 border-t border-border-soft pt-4 text-sm max-sm:pt-2 sm:space-y-1.5">
         {phones?.map((phone) => (
           <li key={phone}>
             <a href={`tel:${phone.replace(/\s/g, "")}`} className={contactLink}>
@@ -207,7 +205,7 @@ function ContractorCard({ contractor }: { contractor: Contractor }) {
           </li>
         )}
         {address && (
-          <li className="flex items-start gap-2 text-ink-soft">
+          <li className="flex items-start gap-2 text-ink-soft max-sm:py-2.5">
             <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-cyan-600" />
             {address}
           </li>

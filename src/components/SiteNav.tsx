@@ -18,11 +18,11 @@ export function SiteNav() {
     "whitespace-nowrap font-medium tracking-[0.08em] uppercase transition-colors hover:text-cyan-700 on-photo:hover:text-cyan-300";
 
   return (
-    <HeaderShell>
+    <HeaderShell strip={<WeatherBadge strip />}>
       <nav className="mx-auto flex w-full max-w-[90rem] items-center gap-2 px-4 py-4 max-[359px]:px-3 sm:gap-4 sm:px-8 lg:px-10 lg:py-6">
         <Link
           href="/"
-          className="shrink-0"
+          className="-my-2 shrink-0 py-2"
           aria-label="Yacht Assist Montenegro"
         >
           <SiteLogo
@@ -50,7 +50,6 @@ export function SiteNav() {
         <AccountLink placement="header" />
         <MobileMenu />
       </nav>
-      <WeatherBadge strip />
     </HeaderShell>
   );
 }

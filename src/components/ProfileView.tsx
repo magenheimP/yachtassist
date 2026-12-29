@@ -26,7 +26,7 @@ const primary =
 const outline =
   "inline-flex min-h-11 items-center rounded-full border border-cyan-700 bg-white px-5 text-sm font-semibold text-cyan-700 transition-colors hover:bg-cyan-50";
 const textLink =
-  "font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600";
+  "inline-flex min-h-11 items-center font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600";
 
 // The profile page: the captain's, or BusinessDashboard for a contractor or
 // port agent. Trial version, kept in the browser (see

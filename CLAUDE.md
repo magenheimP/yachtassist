@@ -155,7 +155,8 @@ This describes the partner's version. For what `dev` and the live site hide, see
 - **Weather & Wind** (`/weather`) — seven days for Tivat, Herceg Novi, Kotor, Budva
   and Bar from MET Norway (`src/lib/weather.ts`; free, keep the credit, no gusts or
   waves). The header has a badge next to the fuel price (`WeatherBadge`, via
-  `/api/weather`); on phones it's a strip under the header.
+  `/api/weather`); on phones it's a strip under the header that
+  scrolls away.
 - **Sign up** (`/sign-up`) — pick captain or contractor (port agents too).
   **Trial flow**: straight to a profile kept in the browser; nothing is sent.
   Still needed: real accounts (Phase 2) and a privacy notice.
