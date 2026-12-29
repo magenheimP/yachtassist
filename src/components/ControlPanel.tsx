@@ -28,9 +28,12 @@ const DAY = 24 * 60 * 60 * 1000;
 // After this long without a visit, a business is worth a call.
 const QUIET_DAYS = 30;
 const FILTERS = ["all", "unverified", "verified", "hidden"] as const;
+const PERIODS = ["month", "year", "all"] as const;
 const card = "rounded-2xl border border-border-soft bg-white p-5 sm:p-6";
 const outline =
   "min-h-11 rounded-full border border-cyan-700 bg-white px-5 text-sm font-semibold text-cyan-700 transition-colors hover:bg-cyan-50";
+const pressed =
+  "min-h-11 rounded-full border border-navy-900 bg-navy-900 px-5 text-sm font-semibold text-white";
 const link =
   "inline-flex min-h-11 items-center gap-2 font-semibold text-cyan-700 wrap-anywhere hover:text-cyan-600";
 
@@ -84,6 +87,7 @@ function Panel({
   // Decisions about the made-up businesses last until the page is reloaded. The
   // browser's own business really changes on the (trial) site.
   const [decisions, setDecisions] = useState<Record<string, PanelStatus>>({});
+  const [period, setPeriod] = useState<(typeof PERIODS)[number]>("month");
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("all");
 
   const businesses = [
@@ -124,14 +128,15 @@ function Panel({
   const jobs = [...ownJobs, ...SAMPLE_JOBS].sort(
     (a, b) => a.daysAgo - b.daysAgo,
   );
-  // Jobs per business in the last 30 days, most first.
-  const jobsBy = new Map(
-    SAMPLE_BUSINESSES.filter((business) => business.jobs > 0).map(
-      (business) => [business.name, business.jobs],
-    ),
-  );
-  for (const { business, daysAgo } of ownJobs)
-    if (daysAgo < 30) jobsBy.set(business, (jobsBy.get(business) ?? 0) + 1);
+  // Jobs per business in the chosen period, most first.
+  const yearStart = new Date(new Date(now).getFullYear(), 0, 1).getTime();
+  const jobsBy = new Map<string, number>();
+  for (const { business, daysAgo } of jobs)
+    if (
+      period === "all" ||
+      (period === "month" ? daysAgo < 30 : now - daysAgo * DAY >= yearStart)
+    )
+      jobsBy.set(business, (jobsBy.get(business) ?? 0) + 1);
   const jobRanking = [...jobsBy]
     .map(([label, count]) => ({ label, count }))
     .sort((a, b) => b.count - a.count);
@@ -272,7 +277,20 @@ function Panel({
         <div className="mt-5 grid items-start gap-3 md:grid-cols-2">
           <div className={card}>
             <h3 className="font-semibold text-ink">{t("jobs.byBusiness")}</h3>
-            <p className="mt-1 text-sm text-ink-soft">
+            <div className="mt-3 flex flex-wrap gap-2">
+              {PERIODS.map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={period === key}
+                  onClick={() => setPeriod(key)}
+                  className={period === key ? pressed : outline}
+                >
+                  {t(`jobs.periods.${key}`)}
+                </button>
+              ))}
+            </div>
+            <p role="status" className="mt-4 text-sm text-ink-soft">
               {t("jobs.count", {
                 count: sum(jobRanking.map(({ count }) => count)),
               })}
@@ -282,7 +300,7 @@ function Panel({
           <div className={card}>
             <h3 className="font-semibold text-ink">{t("jobs.latest")}</h3>
             <ul className="mt-2">
-              {jobs.map((job, index) => (
+              {jobs.slice(0, 6).map((job, index) => (
                 <li
                   key={index}
                   className="flex flex-wrap items-baseline justify-between gap-x-6 border-t border-border-soft py-3"
@@ -456,11 +474,7 @@ function Panel({
               type="button"
               aria-pressed={filter === key}
               onClick={() => setFilter(key)}
-              className={
-                filter === key
-                  ? "min-h-11 rounded-full border border-navy-900 bg-navy-900 px-5 text-sm font-semibold text-white"
-                  : outline
-              }
+              className={filter === key ? pressed : outline}
             >
               {t(`list.filters.${key}`)}{" "}
               {key === "all"

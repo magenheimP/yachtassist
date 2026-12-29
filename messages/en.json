@@ -1060,10 +1060,15 @@
     "jobs": {
       "title": "Jobs agreed through the site",
       "text": "Which businesses got work from captains on the site.",
-      "count": "{count, plural, one {# job} other {# jobs}} in the last 30 days",
+      "count": "{count, plural, =0 {No jobs yet} one {# job} other {# jobs}}",
       "latest": "Latest jobs",
       "when": "{days, plural, =0 {today} one {yesterday} other {# days ago}}",
-      "byBusiness": "Who got how many jobs"
+      "byBusiness": "Who got how many jobs",
+      "periods": {
+        "month": "30 days",
+        "year": "This year",
+        "all": "All time"
+      }
     }
   },
   "NotFound": {

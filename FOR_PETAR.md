@@ -207,7 +207,8 @@ from 2028“ na profilu firme pokazuje kako će tada raditi (`hasFullListing` u
      imena te firme i cijene) i više ne vide kontakt kapetana;
    - ko nije poslao ponudu, više ne može;
    - Miloš u `/control` vidi statistiku po firmama: koja je dobila koliko poslova, i posljednje
-     poslove (firma, kategorija, kada). Cijena i kapetan ga ne zanimaju, pa ih ne prikazuj.
+     poslove (firma, kategorija, kada). Bira 30 dana, ovu godinu ili ukupno. Pred kraj 2027.
+     time firmama pokazuje koliko su dobile preko sajta, pa poslove čuvaj od prvog dana. Cijena i kapetan ga ne zanimaju, pa ih ne prikazuj.
 
 Za bazu: jedan upit ide na više firmi i dobija više ponuda (u probnoj verziji je u
 pregledaču samo jedna firma, pa kapetan može da doda dvije izmišljene ponude,
@@ -223,10 +224,6 @@ stigne ponuda, a svim firmama koje su poslale ponudu kad kapetan izabere.
 
 ## Dje smo stali (Miloš, 29.12.2026)
 
-Sljedeće što Miloš hoće, još nije urađeno:
-
-- U `/control`, dio „Jobs agreed through the site“: izbor perioda (30 dana, ova godina,
-  ukupno). Treba mu pred kraj 2027, da firmama pokaže koliko su poslova dobile preko sajta.
-  Zato na pravom sajtu poslove treba čuvati od prvog dana.
+Sve što je Miloš do sada tražio je urađeno.
 
 Odbijeno, ne predlagati ponovo: dugme „Need help now“ i servisna knjiga jahte.
