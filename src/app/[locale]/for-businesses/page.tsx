@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { BusinessCard } from "@/components/BusinessCard";
 import { PageHeader } from "@/components/PageHeader";
+import { QuoteRequestCard } from "@/components/QuoteRequestCard";
 import { CheckIcon } from "@/components/icons";
+import { EXAMPLE_BUSINESS, EXAMPLE_REQUEST } from "@/content/exampleBusiness";
 import { trialOnly } from "@/lib/trial";
 
 const BENEFITS = ["profile", "quotes", "verified", "contact"] as const;
@@ -83,6 +86,16 @@ export default async function ForBusinessesPage({
         </section>
 
         <section>
+          <h2 className={heading}>{t("exampleProfile.title")}</h2>
+          <p className="mt-3 leading-relaxed text-ink-soft">
+            {t("exampleProfile.text")}
+          </p>
+          <Example note={t("exampleProfile.note")}>
+            <BusinessCard business={EXAMPLE_BUSINESS} open />
+          </Example>
+        </section>
+
+        <section>
           <h2 className={heading}>{t("quotesTitle")}</h2>
           <Steps
             steps={QUOTE_STEPS.map((key) => ({
@@ -91,6 +104,9 @@ export default async function ForBusinessesPage({
               text: t(`quoteSteps.${key}.text`),
             }))}
           />
+          <Example note={t("exampleRequest.note")}>
+            <QuoteRequestCard request={EXAMPLE_REQUEST} viewer="business" />
+          </Example>
         </section>
 
         <section>
@@ -111,6 +127,25 @@ export default async function ForBusinessesPage({
         </section>
       </div>
     </div>
+  );
+}
+
+// A card as it looks on the site, with nothing in it to click: its phone and
+// email don't exist. The note says that it's an example.
+function Example({
+  note,
+  children,
+}: {
+  note: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <figure className="mt-6 rounded-3xl bg-surface-alt p-3 sm:p-5">
+      <figcaption className="px-2 pb-3 text-sm text-ink-soft">
+        {note}
+      </figcaption>
+      <ul inert>{children}</ul>
+    </figure>
   );
 }
 

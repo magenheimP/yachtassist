@@ -116,7 +116,8 @@ Redom: prvo A, jer sve ostalo zavisi od naloga. „Gotovo“ znači kad to radi.
 
 ## Šta je promijenjeno na `partner`
 
-- **Stranica za kontraktore i agente** (`/for-businesses`, link u dnu sajta). Skrivena
+- **Stranica za kontraktore i agente** (`/for-businesses`, link u dnu sajta). Primjer
+  profila i upita na njoj su izmišljeni (`src/content/exampleBusiness.ts`). Skrivena
   je od Google-a dok nema pravih naloga; tada skini `robots` i dodaj je u
   `sitemap.ts`. Na njoj piše da je besplatno do kraja 2027.
 - **Sređeno za telefone (29.12.2026):** veći telefoni, emailovi i linkovi na karticama

@@ -71,7 +71,7 @@ export function QuoteRequestCard({
       </p>
 
       {viewer === "business" && (
-        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm max-sm:flex-col max-sm:gap-y-0">
           <span className="font-semibold text-ink">
             {captain.name || t("aCaptain")}
           </span>
@@ -104,7 +104,7 @@ export function QuoteRequestCard({
             </p>
           )}
           {viewer === "captain" && (
-            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm max-sm:flex-col max-sm:gap-y-0">
               <a
                 href={`tel:${offer.phone.replace(/\s/g, "")}`}
                 className={link}

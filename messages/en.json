@@ -852,7 +852,7 @@
   "ForBusinesses": {
     "kicker": "For contractors and port agents",
     "title": "Get found by captains in Montenegro",
-    "intro": "Yacht Assist shows captains who can help them here. If you work on yachts or handle their paperwork, you should be on it.",
+    "intro": "Yacht Assist shows captains who can help them here. If you work on yachts, supply them, drive their crew or handle their paperwork, you should be on it.",
     "cta": "Create your profile",
     "freeTitle": "Free until the end of 2027",
     "freeText": "Everything on this page, for every contractor and port agent. There's nothing to pay.",
@@ -875,6 +875,11 @@
         "text": "Your phone and email are on your profile, so captains can also reach you right away."
       }
     },
+    "exampleProfile": {
+      "title": "What captains see",
+      "text": "This is a full profile. Captains find it in your category, with your phone one tap away.",
+      "note": "An example. This business is made up, and the drawings are where your photos go."
+    },
     "quotesTitle": "How quote requests work",
     "quoteSteps": {
       "ask": {
@@ -889,6 +894,9 @@
         "title": "You send your offer",
         "text": "Your price and a message. The captain compares the offers and picks one, so getting the job depends on your offer."
       }
+    },
+    "exampleRequest": {
+      "note": "An example of a request and the answer to it. The captain and the business are made up."
     },
     "stepsTitle": "How to get listed",
     "steps": {

@@ -21,7 +21,13 @@ const splitList = (text: string) =>
 // How visitors see a contractor or port agent who signed up: name and
 // contact, or the whole profile (see hasFullListing). A list item for the same
 // grids as the other contractor cards; the whole profile takes the full width.
-export function BusinessCard({ business }: { business: Business }) {
+export function BusinessCard({
+  business,
+  open,
+}: {
+  business: Business;
+  open?: boolean; // Start with the full profile unfolded.
+}) {
   const t = useTranslations("Business");
   const { name, phone, email } = business;
   const full = hasFullListing(business);
@@ -111,7 +117,7 @@ export function BusinessCard({ business }: { business: Business }) {
         )}
       </ul>
 
-      {full && <FullProfile business={business} />}
+      {full && <FullProfile business={business} open={open} />}
     </li>
   );
 }
@@ -127,7 +133,13 @@ export function VerifiedMark() {
   );
 }
 
-function FullProfile({ business }: { business: Business }) {
+function FullProfile({
+  business,
+  open,
+}: {
+  business: Business;
+  open?: boolean;
+}) {
   const t = useTranslations("Business");
   const rows = [
     { label: t("worksIn"), items: business.areas },
@@ -137,7 +149,7 @@ function FullProfile({ business }: { business: Business }) {
   if (rows.length === 0 && business.photos.length === 0) return null;
 
   return (
-    <details className="group/full mt-4">
+    <details open={open} className="group/full mt-4">
       <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-cyan-700 hover:text-cyan-600 [&::-webkit-details-marker]:hidden">
         {t("viewFull")}
         <ChevronDownIcon className="h-4 w-4 transition-transform group-open/full:rotate-180" />
