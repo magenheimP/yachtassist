@@ -20,6 +20,7 @@ export type PanelBusiness = {
   joinedDaysAgo: number | null;
   status: PanelStatus;
   offers: number; // Last 30 days.
+  jobs: number; // How many of those offers a captain chose.
   lastSeenDaysAgo: number | null;
 };
 
@@ -39,6 +40,7 @@ const demo = (
   joinedDaysAgo: 30,
   status: "verified",
   offers: 0,
+  jobs: 0,
   lastSeenDaysAgo: 1,
   ...details,
 });
@@ -72,6 +74,7 @@ export const SAMPLE_BUSINESSES: PanelBusiness[] = [
     categories: ["engines"],
     joinedDaysAgo: 74,
     offers: 9,
+    jobs: 5,
     lastSeenDaysAgo: 0,
   }),
   demo(5, "Demo Marine Engines", {
@@ -79,11 +82,13 @@ export const SAMPLE_BUSINESSES: PanelBusiness[] = [
     areas: ["Kotor"],
     joinedDaysAgo: 61,
     offers: 8,
+    jobs: 4,
   }),
   demo(6, "Demo Electronics", {
     categories: ["electrical"],
     joinedDaysAgo: 58,
     offers: 5,
+    jobs: 3,
     lastSeenDaysAgo: 2,
   }),
   demo(7, "Demo Sail Loft", {
@@ -91,6 +96,7 @@ export const SAMPLE_BUSINESSES: PanelBusiness[] = [
     areas: ["Herceg Novi"],
     joinedDaysAgo: 49,
     offers: 3,
+    jobs: 2,
     lastSeenDaysAgo: 4,
   }),
   demo(8, "Demo Rigging", {
@@ -103,12 +109,14 @@ export const SAMPLE_BUSINESSES: PanelBusiness[] = [
     categories: ["cleaning"],
     joinedDaysAgo: 37,
     offers: 6,
+    jobs: 4,
   }),
   demo(10, "Demo Laundry", {
     categories: ["laundry"],
     areas: ["Tivat", "Budva"],
     joinedDaysAgo: 44,
     offers: 7,
+    jobs: 5,
     lastSeenDaysAgo: 0,
   }),
   demo(11, "Demo Cranes", {
@@ -116,12 +124,14 @@ export const SAMPLE_BUSINESSES: PanelBusiness[] = [
     areas: ["Bar"],
     joinedDaysAgo: 52,
     offers: 2,
+    jobs: 1,
     lastSeenDaysAgo: 5,
   }),
   demo(12, "Demo Port Agency", {
     kind: "agent",
     joinedDaysAgo: 70,
     offers: 8,
+    jobs: 5,
     lastSeenDaysAgo: 0,
   }),
   demo(13, "Demo Adriatic Agents", {
@@ -129,6 +139,7 @@ export const SAMPLE_BUSINESSES: PanelBusiness[] = [
     areas: ["Kotor"],
     joinedDaysAgo: 40,
     offers: 6,
+    jobs: 2,
   }),
 ];
 
@@ -150,9 +161,7 @@ export const SAMPLE_REQUESTS: {
   { category: "cranes", sent: 2, answered: 2 },
 ];
 
-// Jobs where the captain picked a business's offer: how many in the last 30 days,
-// and the latest ones.
-export const SAMPLE_JOBS_COUNT = 31;
+// The latest jobs where a captain picked a business's offer.
 export const SAMPLE_JOBS: {
   category: QuoteCategory;
   business: string;

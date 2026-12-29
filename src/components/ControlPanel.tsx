@@ -9,7 +9,6 @@ import {
   SAMPLE_CAPTAIN_COUNTRIES,
   SAMPLE_CAPTAINS_JOINED,
   SAMPLE_JOBS,
-  SAMPLE_JOBS_COUNT,
   SAMPLE_PAGES,
   SAMPLE_REQUESTS,
   SAMPLE_SOURCES,
@@ -56,6 +55,7 @@ function fromBrowser(business: Business): PanelBusiness {
     joinedDaysAgo: null,
     status: hidden ? "hidden" : verified ? "verified" : "unverified",
     offers: 0,
+    jobs: 0, // Counted from the browser's requests instead.
     lastSeenDaysAgo: null,
   };
 }
@@ -124,8 +124,17 @@ function Panel({
   const jobs = [...ownJobs, ...SAMPLE_JOBS].sort(
     (a, b) => a.daysAgo - b.daysAgo,
   );
-  const jobsCount =
-    SAMPLE_JOBS_COUNT + ownJobs.filter(({ daysAgo }) => daysAgo < 30).length;
+  // Jobs per business in the last 30 days, most first.
+  const jobsBy = new Map(
+    SAMPLE_BUSINESSES.filter((business) => business.jobs > 0).map(
+      (business) => [business.name, business.jobs],
+    ),
+  );
+  for (const { business, daysAgo } of ownJobs)
+    if (daysAgo < 30) jobsBy.set(business, (jobsBy.get(business) ?? 0) + 1);
+  const jobRanking = [...jobsBy]
+    .map(([label, count]) => ({ label, count }))
+    .sort((a, b) => b.count - a.count);
 
   const waiting = businesses
     .filter(({ status }) => status === "unverified")
@@ -260,32 +269,39 @@ function Panel({
 
       <section>
         <Heading title={t("jobs.title")} text={t("jobs.text")} />
-        <div className={`mt-5 ${card}`}>
-          <p className="text-sm text-ink-soft">{t("jobs.count")}</p>
-          <p className="mt-1 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            {format.number(jobsCount)}
-          </p>
-          <h3 className="mt-5 font-semibold text-ink">{t("jobs.latest")}</h3>
-          <ul className="mt-2">
-            {jobs.map((job, index) => (
-              <li
-                key={index}
-                className="flex flex-wrap items-baseline justify-between gap-x-6 border-t border-border-soft py-3"
-              >
-                <p className="min-w-0">
-                  <span className="font-semibold wrap-anywhere text-ink">
-                    {job.business}
-                  </span>{" "}
-                  <span className="text-ink-soft">
-                    · {categoryName(job.category)}
-                  </span>
-                </p>
-                <p className="text-sm text-ink-soft">
-                  {t("jobs.when", { days: job.daysAgo })}
-                </p>
-              </li>
-            ))}
-          </ul>
+        <div className="mt-5 grid items-start gap-3 md:grid-cols-2">
+          <div className={card}>
+            <h3 className="font-semibold text-ink">{t("jobs.byBusiness")}</h3>
+            <p className="mt-1 text-sm text-ink-soft">
+              {t("jobs.count", {
+                count: sum(jobRanking.map(({ count }) => count)),
+              })}
+            </p>
+            <RankedBars items={jobRanking} />
+          </div>
+          <div className={card}>
+            <h3 className="font-semibold text-ink">{t("jobs.latest")}</h3>
+            <ul className="mt-2">
+              {jobs.map((job, index) => (
+                <li
+                  key={index}
+                  className="flex flex-wrap items-baseline justify-between gap-x-6 border-t border-border-soft py-3"
+                >
+                  <p className="min-w-0">
+                    <span className="font-semibold wrap-anywhere text-ink">
+                      {job.business}
+                    </span>{" "}
+                    <span className="text-ink-soft">
+                      · {categoryName(job.category)}
+                    </span>
+                  </p>
+                  <p className="text-sm text-ink-soft">
+                    {t("jobs.when", { days: job.daysAgo })}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

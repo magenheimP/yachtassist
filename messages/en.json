@@ -1059,10 +1059,11 @@
     "hideName": "Take {name} off the site",
     "jobs": {
       "title": "Jobs agreed through the site",
-      "text": "A captain picked one business's offer. You see who got the job, not the price or the captain.",
-      "count": "Last 30 days",
-      "latest": "Latest",
-      "when": "{days, plural, =0 {today} one {yesterday} other {# days ago}}"
+      "text": "Which businesses got work from captains on the site.",
+      "count": "{count, plural, one {# job} other {# jobs}} in the last 30 days",
+      "latest": "Latest jobs",
+      "when": "{days, plural, =0 {today} one {yesterday} other {# days ago}}",
+      "byBusiness": "Who got how many jobs"
     }
   },
   "NotFound": {

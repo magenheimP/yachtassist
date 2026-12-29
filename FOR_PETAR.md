@@ -206,8 +206,8 @@ from 2028“ na profilu firme pokazuje kako će tada raditi (`hasFullListing` u
    - ostali koji su poslali ponudu dobiju obavještenje da je posao zaključen sa drugim (bez
      imena te firme i cijene) i više ne vide kontakt kapetana;
    - ko nije poslao ponudu, više ne može;
-   - Miloš u `/control` vidi koja je firma dobila posao, u kojoj kategoriji i kada, ali ne i
-     cijenu ni kapetana.
+   - Miloš u `/control` vidi statistiku po firmama: koja je dobila koliko poslova, i posljednje
+     poslove (firma, kategorija, kada). Cijena i kapetan ga ne zanimaju, pa ih ne prikazuj.
 
 Za bazu: jedan upit ide na više firmi i dobija više ponuda (u probnoj verziji je u
 pregledaču samo jedna firma, pa kapetan može da doda dvije izmišljene ponude,
