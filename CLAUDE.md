@@ -376,9 +376,11 @@ Keep these in mind so v0 doesn't paint us into a corner, but **do not implement 
 
 ## 8. Open decisions / blockers (not blocking v0 build)
 
-- **Name & domain:** not chosen yet (partner to decide). NOTE: "Yacht Assist" is
-  already used by Porto Montenegro's in-house team — check for trademark/brand
-  confusion before committing. Until decided, use the free `*.vercel.app` URL.
+- **Name & domain:** the partner chose **yachtassist.me** (29 Dec 2026), with the email
+  probably info@yachtassist.me. Both are bought shortly before launch; until then use
+  the free `*.vercel.app` URL and don't show that email anywhere. NOTE: "Yacht Assist"
+  is already used by Porto Montenegro's in-house team — check for trademark/brand
+  confusion before committing.
 - **Package prices** (3/6/9/12 months) and **what a "boost" buys** — TBD (Phase 3).
 - **Service categories** list — to be drafted/agreed before Phase 2.
 - **Email/newsletter tool** and **analytics tool** — pick during v0.

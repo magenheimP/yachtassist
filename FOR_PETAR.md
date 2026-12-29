@@ -93,7 +93,8 @@ Redom: prvo A, jer sve ostalo zavisi od naloga. „Gotovo“ znači kad to radi.
 
 18. **Privatnost i uslovi:** obavještenje o privatnosti (emailovi, telefoni, slike),
     pristanak pri prijavi, pravila foruma i chata, brisanje naloga na zahtjev.
-19. **Domen i profesionalni email** kupuju se pred lansiranje (Miloš, 29.12.2026). Do tada
+19. **Domen i profesionalni email** kupuju se pred lansiranje (Miloš, 29.12.2026): domen
+    `yachtassist.me`, email vjerovatno `info@yachtassist.me`. Do tada
     Contact prikazuje `hello@example.com`; **ne lansirati dok se to ne zamijeni**. Kad
     domen postoji, upiši ga i u `USER_AGENT` u `src/lib/weather.ts`.
     **Podešavanja na Vercelu:** `NEXT_PUBLIC_CONTACT_EMAIL` (bez njega Contact prikazuje
