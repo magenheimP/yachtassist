@@ -52,6 +52,8 @@ export const EXAMPLE_REQUEST: QuoteRequest = {
   category: "engines",
   problem:
     "The port engine overheats after ten minutes above 2,000 rpm. I cleaned the sea strainer and changed the impeller, but it's the same. Can you come and look at it?",
+  translation:
+    "Lijevi motor se pregrijava nakon deset minuta rada iznad 2.000 obrtaja. Očistio sam filter za morsku vodu i zamijenio impeler, ali je isto. Možete li da dođete i pogledate?",
   place: "Tivat",
   time: "thisWeek",
   photos: [engine],

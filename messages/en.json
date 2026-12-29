@@ -855,7 +855,14 @@
     "verifiedOnlyNote": "We called them and checked who they are and what they do. You may get fewer offers.",
     "onlyVerified": "Verified businesses only",
     "problemPlaceholderTransfer": "From where to where, when, and how many people?",
-    "problemPlaceholderSupply": "What do you need, how much, and by when?"
+    "problemPlaceholderSupply": "What do you need, how much, and by when?",
+    "translation": {
+      "automatic": "Translated automatically",
+      "original": "The captain's own words",
+      "showOriginal": "Show original",
+      "showTranslation": "Show translation",
+      "trial": "Trial version: translation isn't connected yet. On the real site you read this in Montenegrin and can still open the original."
+    }
   },
   "ForBusinesses": {
     "kicker": "For contractors and port agents",
@@ -872,7 +879,7 @@
       },
       "quotes": {
         "title": "Quote requests from captains",
-        "text": "Captains describe the job and send photos. You get the request and answer with your offer."
+        "text": "Captains describe the job and send photos. You read it in Montenegrin and answer with your offer."
       },
       "verified": {
         "title": "A Verified mark",
@@ -896,7 +903,7 @@
       },
       "receive": {
         "title": "You receive it",
-        "text": "It goes to the businesses in that category, with the captain's contact details."
+        "text": "It goes to the businesses in that category, with the captain's contact details. The message is translated into Montenegrin, and you can always open the original."
       },
       "offer": {
         "title": "You send your offer",

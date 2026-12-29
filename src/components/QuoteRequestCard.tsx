@@ -12,14 +12,19 @@ import { sendOffer } from "@/lib/profilePreview";
 const link =
   "inline-flex items-center font-semibold text-cyan-700 wrap-anywhere hover:text-cyan-600 max-sm:min-h-11 max-sm:text-base";
 
+const problemText =
+  "mt-2 leading-relaxed whitespace-pre-line wrap-anywhere text-ink";
+
 // One quote request with its offer, as the captain sees it or as the business
 // that received it does (who can answer it).
 export function QuoteRequestCard({
   request,
   viewer,
+  example,
 }: {
   request: QuoteRequest;
   viewer: "captain" | "business";
+  example?: boolean; // Made up: its phone and email can't be tapped.
 }) {
   const t = useTranslations("Quotes");
   const format = useFormatter();
@@ -42,9 +47,11 @@ export function QuoteRequestCard({
           })}
         </p>
       </div>
-      <p className="mt-2 leading-relaxed whitespace-pre-line wrap-anywhere text-ink">
-        {request.problem}
-      </p>
+      {viewer === "business" ? (
+        <TranslatedProblem request={request} />
+      ) : (
+        <p className={problemText}>{request.problem}</p>
+      )}
       {request.photos.length > 0 && (
         <ul className="mt-3 grid grid-cols-3 gap-2">
           {request.photos.map((photo, index) => (
@@ -71,7 +78,10 @@ export function QuoteRequestCard({
       </p>
 
       {viewer === "business" && (
-        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm max-sm:flex-col max-sm:gap-y-0">
+        <p
+          inert={example}
+          className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm max-sm:flex-col max-sm:gap-y-0"
+        >
           <span className="font-semibold text-ink">
             {captain.name || t("aCaptain")}
           </span>
@@ -125,6 +135,40 @@ export function QuoteRequestCard({
         <OfferForm requestId={request.id} />
       )}
     </li>
+  );
+}
+
+// The business reads the captain's message in Montenegrin and can switch to the
+// captain's own words, in case the translation got something wrong.
+function TranslatedProblem({ request }: { request: QuoteRequest }) {
+  const t = useTranslations("Quotes.translation");
+  const [original, setOriginal] = useState(false);
+  const { problem, translation } = request;
+
+  if (!translation) {
+    return (
+      <>
+        <p className={problemText}>{problem}</p>
+        <p className="mt-2 text-sm text-ink-soft">{t("trial")}</p>
+      </>
+    );
+  }
+  return (
+    <>
+      <p className={problemText} lang={original ? undefined : "sr-Latn-ME"}>
+        {original ? problem : translation}
+      </p>
+      <p className="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-ink-soft">
+        {original ? t("original") : t("automatic")}
+        <button
+          type="button"
+          onClick={() => setOriginal(!original)}
+          className="min-h-11 font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+        >
+          {original ? t("showTranslation") : t("showOriginal")}
+        </button>
+      </p>
+    </>
   );
 }
 

@@ -185,7 +185,10 @@ This describes the partner's version. For what `dev` and the live site hide, see
 - **Request a quote** — **trial version**: a button next to each contractor
   category and on Port Agents. A captain describes the job with photos; it reaches
   the businesses in that category (from 2028 only paid ones), or only the Verified
-  ones if the captain picks that. They answer with an offer.
+  ones if the captain picks that. The business
+  reads the message in Montenegrin and can open the original; no translation service
+  is connected yet, so only the example on `/for-businesses` is translated. They answer
+  with an offer.
 - **Contact**.
 - **Admin** (`/admin`, password) — fuel price, Entering Montenegro, Clearance IN,
   Delivery of Goods, Clearance OUT and Duty-Free Fuel.

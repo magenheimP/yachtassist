@@ -90,7 +90,7 @@ export default async function ForBusinessesPage({
           <p className="mt-3 leading-relaxed text-ink-soft">
             {t("exampleProfile.text")}
           </p>
-          <Example note={t("exampleProfile.note")}>
+          <Example note={t("exampleProfile.note")} inert>
             <BusinessCard business={EXAMPLE_BUSINESS} open />
           </Example>
         </section>
@@ -105,7 +105,11 @@ export default async function ForBusinessesPage({
             }))}
           />
           <Example note={t("exampleRequest.note")}>
-            <QuoteRequestCard request={EXAMPLE_REQUEST} viewer="business" />
+            <QuoteRequestCard
+              request={EXAMPLE_REQUEST}
+              viewer="business"
+              example
+            />
           </Example>
         </section>
 
@@ -130,13 +134,15 @@ export default async function ForBusinessesPage({
   );
 }
 
-// A card as it looks on the site, with nothing in it to click: its phone and
-// email don't exist. The note says that it's an example.
+// A card as it looks on the site. Its phone and email don't exist, so they can't
+// be tapped. The note says that it's an example.
 function Example({
   note,
+  inert,
   children,
 }: {
   note: string;
+  inert?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -144,7 +150,7 @@ function Example({
       <figcaption className="px-2 pb-3 text-sm text-ink-soft">
         {note}
       </figcaption>
-      <ul inert>{children}</ul>
+      <ul inert={inert}>{children}</ul>
     </figure>
   );
 }

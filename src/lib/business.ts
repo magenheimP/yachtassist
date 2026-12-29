@@ -58,6 +58,9 @@ export type QuoteRequest = {
   sentAt: string;
   category: QuoteCategory;
   problem: string;
+  // The problem in Montenegrin, for the business. The real site fills it in with a
+  // translation service; until then only the example has it.
+  translation?: string;
   place: string;
   time: QuoteTime;
   photos: string[];
