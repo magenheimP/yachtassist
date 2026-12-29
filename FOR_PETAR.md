@@ -82,7 +82,8 @@ Redom: prvo A, jer sve ostalo zavisi od naloga. „Gotovo“ znači kad to radi.
 ### D. Community
 
 15. **Forum:** teme u četiri grupe i odgovori, Report, brisanje spama i blokiranje.
-    Predloženo je da čita svako, a piše samo ko ima nalog. Čeka se Miloš.
+    Čitaju i pišu **samo prijavljeni kapetani** (Miloš, 29.12.2026), kao i na chatu.
+    Provjera ide na server, da se teme ne vide ni u kodu stranice.
 16. **Live chat**, samo za kapetane sa nalogom. Raspored kao mIRC: ljudi u sobi lijevo,
     razgovor u sredini, sobe desno. Treba servis za poruke uživo (npr. Ably, Pusher ili
     Supabase Realtime), čuvanje poruka, ko je prisutan, Report i blokiranje.
@@ -101,7 +102,7 @@ Redom: prvo A, jer sve ostalo zavisi od naloga. „Gotovo“ znači kad to radi.
 22. **Transfers** nema nijednu firmu, pa je sakrivena (`TRIAL`). Skini to kad Miloš pošalje
     firme.
 23. **Google:** kad postanu prave, skini `robots: { index: false }` i dodaj u
-    `sitemap.ts` stranicu `/for-businesses` (i forum, ako bude javan).
+    `sitemap.ts` stranicu `/for-businesses`. Forum i chat ostaju sakriveni od Google-a.
 24. **Pregledaj i spoji** `partner` → `dev` → `main`.
 
 ### Ne treba sada

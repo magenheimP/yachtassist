@@ -140,7 +140,8 @@ This describes the partner's version. For what `dev` and the live site hide, see
   static list in `src/lib/portAgents.ts` (from the partner's list).
 - **Community** (noindex, out of the sitemap) — a header dropdown with two parts,
   both **trial versions** for captains with a profile (`/community` itself offers
-  the same choice). Everything in them is invented and nothing is sent; the real
+  the same choice). Only logged-in captains can read or write in either, not
+  visitors or contractors (the partner, 29 Dec 2026). Everything in them is invented and nothing is sent; the real
   ones need accounts, a database and moderation.
   - **Forum** (`/community/forum`) — topics in four sections, with replies
     (`CommunityForum`, `src/content/sampleForum.ts`).
