@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { BusinessDashboard } from "@/components/BusinessDashboard";
-import { InfoIcon } from "@/components/icons";
+import { ChevronDownIcon, InfoIcon } from "@/components/icons";
 import { ProfileForm } from "@/components/ProfileForm";
 import { QuoteRequestCard } from "@/components/QuoteRequestCard";
 import { CONTRACTORS, type Contractor } from "@/lib/contractors";
@@ -182,41 +182,51 @@ export function ProfileView() {
               </button>
             </section>
 
-            {requests.length > 0 && (
-              <section>
-                <h2 className={heading}>{t("quoteRequests")}</h2>
-                <ul className="mt-5 space-y-4">
-                  {requests.map((request) => (
-                    <QuoteRequestCard
-                      key={request.id}
-                      request={request}
-                      viewer="captain"
-                    />
-                  ))}
-                </ul>
-              </section>
-            )}
-
-            <section>
-              <h2 className={heading}>{t("savedContractors")}</h2>
-              {contractors.length ? (
-                <ul className="mt-2">
-                  {contractors.map((contractor) => (
-                    <SavedContractor
-                      key={contractor.key}
-                      contractor={contractor}
-                    />
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-3 text-ink-soft">{t("noneSaved")}</p>
+            <div className="space-y-3">
+              {requests.length > 0 && (
+                <Fold
+                  title={t("quoteRequests")}
+                  text={t("offersReceived", {
+                    count: requests.filter(({ offer }) => offer).length,
+                  })}
+                  count={requests.length}
+                >
+                  <ul className="space-y-4">
+                    {requests.map((request) => (
+                      <QuoteRequestCard
+                        key={request.id}
+                        request={request}
+                        viewer="captain"
+                      />
+                    ))}
+                  </ul>
+                </Fold>
               )}
-              <p className="mt-5">
-                <Link href="/contractors" className={textLink}>
-                  {t("findContractors")}
-                </Link>
-              </p>
-            </section>
+
+              <Fold
+                title={t("savedContractors")}
+                text={t("savedText")}
+                count={contractors.length}
+              >
+                {contractors.length ? (
+                  <ul>
+                    {contractors.map((contractor) => (
+                      <SavedContractor
+                        key={contractor.key}
+                        contractor={contractor}
+                      />
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-ink-soft">{t("noneSaved")}</p>
+                )}
+                <p className="mt-5">
+                  <Link href="/contractors" className={textLink}>
+                    {t("findContractors")}
+                  </Link>
+                </p>
+              </Fold>
+            </div>
           </div>
 
           <aside className="space-y-10">
@@ -262,6 +272,37 @@ export function ProfileView() {
         </div>
       </div>
     </div>
+  );
+}
+
+// A section that opens on a tap, like the categories on Contractors.
+function Fold({
+  title,
+  text,
+  count,
+  children,
+}: {
+  title: string;
+  text: string;
+  count: number;
+  children: ReactNode;
+}) {
+  return (
+    <details className="group rounded-2xl border border-border-soft bg-white transition-colors open:bg-surface-alt hover:border-cyan-300">
+      <summary className="flex cursor-pointer list-none items-center gap-4 rounded-2xl px-5 py-4 focus-visible:ring-4 focus-visible:ring-cyan-500/20 focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+        <div className="min-w-0 flex-1">
+          <h2 className="text-lg font-semibold tracking-tight text-ink">
+            {title}
+          </h2>
+          <p className="mt-0.5 text-sm text-ink-soft">{text}</p>
+        </div>
+        <span className="rounded-full bg-cyan-50 px-2.5 py-1 text-xs font-semibold text-cyan-800">
+          {count}
+        </span>
+        <ChevronDownIcon className="h-5 w-5 shrink-0 text-cyan-600 transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="px-5 pt-1 pb-5">{children}</div>
+    </details>
   );
 }
 
