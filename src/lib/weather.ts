@@ -19,7 +19,7 @@ export const WEATHER_PLACES = {
 } as const;
 export type WeatherPlace = keyof typeof WEATHER_PLACES;
 export const WEATHER_PLACE_KEYS = Object.keys(WEATHER_PLACES) as WeatherPlace[];
-// The one in the header.
+// The one in the header until the visitor picks another (weatherPlace.ts).
 export const HEADER_PLACE: WeatherPlace = "tivat";
 
 // Labels are under Weather.skies.<key> in the messages.

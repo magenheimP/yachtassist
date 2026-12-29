@@ -364,7 +364,9 @@
       "SW": "southwest",
       "W": "west",
       "NW": "northwest"
-    }
+    },
+    "showInHeader": "Always show {place} at the top of the site",
+    "inHeader": "{place} is shown at the top of the site."
   },
   "Contractors": {
     "kicker": "Local services",

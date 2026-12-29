@@ -6,39 +6,48 @@ import { Link } from "@/i18n/navigation";
 import { SkyIcon } from "@/components/WeatherIcons";
 import {
   compassPoint,
-  HEADER_PLACE,
   WEATHER_PLACES,
   type Forecast,
+  type WeatherPlace,
 } from "@/lib/weather";
+import { useWeatherPlace } from "@/lib/weatherPlace";
 
 type Now = Forecast["now"];
 
-// One request for both badges (header and phone strip) and all pages.
-let latest: { at: number; request: Promise<Now | null> } | null = null;
-function loadNow() {
-  if (!latest || Date.now() - latest.at > 10 * 60 * 1000) {
-    latest = {
-      at: Date.now(),
-      request: fetch("/api/weather")
-        .then((response) => (response.ok ? response.json() : null))
-        .catch(() => null),
-    };
-  }
-  return latest.request;
+// One request per place for both badges (header and phone strip) and all pages.
+const latest = new Map<
+  WeatherPlace,
+  { at: number; request: Promise<Now | null> }
+>();
+function loadNow(place: WeatherPlace) {
+  const known = latest.get(place);
+  if (known && Date.now() - known.at < 10 * 60 * 1000) return known.request;
+  const request: Promise<Now | null> = fetch(`/api/weather?place=${place}`)
+    .then((response) => (response.ok ? response.json() : null))
+    .catch(() => null);
+  latest.set(place, { at: Date.now(), request });
+  return request;
 }
 
 // The weather and wind right now in the header, in the same frame as the fuel
-// price; opens the full forecast. On phones the header has no room for a second
+// price, for the place the visitor picked on /weather (Tivat at first); opens the
+// full forecast. On phones the header has no room for a second
 // frame, so there it's a strip under it. Without a forecast it's just the link.
 export function WeatherBadge({ strip = false }: { strip?: boolean }) {
   const t = useTranslations("Weather");
-  const [now, setNow] = useState<Now | null>(null);
+  const placeKey = useWeatherPlace();
+  // With its place, so a new place never shows the old one's weather.
+  const [loaded, setLoaded] = useState<{
+    place: WeatherPlace;
+    now: Now | null;
+  } | null>(null);
+  const now = loaded?.place === placeKey ? loaded.now : null;
 
   useEffect(() => {
     let active = true;
     const update = () =>
-      loadNow().then((next) => {
-        if (active) setNow(next);
+      loadNow(placeKey).then((next) => {
+        if (active) setLoaded({ place: placeKey, now: next });
       });
     update();
     // Pages stay open for hours; catch up when someone comes back to one.
@@ -50,9 +59,9 @@ export function WeatherBadge({ strip = false }: { strip?: boolean }) {
       active = false;
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, []);
+  }, [placeKey]);
 
-  const place = WEATHER_PLACES[HEADER_PLACE].name;
+  const place = WEATHER_PLACES[placeKey].name;
   const wind = now && {
     from: t(`compass.${compassPoint(now.windFrom)}`),
     speed: t("knots", { speed: now.wind }),

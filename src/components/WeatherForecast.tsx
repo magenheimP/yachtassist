@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
-import { ChevronDownIcon } from "@/components/icons";
+import { CheckIcon, ChevronDownIcon } from "@/components/icons";
 import { SkyIcon, WindArrow } from "@/components/WeatherIcons";
 import {
   compassPoint,
@@ -10,7 +10,9 @@ import {
   WEATHER_PLACES,
   type Forecast,
   type WeatherDay,
+  type WeatherPlace,
 } from "@/lib/weather";
+import { setWeatherPlace, useWeatherPlace } from "@/lib/weatherPlace";
 
 const TIME_ZONE = "Europe/Podgorica";
 
@@ -19,7 +21,10 @@ const TIME_ZONE = "Europe/Podgorica";
 export function WeatherForecast({ forecasts }: { forecasts: Forecast[] }) {
   const t = useTranslations("Weather");
   const format = useFormatter();
-  const [selected, setSelected] = useState(forecasts[0].place);
+  const headerPlace = useWeatherPlace();
+  // Opens on the place in the header until another one is tapped.
+  const [tapped, setTapped] = useState<WeatherPlace | null>(null);
+  const selected = tapped ?? headerPlace;
   const forecast =
     forecasts.find(({ place }) => place === selected) ?? forecasts[0];
   const { now } = forecast;
@@ -36,7 +41,7 @@ export function WeatherForecast({ forecasts }: { forecasts: Forecast[] }) {
             key={place}
             type="button"
             aria-pressed={place === forecast.place}
-            onClick={() => setSelected(place)}
+            onClick={() => setTapped(place)}
             className={
               place === forecast.place
                 ? "min-h-11 rounded-full border border-navy-900 bg-navy-900 px-5 text-sm font-semibold text-white"
@@ -48,7 +53,24 @@ export function WeatherForecast({ forecasts }: { forecasts: Forecast[] }) {
         ))}
       </div>
 
-      <section className="mt-6 grid gap-5 sm:grid-cols-2">
+      <div className="mt-4 flex min-h-11 items-center text-sm">
+        {forecast.place === headerPlace ? (
+          <p role="status" className="flex items-center gap-2 text-ink-soft">
+            <CheckIcon className="h-4 w-4 shrink-0 text-cyan-700" />
+            {t("inHeader", { place: WEATHER_PLACES[forecast.place].name })}
+          </p>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setWeatherPlace(forecast.place)}
+            className="min-h-11 text-left font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+          >
+            {t("showInHeader", { place: WEATHER_PLACES[forecast.place].name })}
+          </button>
+        )}
+      </div>
+
+      <section className="mt-4 grid gap-5 sm:grid-cols-2">
         <div className="rounded-2xl border border-border-soft bg-white p-6 sm:p-8">
           <h2 className="text-sm font-semibold tracking-wide text-ink-soft uppercase">
             {t("now")}
