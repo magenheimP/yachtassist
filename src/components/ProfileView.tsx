@@ -190,7 +190,10 @@ export function ProfileView() {
                 <Fold
                   title={t("quoteRequests")}
                   text={t("offersReceived", {
-                    count: requests.filter(({ offer }) => offer).length,
+                    count: requests.reduce(
+                      (total, { offers }) => total + offers.length,
+                      0,
+                    ),
                   })}
                   count={requests.length}
                 >

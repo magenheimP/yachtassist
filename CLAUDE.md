@@ -189,7 +189,8 @@ This describes the partner's version. For what `dev` and the live site hide, see
   reads the message in Montenegrin and the captain reads the offer in English, and both
   can open the original; no translation service
   is connected yet, so only the example on `/for-businesses` is translated. They answer
-  with an offer.
+  with an offer. The captain marks the one they agreed to (`chooseOffer`): the others see
+  that the job is closed, and `/control` shows who got it (no price, no captain).
 - **Contact**.
 - **Admin** (`/admin`, password) — fuel price, Entering Montenegro, Clearance IN,
   Delivery of Goods, Clearance OUT and Duty-Free Fuel.

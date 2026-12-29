@@ -150,6 +150,21 @@ export const SAMPLE_REQUESTS: {
   { category: "cranes", sent: 2, answered: 2 },
 ];
 
+// Jobs where the captain picked a business's offer: how many in the last 30 days,
+// and the latest ones.
+export const SAMPLE_JOBS_COUNT = 31;
+export const SAMPLE_JOBS: {
+  category: QuoteCategory;
+  business: string;
+  daysAgo: number;
+}[] = [
+  { category: "engines", business: "Demo Diesel Service", daysAgo: 0 },
+  { category: "portAgents", business: "Demo Port Agency", daysAgo: 1 },
+  { category: "laundry", business: "Demo Laundry", daysAgo: 1 },
+  { category: "electrical", business: "Demo Electronics", daysAgo: 3 },
+  { category: "cleaning", business: "Demo Yacht Cleaning", daysAgo: 4 },
+];
+
 // The last 12 weeks, oldest first.
 export const SAMPLE_WEEKLY_VISITORS = [
   210, 235, 228, 260, 291, 275, 318, 342, 330, 371, 402, 438,

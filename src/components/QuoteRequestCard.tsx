@@ -6,8 +6,9 @@ import { VerifiedMark } from "@/components/BusinessCard";
 import { control, fieldLabel } from "@/components/CalculatorParts";
 import { useQuoteCategoryName } from "@/components/QuoteDialog";
 import { TextField } from "@/components/TextField";
-import type { QuoteRequest } from "@/lib/business";
-import { sendOffer } from "@/lib/profilePreview";
+import { CheckIcon } from "@/components/icons";
+import type { QuoteOffer, QuoteRequest } from "@/lib/business";
+import { addSampleOffers, chooseOffer, sendOffer } from "@/lib/profilePreview";
 
 const link =
   "inline-flex items-center font-semibold text-cyan-700 wrap-anywhere hover:text-cyan-600 max-sm:min-h-11 max-sm:text-base";
@@ -15,7 +16,7 @@ const link =
 const problemText =
   "mt-2 leading-relaxed whitespace-pre-line wrap-anywhere text-ink";
 
-// One quote request with its offer, as the captain sees it or as the business
+// One quote request with its offers, as the captain sees it (who picks one) or as the business
 // that received it does (who can answer it).
 export function QuoteRequestCard({
   request,
@@ -29,7 +30,10 @@ export function QuoteRequestCard({
   const t = useTranslations("Quotes");
   const format = useFormatter();
   const categoryName = useQuoteCategoryName();
-  const { captain, offer } = request;
+  const { captain, offers, chosen } = request;
+  // The offer from the business in this browser.
+  const own = offers.find(({ sample }) => !sample);
+  const won = Boolean(chosen && chosen.offerId === own?.id);
 
   return (
     <li className="rounded-2xl border border-border-soft bg-white p-5">
@@ -91,7 +95,8 @@ export function QuoteRequestCard({
           .join(" · ")}
       </p>
 
-      {viewer === "business" && (
+      {/* A captain who chose someone else no longer needs calls. */}
+      {viewer === "business" && (!chosen || won) && (
         <p
           inert={example}
           className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm max-sm:flex-col max-sm:gap-y-0"
@@ -113,69 +118,161 @@ export function QuoteRequestCard({
         </p>
       )}
 
-      {offer ? (
-        <div className="mt-4 rounded-xl bg-cyan-50 p-4">
-          <p className="flex flex-wrap items-center gap-2 text-sm text-ink-soft">
-            {viewer === "captain"
-              ? t("offerFrom", { name: offer.from })
-              : t("yourOffer")}
-            {viewer === "captain" && offer.verified && <VerifiedMark />}
-          </p>
-          <Translated
-            available={Boolean(offer.translation)}
-            startTranslated={viewer === "captain"}
-            originalNote={
-              viewer === "captain"
-                ? t("translation.businessWords")
-                : t("translation.captainGets")
-            }
-            trialNote={
-              viewer === "captain"
-                ? t("translation.trialOffer")
-                : t("translation.trialYourOffer")
-            }
-          >
-            {(translated) => {
-              const { price, text } =
-                (translated && offer.translation) || offer;
-              return (
-                <div lang={translated ? "en" : undefined}>
-                  <p className="mt-1 text-xl font-semibold wrap-anywhere text-ink">
-                    {price}
-                  </p>
-                  {text && (
-                    <p className="mt-1 leading-relaxed whitespace-pre-line wrap-anywhere text-ink">
-                      {text}
-                    </p>
-                  )}
-                </div>
-              );
-            }}
-          </Translated>
-          {viewer === "captain" && (
-            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm max-sm:flex-col max-sm:gap-y-0">
-              {offer.phone && (
-                <a
-                  href={`tel:${offer.phone.replace(/\s/g, "")}`}
-                  className={link}
-                >
-                  {offer.phone}
-                </a>
-              )}
-              <a href={`mailto:${offer.email}`} className={link}>
-                {offer.email}
-              </a>
+      {viewer === "business" ? (
+        <>
+          {own && <Offer offer={own} viewer="business" />}
+          {chosen ? (
+            <p
+              role="status"
+              className={`mt-4 rounded-xl p-4 leading-relaxed ${won ? "bg-emerald-50 text-emerald-900" : "bg-surface-alt text-ink-soft"}`}
+            >
+              <strong className="block font-semibold">
+                {won ? t("won") : t("closed")}
+              </strong>
+              {won ? t("wonText") : own ? t("closedText") : t("closedNoOffer")}
+            </p>
+          ) : (
+            !own && <OfferForm requestId={request.id} />
+          )}
+        </>
+      ) : (
+        <>
+          {offers.length === 0 && (
+            <p className="mt-4 text-sm font-semibold text-ink-soft">
+              {t("waiting")}
             </p>
           )}
-        </div>
-      ) : viewer === "captain" ? (
-        <p className="mt-4 text-sm font-semibold text-ink-soft">
-          {t("waiting")}
-        </p>
-      ) : (
-        <OfferForm requestId={request.id} />
+          {offers.length > 0 && !chosen && (
+            <p className="mt-4 text-sm leading-relaxed text-ink-soft">
+              {t("chooseHint")}
+            </p>
+          )}
+          {offers.map((offer) => (
+            <Offer
+              key={offer.id}
+              offer={offer}
+              viewer="captain"
+              state={
+                !chosen
+                  ? "open"
+                  : chosen.offerId === offer.id
+                    ? "chosen"
+                    : "notChosen"
+              }
+              onChoose={() => {
+                if (window.confirm(t("chooseConfirm", { name: offer.from })))
+                  chooseOffer(request.id, offer.id);
+              }}
+            />
+          ))}
+          {!chosen && !offers.some(({ sample }) => sample) && (
+            <p className="mt-4 rounded-xl border border-dashed border-ink-soft/40 px-4 py-2 text-sm text-ink-soft">
+              {t("trialOffers")}{" "}
+              <button
+                type="button"
+                onClick={() => addSampleOffers(request.id)}
+                className="min-h-11 font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+              >
+                {t("addTrialOffers")}
+              </button>
+            </p>
+          )}
+        </>
       )}
     </li>
+  );
+}
+
+// `state` and `onChoose` are for the captain, who picks one of the offers.
+function Offer({
+  offer,
+  viewer,
+  state,
+  onChoose,
+}: {
+  offer: QuoteOffer;
+  viewer: "captain" | "business";
+  state?: "open" | "chosen" | "notChosen";
+  onChoose?: () => void;
+}) {
+  const t = useTranslations("Quotes");
+  return (
+    <div
+      className={`mt-4 rounded-xl p-4 ${state === "notChosen" ? "bg-surface-alt" : "bg-cyan-50"} ${state === "chosen" ? "ring-2 ring-cyan-700" : ""}`}
+    >
+      {state === "chosen" && (
+        <p
+          role="status"
+          className="mb-2 flex items-center gap-2 font-semibold text-cyan-800"
+        >
+          <CheckIcon className="h-5 w-5 shrink-0" />
+          {t("chosen")}
+        </p>
+      )}
+      <p className="flex flex-wrap items-center gap-2 text-sm text-ink-soft">
+        {viewer === "captain"
+          ? t("offerFrom", { name: offer.from })
+          : t("yourOffer")}
+        {viewer === "captain" && offer.verified && <VerifiedMark />}
+      </p>
+      <Translated
+        available={Boolean(offer.translation)}
+        startTranslated={viewer === "captain"}
+        originalNote={
+          viewer === "captain"
+            ? t("translation.businessWords")
+            : t("translation.captainGets")
+        }
+        trialNote={
+          viewer === "captain"
+            ? t("translation.trialOffer")
+            : t("translation.trialYourOffer")
+        }
+      >
+        {(translated) => {
+          const { price, text } = (translated && offer.translation) || offer;
+          return (
+            <div lang={translated ? "en" : undefined}>
+              <p className="mt-1 text-xl font-semibold wrap-anywhere text-ink">
+                {price}
+              </p>
+              {text && (
+                <p className="mt-1 leading-relaxed whitespace-pre-line wrap-anywhere text-ink">
+                  {text}
+                </p>
+              )}
+            </div>
+          );
+        }}
+      </Translated>
+      {viewer === "captain" && (
+        <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm max-sm:flex-col max-sm:gap-y-0">
+          {offer.phone && (
+            <a href={`tel:${offer.phone.replace(/\s/g, "")}`} className={link}>
+              {offer.phone}
+            </a>
+          )}
+          <a href={`mailto:${offer.email}`} className={link}>
+            {offer.email}
+          </a>
+        </p>
+      )}
+      {state === "open" && (
+        <button
+          type="button"
+          onClick={onChoose}
+          aria-label={t("chooseName", { name: offer.from })}
+          className="mt-3 min-h-11 rounded-full bg-cyan-700 px-6 text-sm font-semibold text-white transition-colors hover:bg-cyan-800"
+        >
+          {t("choose")}
+        </button>
+      )}
+      {state === "notChosen" && (
+        <p className="mt-2 text-sm font-semibold text-ink-soft">
+          {t("notChosen")}
+        </p>
+      )}
+    </div>
   );
 }
 

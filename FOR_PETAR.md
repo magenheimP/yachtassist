@@ -201,10 +201,18 @@ from 2028“ na profilu firme pokazuje kako će tada raditi (`hasFullListing` u
    Treba izabrati uslugu za prevođenje (vjerovatno se plaća). Prevedi jednom, kad upit
    stigne, i sačuvaj uz original (`translation` u `QuoteRequest` i u ponudi). Usluzi šalji samo
    tekst problema i ponude, bez imena, telefona i emaila kapetana.
+8. **Kapetan izabere jednu ponudu** (`chooseOffer`, Miloš, 29.12.2026). Tada je posao zatvoren:
+   - izabrana firma vidi „You got the job“;
+   - ostali koji su poslali ponudu dobiju obavještenje da je posao zaključen sa drugim (bez
+     imena te firme i cijene) i više ne vide kontakt kapetana;
+   - ko nije poslao ponudu, više ne može;
+   - Miloš u `/control` vidi koja je firma dobila posao, u kojoj kategoriji i kada, ali ne i
+     cijenu ni kapetana.
 
-Za bazu: jedan upit ide na više firmi i može da dobije više ponuda (u probnoj
-verziji samo jednu). Firma treba da dobije email kad stigne upit, a kapetan kad
-stigne ponuda.
+Za bazu: jedan upit ide na više firmi i dobija više ponuda (u probnoj verziji je u
+pregledaču samo jedna firma, pa kapetan može da doda dvije izmišljene ponude,
+`src/content/sampleOffers.ts`; to obriši). Email: firmi kad stigne upit, kapetanu kad
+stigne ponuda, a svim firmama koje su poslale ponudu kad kapetan izabere.
 
 ## Još otvoreno
 

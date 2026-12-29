@@ -64,16 +64,19 @@ export const EXAMPLE_REQUEST: QuoteRequest = {
     phone: "+39 000 000 0000",
   },
   delivered: true,
-  offer: {
-    from: "Example Marine Service",
-    verified: true,
-    phone: "+382 00 000 000",
-    email: "info@example.com",
-    price: "120 € za dolazak i pregled",
-    text: "Dobar dan, kapetane. Možemo da dođemo sjutra u 9. Ako je do izmjenjivača toplote, očistimo ga isti dan.",
-    translation: {
-      price: "€120 for the visit and inspection",
-      text: "Hello captain. We can come tomorrow at 9. If it's the heat exchanger, we'll clean it the same day.",
+  offers: [
+    {
+      id: "example",
+      from: "Example Marine Service",
+      verified: true,
+      phone: "+382 00 000 000",
+      email: "info@example.com",
+      price: "120 € za dolazak i pregled",
+      text: "Dobar dan, kapetane. Možemo da dođemo sjutra u 9. Ako je do izmjenjivača toplote, očistimo ga isti dan.",
+      translation: {
+        price: "€120 for the visit and inspection",
+        text: "Hello captain. We can come tomorrow at 9. If it's the heat exchanger, we'll clean it the same day.",
+      },
     },
-  },
+  ],
 };

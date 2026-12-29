@@ -866,7 +866,20 @@
       "trialRequest": "Trial version: translation isn't connected yet. On the real site you read this in Montenegrin and can still open the original.",
       "trialOffer": "Trial version: translation isn't connected yet. On the real site you read this in English, whatever language it was written in, and can still open the original.",
       "trialYourOffer": "Trial version: translation isn't connected yet. On the real site you write in Montenegrin and the captain reads it in English."
-    }
+    },
+    "choose": "I chose this business",
+    "chooseName": "I chose {name}",
+    "chooseHint": "Agreed with one of them? Tap the button on that offer. We tell the others the job is closed, so they don't wait or call you. Yacht Assist sees which business you chose, but not the price.",
+    "chooseConfirm": "Did you agree the job with {name}? The others will be told that it's closed. You can't change this later.",
+    "chosen": "You chose this business",
+    "notChosen": "Not chosen. They know the job is closed.",
+    "won": "You got the job",
+    "wonText": "The captain chose your offer. Call them to arrange the rest.",
+    "closed": "This job is closed",
+    "closedText": "The captain chose another business. Thank you for your offer.",
+    "closedNoOffer": "The captain chose another business.",
+    "trialOffers": "Trial version: want to see how it looks with more offers?",
+    "addTrialOffers": "Add two made-up offers"
   },
   "ForBusinesses": {
     "kicker": "For contractors and port agents",
@@ -911,7 +924,7 @@
       },
       "offer": {
         "title": "You send your offer",
-        "text": "Your price and a message, in Montenegrin if you like: the captain reads it in English. The captain compares the offers and picks one, so getting the job depends on your offer."
+        "text": "Your price and a message, in Montenegrin if you like: the captain reads it in English. The captain compares the offers and picks one, so getting the job depends on your offer. Either way, you hear when the job is taken."
       }
     },
     "exampleRequest": {
@@ -955,7 +968,7 @@
   "Control": {
     "title": "Control panel",
     "intro": "What needs you today, and how the site is doing.",
-    "trial": "Trial version. The numbers and the “Demo” businesses are made up. Only two things are real: the fuel price date, and a business you signed up in this browser. What you decide about that business happens on the trial site. Decisions about the Demo businesses reset when you reload the page.",
+    "trial": "Trial version. The numbers and the “Demo” businesses are made up. Only three things are real: the fuel price date, a business you signed up in this browser, and jobs you agreed as a captain in this browser. What you decide about that business happens on the trial site. Decisions about the Demo businesses reset when you reload the page.",
     "portAgents": "Port Agents",
     "own": "Signed up in this browser",
     "todo": {
@@ -1043,7 +1056,14 @@
     "verify": "Verify",
     "verifyName": "Verify {name}",
     "hide": "Take off the site",
-    "hideName": "Take {name} off the site"
+    "hideName": "Take {name} off the site",
+    "jobs": {
+      "title": "Jobs agreed through the site",
+      "text": "A captain picked one business's offer. You see who got the job, not the price or the captain.",
+      "count": "Last 30 days",
+      "latest": "Latest",
+      "when": "{days, plural, =0 {today} one {yesterday} other {# days ago}}"
+    }
   },
   "NotFound": {
     "title": "This page doesn't exist",

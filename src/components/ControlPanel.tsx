@@ -8,6 +8,8 @@ import {
   SAMPLE_BUSINESSES,
   SAMPLE_CAPTAIN_COUNTRIES,
   SAMPLE_CAPTAINS_JOINED,
+  SAMPLE_JOBS,
+  SAMPLE_JOBS_COUNT,
   SAMPLE_PAGES,
   SAMPLE_REQUESTS,
   SAMPLE_SOURCES,
@@ -16,7 +18,11 @@ import {
   type PanelStatus,
 } from "@/content/samplePanel";
 import type { Business, QuoteCategory } from "@/lib/business";
-import { setBusinessStatus, useStoredBusiness } from "@/lib/profilePreview";
+import {
+  setBusinessStatus,
+  useStoredBusiness,
+  useStoredRequests,
+} from "@/lib/profilePreview";
 
 const OWN_ID = "this-browser";
 const DAY = 24 * 60 * 60 * 1000;
@@ -96,6 +102,30 @@ function Panel({
       });
     else setDecisions((current) => ({ ...current, [id]: status }));
   }
+
+  // Only what was agreed with whom: not the price, the message or the captain.
+  const ownJobs = useStoredRequests().flatMap(
+    ({ category, offers, chosen }) => {
+      const offer = offers.find(({ id }) => id === chosen?.offerId);
+      return chosen && offer
+        ? [
+            {
+              category,
+              business: offer.from,
+              daysAgo: Math.max(
+                0,
+                Math.floor((now - Date.parse(chosen.at)) / DAY),
+              ),
+            },
+          ]
+        : [];
+    },
+  );
+  const jobs = [...ownJobs, ...SAMPLE_JOBS].sort(
+    (a, b) => a.daysAgo - b.daysAgo,
+  );
+  const jobsCount =
+    SAMPLE_JOBS_COUNT + ownJobs.filter(({ daysAgo }) => daysAgo < 30).length;
 
   const waiting = businesses
     .filter(({ status }) => status === "unverified")
@@ -226,6 +256,37 @@ function Panel({
             </div>
           ))}
         </dl>
+      </section>
+
+      <section>
+        <Heading title={t("jobs.title")} text={t("jobs.text")} />
+        <div className={`mt-5 ${card}`}>
+          <p className="text-sm text-ink-soft">{t("jobs.count")}</p>
+          <p className="mt-1 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            {format.number(jobsCount)}
+          </p>
+          <h3 className="mt-5 font-semibold text-ink">{t("jobs.latest")}</h3>
+          <ul className="mt-2">
+            {jobs.map((job, index) => (
+              <li
+                key={index}
+                className="flex flex-wrap items-baseline justify-between gap-x-6 border-t border-border-soft py-3"
+              >
+                <p className="min-w-0">
+                  <span className="font-semibold wrap-anywhere text-ink">
+                    {job.business}
+                  </span>{" "}
+                  <span className="text-ink-soft">
+                    · {categoryName(job.category)}
+                  </span>
+                </p>
+                <p className="text-sm text-ink-soft">
+                  {t("jobs.when", { days: job.daysAgo })}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section id="waiting" className="scroll-mt-28">

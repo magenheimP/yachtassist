@@ -1,11 +1,13 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { SAMPLE_OFFERS } from "@/content/sampleOffers";
 import {
   hasFullListing,
   isInCategory,
   type Business,
   type QuoteCategory,
+  type QuoteOffer,
   type QuoteRequest,
 } from "@/lib/business";
 import type { CoastTown } from "@/lib/coastTowns";
@@ -163,10 +165,22 @@ function read(): Stored {
           })
         : null,
       requests: Array.isArray(data.requests)
-        ? data.requests.filter(
-            ({ category }: QuoteRequest) =>
-              category === "portAgents" || isCategory(category),
-          )
+        ? data.requests
+            .filter(
+              ({ category }: QuoteRequest) =>
+                category === "portAgents" || isCategory(category),
+            )
+            // `offer` is from when a request could have only one.
+            .map(
+              ({
+                offer,
+                ...request
+              }: QuoteRequest & { offer?: QuoteOffer }) => ({
+                ...request,
+                offers:
+                  request.offers ?? (offer ? [{ ...offer, id: "own" }] : []),
+              }),
+            )
         : [],
       // `signedIn` is from before businesses could sign up.
       session:
@@ -225,6 +239,15 @@ export function useStoredBusiness(): Business | null | undefined {
     subscribe,
     () => read().business,
     () => undefined,
+  );
+}
+
+// Every request in this browser, for the control panel.
+export function useStoredRequests(): QuoteRequest[] {
+  return useSyncExternalStore(
+    subscribe,
+    () => read().requests,
+    () => EMPTY.requests,
   );
 }
 
@@ -317,7 +340,10 @@ export function deleteBusiness() {
 // ones if the captain asked for that. Returns
 // the name of the one that got it (null: nobody), or false if it wasn't saved.
 export function sendQuoteRequest(
-  request: Omit<QuoteRequest, "id" | "sentAt" | "delivered" | "offer"> & {
+  request: Omit<
+    QuoteRequest,
+    "id" | "sentAt" | "delivered" | "offers" | "chosen"
+  > & {
     category: QuoteCategory;
   },
 ): string | null | false {
@@ -338,6 +364,7 @@ export function sendQuoteRequest(
         id: crypto.randomUUID(),
         sentAt: new Date().toISOString(),
         delivered: receiver !== null,
+        offers: [],
       },
       ...stored.requests,
     ],
@@ -350,14 +377,42 @@ export function sendOffer(id: string, price: string, text: string) {
   const { business } = stored;
   if (!business) return false;
   const { name: from, verified, phone, email } = business;
+  return changeRequest(id, ({ offers }) => ({
+    offers: [
+      ...offers,
+      { id: crypto.randomUUID(), from, verified, phone, email, price, text },
+    ],
+  }));
+}
+
+function changeRequest(
+  id: string,
+  change: (request: QuoteRequest) => Partial<QuoteRequest>,
+) {
+  const stored = read();
   return write({
     ...stored,
     requests: stored.requests.map((request) =>
-      request.id === id
-        ? { ...request, offer: { from, verified, phone, email, price, text } }
+      // Once the captain has chosen, the job is closed.
+      request.id === id && !request.chosen
+        ? { ...request, ...change(request) }
         : request,
     ),
   });
+}
+
+// The captain agreed to this offer. On the real site this also tells the business
+// that got the job, the others who sent offers, and the partner's control panel.
+export function chooseOffer(requestId: string, offerId: string) {
+  return changeRequest(requestId, () => ({
+    chosen: { offerId, at: new Date().toISOString() },
+  }));
+}
+
+export function addSampleOffers(requestId: string) {
+  return changeRequest(requestId, ({ offers }) => ({
+    offers: [...offers, ...SAMPLE_OFFERS],
+  }));
 }
 
 export function saveProfile(profile: Profile) {

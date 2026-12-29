@@ -53,6 +53,19 @@ export type QuoteCategory = ContractorCategory | "portAgents";
 export const QUOTE_TIMES = ["asap", "thisWeek", "flexible"] as const;
 export type QuoteTime = (typeof QUOTE_TIMES)[number];
 
+export type QuoteOffer = {
+  id: string;
+  from: string;
+  verified?: boolean;
+  phone: string;
+  email: string;
+  price: string;
+  text: string;
+  // The same in English, for the captain.
+  translation?: { price: string; text: string };
+  sample?: boolean; // Made up, for the trial (src/content/sampleOffers.ts).
+};
+
 export type QuoteRequest = {
   id: string;
   sentAt: string;
@@ -70,16 +83,9 @@ export type QuoteRequest = {
   captain: { name: string; email: string; phone: string };
   // Whether a business with a full listing in the category was there to receive it.
   delivered: boolean;
-  offer?: {
-    from: string;
-    verified?: boolean;
-    phone: string;
-    email: string;
-    price: string;
-    text: string;
-    // The same in English, for the captain.
-    translation?: { price: string; text: string };
-  };
+  offers: QuoteOffer[];
+  // The offer the captain agreed to, which closes the job for everyone else.
+  chosen?: { offerId: string; at: string };
 };
 
 export function isInCategory(business: Business, category: QuoteCategory) {
