@@ -204,4 +204,5 @@ stigne ponuda.
 
 - Kad u kategoriji nema nikoga ko prima upite, upit zasad ne stiže nikome. Da stigne Milošu je
   ideja za kasnije. Do tada kapetanu treba jasno reći da niko nije primio upit.
-- Ko vidi profil kapetana: samo on ili i drugi (čeka se Miloš).
+- Ko vidi profil kapetana: samo on ili i drugi (čeka se Miloš). Isto važi za grad u kojem
+  se trenutno nalazi (`town`): sad ga vidi samo on, a firma ga dobije tek u upitu.

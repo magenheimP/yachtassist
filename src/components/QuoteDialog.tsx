@@ -140,7 +140,9 @@ function QuoteForm({
   const problemId = useId();
   const [yachtId, setYachtId] = useState(profile.yachts[0]?.id ?? "");
   const [problem, setProblem] = useState("");
-  const [place, setPlace] = useState("");
+  const [place, setPlace] = useState<string>(
+    profile.town === "away" ? "" : profile.town,
+  );
   const [time, setTime] = useState<QuoteTime>("asap");
   const [photos, setPhotos] = useState<string[]>([]);
   const [verifiedOnly, setVerifiedOnly] = useState(false);

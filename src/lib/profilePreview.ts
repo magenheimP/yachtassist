@@ -8,6 +8,7 @@ import {
   type QuoteCategory,
   type QuoteRequest,
 } from "@/lib/business";
+import type { CoastTown } from "@/lib/coastTowns";
 import { CONTRACTOR_CATEGORIES } from "@/lib/contractors";
 import type { BoatType } from "@/lib/signupOptions";
 import { TRIAL } from "@/lib/trial";
@@ -34,6 +35,8 @@ export type Yacht = {
 export type Profile = {
   name: string;
   country: string;
+  // Where they are now: "away" is outside Montenegro, "" not said.
+  town: CoastTown | "away" | "";
   about: string;
   email: string;
   phone: string;
@@ -89,6 +92,7 @@ export function newProfile(details: Partial<Profile> = {}): Profile {
   return {
     name: "",
     country: "",
+    town: "",
     about: "",
     email: "",
     phone: "",

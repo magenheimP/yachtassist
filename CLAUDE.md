@@ -163,7 +163,8 @@ This describes the partner's version. For what `dev` and the live site hide, see
   Still needed: real accounts (Phase 2) and a privacy notice.
 - **Log in** (`/log-in`, noindex) — trial: finds the browser's profile by email.
   The password field on both pages is a dummy; it's never read, sent or stored.
-- **Captain's profile** (`/profile`, noindex) — **trial version**: details, yachts,
+- **Captain's profile** (`/profile`, noindex) — **trial version**: details, the
+  town they're in now (`src/lib/coastTowns.ts`, also fills in quote requests), yachts,
   photos and saved contractors, with log in / log out, kept only in the browser's localStorage
   (`src/lib/profilePreview.ts`); nothing is sent to the server.
   Contractor cards have a Save button; the header's Sign up button becomes My

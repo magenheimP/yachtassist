@@ -5,9 +5,11 @@ import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { BusinessDashboard } from "@/components/BusinessDashboard";
+import { SelectField } from "@/components/CalculatorParts";
 import { ChevronDownIcon, InfoIcon } from "@/components/icons";
 import { ProfileForm } from "@/components/ProfileForm";
 import { QuoteRequestCard } from "@/components/QuoteRequestCard";
+import { COAST_TOWNS } from "@/lib/coastTowns";
 import { CONTRACTORS, type Contractor } from "@/lib/contractors";
 import {
   deleteProfile,
@@ -147,6 +149,7 @@ export function ProfileView() {
           </button>
         </div>
         <TrialNote />
+        <TownField profile={profile} />
 
         <div className="mt-10 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
           <div className="min-w-0 space-y-12">
@@ -303,6 +306,27 @@ function Fold({
       </summary>
       <div className="px-5 pt-1 pb-5">{children}</div>
     </details>
+  );
+}
+
+// Changes often, so it's picked right on the profile and saved at once.
+function TownField({ profile }: { profile: Profile }) {
+  const t = useTranslations("Profile.town");
+  return (
+    <section className="mt-8 max-w-md">
+      <SelectField
+        id="town"
+        label={t("label")}
+        placeholder={t("placeholder")}
+        value={profile.town}
+        onChange={(town) => saveProfile({ ...profile, town })}
+        options={[
+          ...COAST_TOWNS.map((town) => ({ value: town, label: town })),
+          { value: "away" as const, label: t("away") },
+        ]}
+      />
+      <p className="mt-2 text-sm text-ink-soft">{t("hint")}</p>
+    </section>
   );
 }
 

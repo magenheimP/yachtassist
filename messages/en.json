@@ -717,7 +717,13 @@
     },
     "quoteRequests": "My quote requests",
     "offersReceived": "{count, plural, =0 {No offers yet} one {# offer received} other {# offers received}}",
-    "savedText": "The ones you want to call, in one place."
+    "savedText": "The ones you want to call, in one place.",
+    "town": {
+      "label": "Where are you now?",
+      "placeholder": "Pick a town",
+      "away": "Not in Montenegro right now",
+      "hint": "Only you can see this. We fill it in for you when you request a quote."
+    }
   },
   "Business": {
     "verified": "Verified",
