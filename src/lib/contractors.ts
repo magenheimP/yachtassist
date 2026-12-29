@@ -1,9 +1,8 @@
 // The Contractors page (whoever works on the boat) and the Supplies & Shore
 // Services page (what you buy or need ashore) and the Transfers page, all grouped
-// by category. Built from the
-// Porto Montenegro contractor list (October 2026), with its catch-all "Small
-// work" section split into real trades and duplicate entries merged into one
-// contractor listed under several categories.
+// by category. From the partner's own list of contractors (October 2026), with its
+// catch-all "Small work" section split into real trades and duplicate entries
+// merged into one contractor listed under several categories.
 //
 // To add a contractor: add an entry below and list every category it belongs
 // to. Names, people, brands, phones, emails and addresses are proper nouns and

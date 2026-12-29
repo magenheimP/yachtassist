@@ -126,7 +126,7 @@ This describes the partner's version. For what `dev` and the live site hide, see
 - **Contractors** (`/contractors`) — local contractors by category. Only the
   categories show at first; tapping one opens its contractors, and a search field
   picks one or more categories to show. A static list in
-  `src/lib/contractors.ts` (from Porto Montenegro's contractor list), not the Phase 2 directory. It replaced the About page.
+  `src/lib/contractors.ts` (from the partner's own list of contractors), not the Phase 2 directory. It replaced the About page.
   Medical and Vet were removed on purpose (the partner, Dec 2026); Emergency Numbers
   took their place.
 - **Supplies & Shore Services** (`/supplies`) — what captains buy or need ashore:
