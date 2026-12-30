@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { CheckIcon } from "@/components/icons";
 import { ContractorDirectory } from "@/components/ContractorDirectory";
 import { InfoIcon } from "@/components/icons";
-import { WORK_CATEGORIES } from "@/lib/contractors";
+import { SHOWN_WORK_CATEGORIES } from "@/lib/contractors";
 import { TRIAL } from "@/lib/trial";
 
 export async function generateMetadata({
@@ -42,7 +42,7 @@ export default async function ContractorsPage({
           </p>
         )}
         <ContractorDirectory
-          categories={WORK_CATEGORIES}
+          categories={SHOWN_WORK_CATEGORIES}
           searchPlaceholder={t("search.placeholder")}
         />
         <p className="mt-6 text-ink-soft">

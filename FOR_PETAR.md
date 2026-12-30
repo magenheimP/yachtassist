@@ -231,6 +231,11 @@ svijetlim tekstom i providnim karticama. Ovo nije probna funkcija, pa se **vidi 
 admin je ostao svijetao. U novim komponentama koristi `bg-card`, `bg-panel` (meniji i
 prozori) i `text-accent`, ne `bg-white` i `text-cyan-700`.
 
+## Divers (Miloš, 30.12.2026)
+
+Nova kategorija u Contractors, zasad bez ijednog ronioca. Zato se na `dev` i `main` ne
+prikazuje dok ne dodamo prvog (`SHOWN_WORK_CATEGORIES`).
+
 ## Dje smo stali (Miloš, 29.12.2026)
 
 Sve što je Miloš do sada tražio je urađeno.

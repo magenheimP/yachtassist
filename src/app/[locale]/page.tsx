@@ -2,7 +2,7 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CheckIcon } from "@/components/icons";
 import { Link } from "@/i18n/navigation";
-import { WORK_CATEGORIES } from "@/lib/contractors";
+import { SHOWN_WORK_CATEGORIES } from "@/lib/contractors";
 import { HUB_HOME } from "@/lib/hub";
 import { TRIAL } from "@/lib/trial";
 
@@ -38,7 +38,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             {t("heroTitle")}
           </h1>
           <p className="mt-6 max-w-xl text-lg text-white/70">
-            {t("heroSubtitle", { count: WORK_CATEGORIES.length })}
+            {t("heroSubtitle", { count: SHOWN_WORK_CATEGORIES.length })}
           </p>
           {TRIAL && (
             <p className="mt-4 flex max-w-xl items-start gap-2.5 text-white">

@@ -1,3 +1,5 @@
+import { TRIAL } from "@/lib/trial";
+
 // The Contractors page (whoever works on the boat) and the Supplies & Shore
 // Services page (what you buy or need ashore) and the Transfers page, all grouped
 // by category. From the partner's own list of contractors (October 2026), with its
@@ -25,6 +27,7 @@ export const WORK_CATEGORIES = [
   "surveyors",
   "safety",
   "cleaning",
+  "divers",
   "guardinage",
 ] as const;
 
@@ -446,3 +449,9 @@ export function contractorsIn(category: ContractorCategory) {
     contractor.categories.includes(category),
   );
 }
+
+// What the Contractors page shows. A category with nobody in it yet (divers, for
+// now) is only in the trial, where contractors can sign up for it.
+export const SHOWN_WORK_CATEGORIES = WORK_CATEGORIES.filter(
+  (category) => TRIAL || contractorsIn(category).length > 0,
+);

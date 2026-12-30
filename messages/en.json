@@ -446,6 +446,10 @@
         "title": "Cleaning",
         "description": "Cleaning and polishing on board."
       },
+      "divers": {
+        "title": "Divers",
+        "description": "Underwater hull cleaning, propellers, anodes, and lost anchors."
+      },
       "guardinage": {
         "title": "Guardinage",
         "description": "Someone to look after the boat while you're away."
