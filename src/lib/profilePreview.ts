@@ -112,6 +112,7 @@ export function newProfile(details: Partial<Profile> = {}): Profile {
 function newBusiness(details: Partial<Business>): Business {
   return {
     kind: "contractor",
+    form: "",
     name: "",
     email: "",
     phone: "",
@@ -309,13 +310,15 @@ export function logOut() {
   return write({ ...read(), session: null });
 }
 
-// A new name, kind or category loses the Verified mark until checked again.
+// A new name, kind, form or category loses the Verified mark until checked again.
 export function saveBusiness(next: Business) {
   const stored = read();
   const before = stored.business;
   const sameIdentity =
     before?.name === next.name &&
     before.kind === next.kind &&
+    // Profiles from before this question can answer it and keep the mark.
+    (before.form === "" || before.form === next.form) &&
     [...before.categories].sort().join() === [...next.categories].sort().join();
   return write({
     ...stored,

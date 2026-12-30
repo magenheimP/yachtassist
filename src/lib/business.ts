@@ -13,6 +13,10 @@ import type { ContractorCategory } from "@/lib/contractors";
 export const BUSINESS_KINDS = ["contractor", "agent"] as const;
 export type BusinessKind = (typeof BUSINESS_KINDS)[number];
 
+// Plenty of them work alone, without a company (yacht cleaners, divers).
+export const BUSINESS_FORMS = ["individual", "company"] as const;
+export type BusinessForm = (typeof BUSINESS_FORMS)[number];
+
 // Place names, the same in every language.
 export const AREAS = ["Tivat", "Kotor", "Herceg Novi", "Budva", "Bar"] as const;
 export type Area = (typeof AREAS)[number];
@@ -22,6 +26,7 @@ export const MAX_REQUEST_PHOTOS = 3;
 
 export type Business = {
   kind: BusinessKind;
+  form: BusinessForm | ""; // Empty until they say.
   name: string;
   email: string;
   phone: string;

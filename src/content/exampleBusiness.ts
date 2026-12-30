@@ -26,6 +26,7 @@ const logo = `data:image/svg+xml,${encodeURIComponent(
 
 export const EXAMPLE_BUSINESS: Business = {
   kind: "contractor",
+  form: "company",
   name: "Example Marine Service",
   email: "info@example.com",
   phone: "+382 00 000 000",

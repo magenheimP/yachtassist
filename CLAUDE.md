@@ -171,7 +171,7 @@ This describes the partner's version. For what `dev` and the live site hide, see
   profile once a profile exists. Swap the storage for real accounts in Phase 2,
   before this goes to the live site.
 - **Business profile** (also `/profile`) — **trial version** for contractors and
-  port agents: profile form, and buttons that stand in for the admin (Verified) and
+  port agents, each an individual or a company (`form`): profile form, and buttons that stand in for the admin (Verified) and
   show how paid and unpaid work from 2028. It's listed right away on
   Contractors or Port Agents (`BusinessCard`). Rules in `src/lib/business.ts`.
 - **For contractors** (`/for-businesses`, noindex for now) — why and how contractors

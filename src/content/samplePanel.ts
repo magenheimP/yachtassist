@@ -1,4 +1,9 @@
-import type { Area, BusinessKind, QuoteCategory } from "@/lib/business";
+import type {
+  Area,
+  Business,
+  BusinessKind,
+  QuoteCategory,
+} from "@/lib/business";
 import type { ContractorCategory } from "@/lib/contractors";
 
 // TRIAL VERSION of the partner's control panel: every number, business and
@@ -11,6 +16,7 @@ export type PanelBusiness = {
   id: string;
   name: string;
   kind: BusinessKind;
+  form: Business["form"];
   categories: ContractorCategory[];
   areas: Area[];
   phone: string;
@@ -32,6 +38,7 @@ const demo = (
   id: `demo-${number}`,
   name,
   kind: "contractor",
+  form: "company",
   categories: [],
   areas: ["Tivat"],
   phone: `+382 00 000 0${String(number).padStart(2, "0")}`,
@@ -55,6 +62,7 @@ export const SAMPLE_BUSINESSES: PanelBusiness[] = [
     offers: 3,
   }),
   demo(2, "Demo Yacht Care", {
+    form: "individual",
     categories: ["guardinage", "cleaning"],
     areas: ["Herceg Novi"],
     about: "Winter care, weekly checks and cleaning.",

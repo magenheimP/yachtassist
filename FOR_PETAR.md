@@ -176,7 +176,8 @@ Pravilo je promijenjeno 28.12.2026. u 11:34; ranije se niko nije vidio bez odobr
 
 Za bazu: Verified, plaćanje i „skinut sa sajta“ su tri odvojene stvari. Vidljiv =
 nije skinut. Pun prikaz i upiti = vidljiv i `now < paid_until`. Podaci punog profila
-se čuvaju i kad ne plaća. Izmjena imena, vrste ili kategorije skida oznaku Verified
+se čuvaju i kad ne plaća. Polje `form` kaže da li je pružalac usluge pojedinac ili
+firma (Miloš, 30.12.2026); obavezno je i vidi se na kartici. Izmjena imena, vrste ili kategorije skida oznaku Verified
 do nove provjere; slike i opis ne.
 
 **Do kraja 2027. sajt je besplatan za sve**, pa cijena još ne postoji i plaćanje ti

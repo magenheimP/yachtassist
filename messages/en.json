@@ -619,7 +619,7 @@
       },
       "contractor": {
         "title": "I'm a contractor",
-        "description": "For businesses that work on yachts in Montenegro, and port agents."
+        "description": "For individuals and companies who work on yachts in Montenegro, and port agents."
       }
     },
     "emailLabel": "Email address",
@@ -633,7 +633,7 @@
     },
     "submit": {
       "captain": "Create my profile",
-      "contractor": "Create my business profile"
+      "contractor": "Create my profile"
     },
     "error": "This couldn't be saved in your browser. Please try again.",
     "note": "This is a trial version. Your profile is kept only in this browser, on this device.",
@@ -738,8 +738,8 @@
       "contractor": "Contractor",
       "agent": "Port agent"
     },
-    "createTitle": "Create your business profile",
-    "editTitle": "Edit your business profile",
+    "createTitle": "Create your profile",
+    "editTitle": "Edit your profile",
     "createIntro": "Your profile goes on the site as soon as you publish it. Then we call you to check who you are and what you do, and you get the Verified mark.",
     "edit": "Edit profile",
     "stages": {
@@ -781,37 +781,55 @@
     "previewTitle": "How captains see you",
     "logOut": "Log out",
     "delete": "Delete profile",
-    "deleteConfirm": "Delete your business profile from this browser? This can't be undone.",
+    "deleteConfirm": "Delete your profile from this browser? This can't be undone.",
     "form": {
       "kind": "What are you?",
       "categories": "What do you do? Pick all that apply",
-      "name": "Business name",
+      "name": {
+        "individual": "Your name",
+        "company": "Business name"
+      },
       "email": "Email",
       "phone": "Phone",
       "whatsapp": "This number is on WhatsApp",
       "website": "Website (optional)",
-      "logo": "Logo",
-      "about": "About your business",
+      "logo": {
+        "individual": "Your photo or logo",
+        "company": "Logo"
+      },
+      "about": {
+        "individual": "About you and your work",
+        "company": "About your business"
+      },
       "aboutPlaceholder": "What you do, for how long, and what you're best at",
       "areas": "Where you work",
       "brands": "Brands you work with",
       "brandsPlaceholder": "e.g. Volvo Penta, Yanmar",
       "languages": "Languages",
       "languagesPlaceholder": "e.g. English, Italian",
-      "urgent": "We take urgent calls, also at night and on weekends",
+      "urgent": {
+        "individual": "I take urgent calls, also at night and on weekends",
+        "company": "We take urgent calls, also at night and on weekends"
+      },
       "photos": "Photos of your work",
       "submit": "Publish my profile",
-      "recheckNote": "If you change the business name or what you do, you lose the Verified mark until we've called you again.",
+      "recheckNote": "If you change your name, what you do, or whether you're an individual or a company, you lose the Verified mark until we've called you again.",
       "errors": {
+        "form": "Choose individual or company.",
         "category": "Pick at least one thing you do.",
         "website": "That website address doesn't look right."
-      }
+      },
+      "form": "Do you work as an individual or a company?"
     },
     "isVerified": "You're Verified: captains see the mark next to your name.",
     "notVerified": "You're not Verified yet. We'll call you to check who you are and what you do, and then captains see the mark next to your name.",
     "missedMark": "{count, plural, one {You missed # request that went to Verified businesses only.} other {You missed # requests that went to Verified businesses only.}} We'll call you to check who you are, and then you get those too.",
     "unanswered": "{count, plural, one {# is} other {# are}} waiting for your offer",
-    "requestsText": "Jobs captains asked for in your categories"
+    "requestsText": "Jobs captains asked for in your categories",
+    "forms": {
+      "individual": "Individual",
+      "company": "Company"
+    }
   },
   "Quotes": {
     "button": "Request a quote",
@@ -936,7 +954,7 @@
     "steps": {
       "signUp": {
         "title": "Create your profile",
-        "text": "Tell captains what you do and add a few photos."
+        "text": "As an individual or a company. Tell captains what you do and add a few photos."
       },
       "live": {
         "title": "You're on the site",

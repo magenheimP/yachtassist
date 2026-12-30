@@ -7,6 +7,7 @@ import { PhotoField, PhotosField } from "@/components/PhotoField";
 import { TextField } from "@/components/TextField";
 import {
   AREAS,
+  BUSINESS_FORMS,
   BUSINESS_KINDS,
   cleanWebsite,
   MAX_WORK_PHOTOS,
@@ -30,9 +31,11 @@ export function BusinessForm({
   const common = useTranslations("Profile.form");
   const aboutId = useId();
   const [draft, setDraft] = useState(business);
-  const [error, setError] = useState<"category" | "website" | "save" | null>(
-    null,
-  );
+  // A person is asked about themselves, not "your business".
+  const wording = draft.form === "individual" ? "individual" : "company";
+  const [error, setError] = useState<
+    "form" | "category" | "website" | "save" | null
+  >(null);
 
   function set(changes: Partial<Business>) {
     setDraft((current) => ({ ...current, ...changes }));
@@ -42,6 +45,7 @@ export function BusinessForm({
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const isAgent = draft.kind === "agent";
+    if (!draft.form) return setError("form");
     if (!isAgent && draft.categories.length === 0) return setError("category");
     const website = cleanWebsite(draft.website);
     if (draft.website.trim() && !website) return setError("website");
@@ -67,6 +71,17 @@ export function BusinessForm({
         onToggle={(kind) => set({ kind })}
       />
 
+      <Choices
+        type="radio"
+        label={t("form.form")}
+        options={BUSINESS_FORMS.map((value) => ({
+          value,
+          label: t(`forms.${value}`),
+        }))}
+        selected={draft.form ? [draft.form] : []}
+        onToggle={(form) => set({ form })}
+      />
+
       {draft.kind === "contractor" && (
         <Choices
           type="checkbox"
@@ -84,10 +99,10 @@ export function BusinessForm({
 
       <div className="grid gap-5 sm:grid-cols-2">
         <TextField
-          label={t("form.name")}
+          label={t(`form.name.${wording}`)}
           required
           pattern=".*\S.*"
-          autoComplete="organization"
+          autoComplete={wording === "individual" ? "name" : "organization"}
           value={draft.name}
           onChange={(event) => set({ name: event.target.value })}
         />
@@ -126,7 +141,7 @@ export function BusinessForm({
       </div>
 
       <PhotoField
-        label={t("form.logo")}
+        label={t(`form.logo.${wording}`)}
         photo={draft.logo}
         maxSize={300}
         onChange={(logo) => set({ logo })}
@@ -134,7 +149,7 @@ export function BusinessForm({
 
       <div>
         <label htmlFor={aboutId} className={fieldLabel}>
-          {t("form.about")}
+          {t(`form.about.${wording}`)}
         </label>
         <textarea
           id={aboutId}
@@ -170,7 +185,7 @@ export function BusinessForm({
         />
       </div>
       <Check
-        label={t("form.urgent")}
+        label={t(`form.urgent.${wording}`)}
         checked={draft.urgent}
         onChange={(urgent) => set({ urgent })}
       />

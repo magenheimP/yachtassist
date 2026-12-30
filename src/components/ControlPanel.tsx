@@ -45,11 +45,13 @@ const isIn = (business: PanelBusiness, category: QuoteCategory) =>
     : business.categories.includes(category);
 
 function fromBrowser(business: Business): PanelBusiness {
-  const { name, kind, areas, phone, email, about, verified, hidden } = business;
+  const { name, kind, form, areas, phone, email, about, verified, hidden } =
+    business;
   return {
     id: OWN_ID,
     name,
     kind,
+    form,
     categories: kind === "agent" ? [] : business.categories,
     areas,
     phone,
@@ -576,12 +578,17 @@ function useCategoryName() {
 }
 
 function Work({ business }: { business: PanelBusiness }) {
+  const t = useTranslations("Business.forms");
   const categoryName = useCategoryName();
   const what =
     business.kind === "agent"
       ? [categoryName("portAgents")]
       : business.categories.map(categoryName);
-  return [what.join(", "), business.areas.join(", ")]
+  return [
+    business.form && t(business.form),
+    what.join(", "),
+    business.areas.join(", "),
+  ]
     .filter(Boolean)
     .join(" · ");
 }

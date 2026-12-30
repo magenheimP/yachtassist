@@ -55,6 +55,11 @@ export function BusinessCard({
           </h3>
           <p className="mt-1.5 flex flex-wrap gap-1.5 text-xs font-semibold empty:hidden">
             {business.verified && <VerifiedMark />}
+            {business.form && (
+              <span className="rounded-full bg-surface-alt px-2.5 py-1 text-ink-soft">
+                {t(`forms.${business.form}`)}
+              </span>
+            )}
             {full && business.after2027 && (
               <span className="rounded-full bg-cyan-400 px-2.5 py-1 text-navy-900">
                 {t("featured")}
