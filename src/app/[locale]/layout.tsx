@@ -4,6 +4,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { BusinessFooter, BusinessSwitch } from "@/components/BusinessSite";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { HideOnHome } from "@/components/HideOnHome";
@@ -82,7 +83,9 @@ export default async function LocaleLayout({
           <SiteNav />
           <main className="flex flex-1 flex-col">{children}</main>
           <HideOnHome>
-            <SiteFooter />
+            <BusinessSwitch business={<BusinessFooter />}>
+              <SiteFooter />
+            </BusinessSwitch>
           </HideOnHome>
         </NextIntlClientProvider>
       </body>

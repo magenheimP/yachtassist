@@ -236,6 +236,13 @@ prozori) i `text-accent`, ne `bg-white` i `text-cyan-700`.
 Nova kategorija u Contractors, zasad bez ijednog ronioca. Zato se na `dev` i `main` ne
 prikazuje dok ne dodamo prvog (`SHOWN_WORK_CATEGORIES`).
 
+## Jednostavan sajt za kontraktore i agente (Miloš, 30.12.2026, na probi)
+
+Prijavljen kontraktor ili agent ne vidi menije ni cijenu goriva, nego samo svoje upite,
+profil i vrijeme. Početna ga vodi na profil. Ostale stranice nisu zaključane. Miloš još
+odlučuje da li ostaje. Sve je u jednom commitu („Give signed-in contractors a simpler
+site“), pa se vraća sa `git revert`. Kod: `src/lib/businessView.ts`, `BusinessSite.tsx`.
+
 ## Dje smo stali (Miloš, 29.12.2026)
 
 Sve što je Miloš do sada tražio je urađeno.

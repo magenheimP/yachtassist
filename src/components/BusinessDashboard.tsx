@@ -1,17 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { BusinessCard } from "@/components/BusinessCard";
 import { BusinessForm } from "@/components/BusinessForm";
+import { openRequests, REQUESTS_ID } from "@/components/BusinessSite";
 import { Fold } from "@/components/Fold";
 import { QuoteRequestCard } from "@/components/QuoteRequestCard";
 import {
   hasFullListing,
   isInCategory,
+  unansweredRequests,
   type Business,
   type QuoteRequest,
 } from "@/lib/business";
+import { setCaptainView } from "@/lib/businessView";
 import {
   deleteBusiness,
   logOut,
@@ -23,8 +26,9 @@ const heading = "text-2xl font-medium tracking-tight text-ink";
 const outline =
   "min-h-11 rounded-full border border-accent bg-card px-5 text-sm font-semibold text-accent transition-colors hover:bg-cyan-50";
 
-// The profile page of a signed-in contractor or port agent: where they stand
-// (on the site, verified or not, and from 2028 paid or not), their quote requests, and how captains see them.
+// The page of a signed-in contractor or port agent: their quote requests, where they
+// stand (on the site, verified or not, and from 2028 paid or not), and how captains
+// see them.
 export function BusinessDashboard({
   business,
   requests,
@@ -34,6 +38,11 @@ export function BusinessDashboard({
 }) {
   const t = useTranslations("Business");
   const [editing, setEditing] = useState(false);
+  useEffect(() => {
+    // Back on their own page: the simple site again.
+    setCaptainView(false);
+    if (window.location.hash === `#${REQUESTS_ID}`) openRequests();
+  }, []);
   const { verified, hidden, paid, after2027 } = business;
   const full = hasFullListing(business);
   const stage = hidden
@@ -72,10 +81,7 @@ export function BusinessDashboard({
   }
 
   const received = requests.filter((request) => request.delivered);
-  // Open jobs this business hasn't sent an offer for (sample offers aren't its own).
-  const unanswered = received.filter(
-    ({ offers, chosen }) => !chosen && !offers.some(({ sample }) => !sample),
-  ).length;
+  const unanswered = unansweredRequests(requests).length;
   const undelivered = requests.filter(
     (request) => !request.delivered && isInCategory(business, request.category),
   );
@@ -100,64 +106,13 @@ export function BusinessDashboard({
             {t("edit")}
           </button>
         </div>
-
-        <section
-          aria-live="polite"
-          className="mt-8 rounded-2xl border border-border-soft bg-surface-alt p-6"
-        >
-          <h2 className="text-xl font-semibold text-ink">
-            {t(`stages.${stage}.title`)}
-          </h2>
-          <p className="mt-2 leading-relaxed text-ink-soft">
-            {t(`stages.${stage}.text`)}
-          </p>
-          {!hidden && (
-            <p className="mt-3 leading-relaxed text-ink">
-              {verified ? t("isVerified") : t("notVerified")}
-            </p>
-          )}
-        </section>
-
-        {/* Stands in for the partner's admin and for payment. */}
-        <section className="mt-4 rounded-2xl border border-dashed border-ink-soft/40 p-6">
-          <h2 className="font-semibold text-ink">{t("trial.title")}</h2>
-          <p className="mt-1 text-sm leading-relaxed text-ink-soft">
-            {t("trial.text")}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setBusinessStatus({ verified: !verified })}
-              className={outline}
-            >
-              {verified ? t("trial.unverify") : t("trial.verify")}
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                setBusinessStatus({ after2027: !after2027, paid: false })
-              }
-              className={outline}
-            >
-              {after2027 ? t("trial.to2027") : t("trial.to2028")}
-            </button>
-            {after2027 && (
-              <button
-                type="button"
-                onClick={() => setBusinessStatus({ paid: !paid })}
-                className={outline}
-              >
-                {paid ? t("trial.expire") : t("trial.pay")}
-              </button>
-            )}
-          </div>
-        </section>
       </div>
 
       {!hidden && (
         <section>
           {full || received.length > 0 ? (
             <Fold
+              id={REQUESTS_ID}
               title={t("requests")}
               text={
                 unanswered > 0
@@ -198,6 +153,23 @@ export function BusinessDashboard({
         </section>
       )}
 
+      <section
+        aria-live="polite"
+        className="rounded-2xl border border-border-soft bg-surface-alt p-6"
+      >
+        <h2 className="text-xl font-semibold text-ink">
+          {t(`stages.${stage}.title`)}
+        </h2>
+        <p className="mt-2 leading-relaxed text-ink-soft">
+          {t(`stages.${stage}.text`)}
+        </p>
+        {!hidden && (
+          <p className="mt-3 leading-relaxed text-ink">
+            {verified ? t("isVerified") : t("notVerified")}
+          </p>
+        )}
+      </section>
+
       <section>
         <h2 className={heading}>{t("previewTitle")}</h2>
         <p className="mt-2 leading-relaxed text-ink-soft">
@@ -209,6 +181,41 @@ export function BusinessDashboard({
             <BusinessCard business={{ ...business, paid: true }} />
           )}
         </ul>
+      </section>
+
+      {/* Stands in for the partner's admin and for payment. */}
+      <section className="rounded-2xl border border-dashed border-ink-soft/40 p-6">
+        <h2 className="font-semibold text-ink">{t("trial.title")}</h2>
+        <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+          {t("trial.text")}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setBusinessStatus({ verified: !verified })}
+            className={outline}
+          >
+            {verified ? t("trial.unverify") : t("trial.verify")}
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              setBusinessStatus({ after2027: !after2027, paid: false })
+            }
+            className={outline}
+          >
+            {after2027 ? t("trial.to2027") : t("trial.to2028")}
+          </button>
+          {after2027 && (
+            <button
+              type="button"
+              onClick={() => setBusinessStatus({ paid: !paid })}
+              className={outline}
+            >
+              {paid ? t("trial.expire") : t("trial.pay")}
+            </button>
+          )}
+        </div>
       </section>
 
       <section className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border-soft pt-6">

@@ -110,3 +110,10 @@ export function cleanWebsite(value: string) {
     return "";
   }
 }
+
+// Open jobs a business hasn't sent an offer for (sample offers aren't its own).
+export const unansweredRequests = (requests: QuoteRequest[]) =>
+  requests.filter(
+    ({ delivered, offers, chosen }) =>
+      delivered && !chosen && !offers.some(({ sample }) => !sample),
+  );

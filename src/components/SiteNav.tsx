@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { AccountLink } from "@/components/AccountLink";
+import { BusinessHeader, BusinessSwitch } from "@/components/BusinessSite";
 import { HeaderMenu } from "@/components/HeaderMenu";
 import { FuelPriceBadge } from "@/components/FuelPriceBadge";
 import { HeaderShell } from "@/components/HeaderShell";
@@ -30,25 +31,29 @@ export function SiteNav() {
             accentClassName="text-accent on-photo:text-cyan-300"
           />
         </Link>
-        <ul className="ml-auto hidden items-center gap-6 text-[13px] text-ink lg:flex xl:gap-9 on-photo:text-white">
-          {/* The site's three parts. Contact is in the footer. */}
-          {HEADER_MENUS.map((menu) => (
-            <li key={menu}>
-              <HeaderMenu menu={menu} triggerClassName={navItem} />
-            </li>
-          ))}
-          {!TRIAL && (
-            <li>
-              <NavLink href="/community" className={navItem}>
-                {t("community")}
-              </NavLink>
-            </li>
-          )}
-        </ul>
-        <FuelPriceBadge className="ml-auto lg:ml-2 xl:ml-6" />
-        <WeatherBadge />
-        <AccountLink placement="header" />
-        <MobileMenu />
+        <BusinessSwitch
+          business={<BusinessHeader weather={<WeatherBadge />} />}
+        >
+          <ul className="ml-auto hidden items-center gap-6 text-[13px] text-ink lg:flex xl:gap-9 on-photo:text-white">
+            {/* The site's three parts. Contact is in the footer. */}
+            {HEADER_MENUS.map((menu) => (
+              <li key={menu}>
+                <HeaderMenu menu={menu} triggerClassName={navItem} />
+              </li>
+            ))}
+            {!TRIAL && (
+              <li>
+                <NavLink href="/community" className={navItem}>
+                  {t("community")}
+                </NavLink>
+              </li>
+            )}
+          </ul>
+          <FuelPriceBadge className="ml-auto lg:ml-2 xl:ml-6" />
+          <WeatherBadge />
+          <AccountLink placement="header" />
+          <MobileMenu />
+        </BusinessSwitch>
       </nav>
     </HeaderShell>
   );

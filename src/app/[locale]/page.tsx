@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { BusinessHomeRedirect } from "@/components/BusinessSite";
 import { CheckIcon } from "@/components/icons";
 import { Link } from "@/i18n/navigation";
 import { SHOWN_WORK_CATEGORIES } from "@/lib/contractors";
@@ -16,6 +17,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
+      <BusinessHomeRedirect />
       {/* Background photo (Bay of Kotor, Perast islands), fixed to the full
           viewport so it also runs behind the header. Decorative: no alt. */}
       <div className="fixed inset-0 bg-navy-900">

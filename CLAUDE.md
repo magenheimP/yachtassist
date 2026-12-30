@@ -174,6 +174,9 @@ This describes the partner's version. For what `dev` and the live site hide, see
   port agents, each an individual or a company (`form`): profile form, and buttons that stand in for the admin (Verified) and
   show how paid and unpaid work from 2028. It's listed right away on
   Contractors or Port Agents (`BusinessCard`). Rules in `src/lib/business.ts`.
+  While signed in they get a simpler site (on trial, the partner, 30 Dec 2026): a header
+  with their requests, profile, weather and log out, and `/` goes to `/profile`
+  (`src/lib/businessView.ts`, `BusinessSite.tsx`).
 - **For contractors** (`/for-businesses`, noindex for now) — why and how contractors
   and port agents get listed. Linked in the footer; the partner sends it to them.
 - **Control panel** (`/control`, noindex, not linked anywhere) — **trial version**

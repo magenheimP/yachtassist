@@ -3,18 +3,23 @@ import { ChevronDownIcon } from "@/components/icons";
 
 // A section that opens on a tap, like the categories on Contractors.
 export function Fold({
+  id,
   title,
   text,
   count,
   children,
 }: {
+  id?: string;
   title: string;
   text: string;
   count: number;
   children: ReactNode;
 }) {
   return (
-    <details className="group rounded-2xl border border-border-soft bg-card transition-colors open:bg-surface-alt hover:border-cyan-300">
+    <details
+      id={id}
+      className="group scroll-mt-24 rounded-2xl border border-border-soft bg-card transition-colors open:bg-surface-alt hover:border-cyan-300"
+    >
       <summary className="flex cursor-pointer list-none items-center gap-4 rounded-2xl px-5 py-4 focus-visible:ring-4 focus-visible:ring-cyan-500/20 focus-visible:outline-none [&::-webkit-details-marker]:hidden">
         <div className="min-w-0 flex-1">
           <h2 className="text-lg font-semibold tracking-tight text-ink">

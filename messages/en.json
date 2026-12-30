@@ -28,12 +28,16 @@
     "forumDescription": "Ask a question and read the answers any time.",
     "chat": "Live Chat",
     "chatDescription": "Talk to captains who are online now.",
-    "weather": "Weather & Wind"
+    "weather": "Weather & Wind",
+    "quoteRequests": "Quote requests",
+    "logOut": "Log out",
+    "waiting": "{count} waiting for your offer"
   },
   "Footer": {
     "tagline": "Independent yachting information for Montenegro.",
     "rights": "All rights reserved.",
-    "more": "More"
+    "more": "More",
+    "captainView": "See the site as captains do"
   },
   "Newsletter": {
     "heading": "Stay current",
