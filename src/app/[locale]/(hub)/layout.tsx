@@ -16,9 +16,9 @@ export default async function HubLayout({
 
   return (
     <div>
-      <div className="border-b border-border-soft bg-surface-alt">
+      <div>
         <div className="mx-auto max-w-3xl px-6 py-6 sm:py-10">
-          <p className="text-xs font-semibold tracking-[0.14em] text-cyan-600 uppercase sm:text-sm sm:tracking-[0.2em]">
+          <p className="text-xs font-semibold tracking-[0.14em] text-accent uppercase sm:text-sm sm:tracking-[0.2em]">
             {t("kicker")}
           </p>
           <HubTabs className="mt-4 sm:mt-6" />

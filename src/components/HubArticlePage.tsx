@@ -45,7 +45,7 @@ export async function HubArticlePage({
   return (
     <HubPage title={article?.title ?? t("title")} intro={t("intro")}>
       {article && (
-        <div className="mt-10 border-t border-border-soft pt-10">
+        <div className="mt-8 rounded-2xl border border-border-soft bg-card p-5 max-sm:-mx-3 sm:mt-10 sm:p-9">
           <ArticleContents body={article.body} />
           <ArticleBody body={article.body} />
         </div>
@@ -70,7 +70,7 @@ export async function HubSoonPage({
   return (
     <HubPage title={t("title")} intro={t("intro")}>
       <p className="mt-10 flex gap-3 rounded-2xl bg-surface-alt px-5 py-4 text-sm leading-relaxed text-ink-soft">
-        <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-cyan-600" />
+        <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
         <span>{hub("soonNote")}</span>
       </p>
     </HubPage>

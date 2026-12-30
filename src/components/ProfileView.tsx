@@ -24,11 +24,11 @@ import {
 
 const heading = "text-2xl font-medium tracking-tight text-ink";
 const primary =
-  "inline-flex min-h-12 items-center rounded-full bg-cyan-700 px-7 font-semibold text-white transition-colors hover:bg-cyan-800";
+  "inline-flex min-h-12 items-center rounded-full bg-cyan-400 px-7 font-semibold text-navy-900 transition-colors hover:bg-cyan-300";
 const outline =
-  "inline-flex min-h-11 items-center rounded-full border border-cyan-700 bg-white px-5 text-sm font-semibold text-cyan-700 transition-colors hover:bg-cyan-50";
+  "inline-flex min-h-11 items-center rounded-full border border-accent bg-card px-5 text-sm font-semibold text-accent transition-colors hover:bg-cyan-50";
 const textLink =
-  "inline-flex min-h-11 items-center font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600";
+  "inline-flex min-h-11 items-center font-semibold text-accent underline decoration-accent/40 underline-offset-2 hover:text-ink";
 
 // The profile page: the captain's, or BusinessDashboard for a contractor or
 // port agent. Trial version, kept in the browser (see
@@ -118,7 +118,7 @@ export function ProfileView() {
 
       <div className="mx-auto max-w-6xl px-6 pb-16">
         <div className="flex flex-wrap items-end gap-x-7 gap-y-4">
-          <div className="relative -mt-16 flex h-32 w-32 shrink-0 items-center justify-center overflow-hidden rounded-full border-[6px] border-white bg-cyan-100 text-5xl text-cyan-800 uppercase sm:-mt-20 sm:h-40 sm:w-40">
+          <div className="relative -mt-16 flex h-32 w-32 shrink-0 items-center justify-center overflow-hidden rounded-full border-[6px] border-navy-900 bg-cyan-100 text-5xl text-accent uppercase sm:-mt-20 sm:h-40 sm:w-40">
             {profile.photo ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -294,7 +294,7 @@ function Fold({
   children: ReactNode;
 }) {
   return (
-    <details className="group rounded-2xl border border-border-soft bg-white transition-colors open:bg-surface-alt hover:border-cyan-300">
+    <details className="group rounded-2xl border border-border-soft bg-card transition-colors open:bg-surface-alt hover:border-cyan-300">
       <summary className="flex cursor-pointer list-none items-center gap-4 rounded-2xl px-5 py-4 focus-visible:ring-4 focus-visible:ring-cyan-500/20 focus-visible:outline-none [&::-webkit-details-marker]:hidden">
         <div className="min-w-0 flex-1">
           <h2 className="text-lg font-semibold tracking-tight text-ink">
@@ -302,10 +302,10 @@ function Fold({
           </h2>
           <p className="mt-0.5 text-sm text-ink-soft">{text}</p>
         </div>
-        <span className="rounded-full bg-cyan-50 px-2.5 py-1 text-xs font-semibold text-cyan-800">
+        <span className="rounded-full bg-cyan-50 px-2.5 py-1 text-xs font-semibold text-accent">
           {count}
         </span>
-        <ChevronDownIcon className="h-5 w-5 shrink-0 text-cyan-600 transition-transform group-open:rotate-180" />
+        <ChevronDownIcon className="h-5 w-5 shrink-0 text-accent transition-transform group-open:rotate-180" />
       </summary>
       <div className="px-5 pt-1 pb-5">{children}</div>
     </details>
@@ -337,7 +337,7 @@ function TrialNote() {
   const t = useTranslations("Profile");
   return (
     <p className="mt-8 flex gap-3 rounded-2xl bg-cyan-50 px-5 py-4 text-sm leading-relaxed text-ink-soft">
-      <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-cyan-700" />
+      <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
       <span>{t("trialNote")}</span>
     </p>
   );

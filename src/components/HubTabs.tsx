@@ -7,7 +7,7 @@ import { Dropdown } from "@/components/Dropdown";
 
 export function SoonPill({ label }: { label: string }) {
   return (
-    <span className="rounded-full bg-cyan-50 px-1.5 py-0.5 text-[10px] leading-none font-semibold tracking-wide text-cyan-700 uppercase">
+    <span className="rounded-full bg-cyan-50 px-1.5 py-0.5 text-[10px] leading-none font-semibold tracking-wide text-accent uppercase">
       {label}
     </span>
   );
@@ -36,7 +36,7 @@ export function HubTabs({ className }: { className?: string }) {
           icon: section.icon,
         }))}
         className="sm:hidden"
-        buttonClassName="rounded-xl border border-border-soft bg-white px-4 py-3 text-[15px] font-semibold text-ink focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/10 focus:outline-none"
+        buttonClassName="rounded-xl border border-border-soft bg-card px-4 py-3 text-[15px] font-semibold text-ink focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/10 focus:outline-none"
       />
 
       <ul className="hidden flex-wrap gap-2 sm:flex">
@@ -49,12 +49,12 @@ export function HubTabs({ className }: { className?: string }) {
                 aria-current={active ? "page" : undefined}
                 className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap transition-colors ${
                   active
-                    ? "border-cyan-600 bg-cyan-600 text-white"
-                    : "border-border-soft bg-white text-ink-soft hover:border-cyan-300 hover:text-ink"
+                    ? "border-accent bg-cyan-400 text-navy-900"
+                    : "border-border-soft bg-card text-ink-soft hover:border-cyan-300 hover:text-ink"
                 }`}
               >
                 <section.icon
-                  className={`h-4 w-4 ${active ? "" : "text-cyan-600"}`}
+                  className={`h-4 w-4 ${active ? "" : "text-accent"}`}
                 />
                 {t(`${section.key}Tab`)}
               </Link>

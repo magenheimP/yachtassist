@@ -44,13 +44,13 @@ export function SignUpForm() {
 
   if (preview?.profile || preview?.business) {
     return (
-      <div className="rounded-2xl border border-border-soft bg-white p-6 sm:p-8">
+      <div className="rounded-2xl border border-border-soft bg-card p-6 sm:p-8">
         <h2 className="text-2xl font-medium tracking-tight text-ink">
           {t("alreadyTitle")}
         </h2>
         <Link
           href="/profile"
-          className="mt-5 inline-flex min-h-12 items-center rounded-full bg-cyan-700 px-7 font-semibold text-white transition-colors hover:bg-cyan-800"
+          className="mt-5 inline-flex min-h-12 items-center rounded-full bg-cyan-400 px-7 font-semibold text-navy-900 transition-colors hover:bg-cyan-300"
         >
           {t("openProfile")}
         </Link>
@@ -70,7 +70,7 @@ export function SignUpForm() {
             return (
               <label
                 key={value}
-                className="flex cursor-pointer items-start gap-4 rounded-2xl border border-border-soft bg-white p-5 transition hover:border-cyan-300 has-[:checked]:border-cyan-600 has-[:checked]:bg-cyan-50 has-[:checked]:ring-1 has-[:checked]:ring-cyan-600 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-cyan-500/30 sm:flex-col sm:p-6"
+                className="flex cursor-pointer items-start gap-4 rounded-2xl border border-border-soft bg-card p-5 transition hover:border-cyan-300 has-[:checked]:border-accent has-[:checked]:bg-cyan-50 has-[:checked]:ring-1 has-[:checked]:ring-accent has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-cyan-500/30 sm:flex-col sm:p-6"
               >
                 <input
                   type="radio"
@@ -80,7 +80,7 @@ export function SignUpForm() {
                   onChange={() => setRole(value)}
                   className="sr-only"
                 />
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-cyan-400 to-cyan-600 text-white">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-cyan-300 to-cyan-500 text-navy-900">
                   <Icon className="h-6 w-6" />
                 </span>
                 <span>
@@ -98,7 +98,7 @@ export function SignUpForm() {
       </fieldset>
 
       {role && (
-        <div className="mt-8 space-y-5 rounded-2xl border border-border-soft bg-white p-5 sm:p-7">
+        <div className="mt-8 space-y-5 rounded-2xl border border-border-soft bg-card p-5 sm:p-7">
           <div>
             <label htmlFor="sign-up-email" className={fieldLabel}>
               {t("emailLabel")}
@@ -136,7 +136,7 @@ export function SignUpForm() {
 
           <button
             type="submit"
-            className="min-h-12 w-full rounded-full bg-cyan-700 px-8 py-3 font-semibold text-white transition-colors hover:bg-cyan-800 focus-visible:ring-4 focus-visible:ring-cyan-500/40 focus-visible:outline-none sm:w-auto"
+            className="min-h-12 w-full rounded-full bg-cyan-400 px-8 py-3 font-semibold text-navy-900 transition-colors hover:bg-cyan-300 focus-visible:ring-4 focus-visible:ring-cyan-500/40 focus-visible:outline-none sm:w-auto"
           >
             {t(`submit.${role}`)}
           </button>
@@ -153,7 +153,7 @@ export function SignUpForm() {
           link: (chunks) => (
             <Link
               href="/log-in"
-              className="font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+              className="font-semibold text-accent underline decoration-accent/40 underline-offset-2 hover:text-ink"
             >
               {chunks}
             </Link>

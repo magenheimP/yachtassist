@@ -42,7 +42,7 @@ export function MobileMenu() {
   const item = (active: boolean) =>
     `flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-[15px] font-medium transition-colors ${
       active
-        ? "bg-surface-alt text-cyan-700 on-photo:bg-white/10 on-photo:text-cyan-300"
+        ? "bg-surface-alt text-accent on-photo:bg-white/10 on-photo:text-cyan-300"
         : "text-ink hover:bg-surface-alt on-photo:text-white on-photo:hover:bg-white/10"
     }`;
 
@@ -83,7 +83,7 @@ export function MobileMenu() {
         hidden={!open}
         // 100% is the header's height here, so the panel never runs past the
         // bottom of the screen.
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto border-b border-border-soft bg-white shadow-xl shadow-navy-900/10 on-photo:border-white/15 on-photo:bg-navy-900/90 on-photo:backdrop-blur-xl"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto border-b border-border-soft bg-panel shadow-xl shadow-navy-900/10 on-photo:border-white/15 on-photo:bg-navy-900/95 on-photo:backdrop-blur-xl"
       >
         <div className="mx-auto max-w-3xl px-4 py-4 sm:px-8">
           <ul>
@@ -119,7 +119,7 @@ export function MobileMenu() {
                             onClick={() => setOpen(false)}
                             className={item(active)}
                           >
-                            <Icon className="h-5 w-5 shrink-0 text-cyan-600 on-photo:text-cyan-300" />
+                            <Icon className="h-5 w-5 shrink-0 text-accent on-photo:text-cyan-300" />
                             <span className="min-w-0">{label}</span>
                             {soon && <SoonPill label={hub("soon")} />}
                           </Link>

@@ -57,7 +57,7 @@ export function QuoteDialog({
       ref={ref}
       aria-labelledby={titleId}
       onClose={onClose}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(40rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-2xl bg-white p-5 text-ink backdrop:bg-navy-900/60 sm:p-8"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(40rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-2xl bg-panel p-5 text-ink backdrop:bg-navy-900/60 sm:p-8"
     >
       <div className="flex items-start justify-between gap-4">
         <h2 id={titleId} className="text-2xl font-medium tracking-tight">
@@ -103,7 +103,7 @@ export function QuoteDialog({
               </Link>
               <Link
                 href="/log-in"
-                className="font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+                className="font-semibold text-accent underline decoration-accent/40 underline-offset-2 hover:text-ink"
               >
                 {t("logIn")}
               </Link>
@@ -124,7 +124,7 @@ function placeholderKey(category: QuoteCategory) {
 }
 
 const primary =
-  "inline-flex min-h-12 items-center justify-center rounded-full bg-cyan-700 px-7 font-semibold text-white transition-colors hover:bg-cyan-800";
+  "inline-flex min-h-12 items-center justify-center rounded-full bg-cyan-400 px-7 font-semibold text-navy-900 transition-colors hover:bg-cyan-300";
 
 function QuoteForm({
   category,
@@ -241,7 +241,7 @@ function QuoteForm({
           type="checkbox"
           checked={verifiedOnly}
           onChange={(event) => setVerifiedOnly(event.target.checked)}
-          className="mt-0.5 h-5 w-5 shrink-0 accent-cyan-700"
+          className="mt-0.5 h-5 w-5 shrink-0 accent-accent"
         />
         <span>
           <span className="font-semibold text-ink">{t("verifiedOnly")}</span>

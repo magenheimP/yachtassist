@@ -37,7 +37,7 @@ export default async function PortAgentsPage({
             contact: (chunks) => (
               <Link
                 href="/contact"
-                className="font-medium text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+                className="font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:text-ink"
               >
                 {chunks}
               </Link>

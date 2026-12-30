@@ -15,9 +15,9 @@ import {
 import { useProfilePreview, type Profile } from "@/lib/profilePreview";
 
 const primary =
-  "min-h-12 rounded-full bg-cyan-700 px-7 font-semibold text-white transition-colors hover:bg-cyan-800";
+  "min-h-12 rounded-full bg-cyan-400 px-7 font-semibold text-navy-900 transition-colors hover:bg-cyan-300";
 const outline =
-  "min-h-11 rounded-full border border-cyan-700 bg-white px-5 text-sm font-semibold text-cyan-700 transition-colors hover:bg-cyan-50";
+  "min-h-11 rounded-full border border-accent bg-card px-5 text-sm font-semibold text-accent transition-colors hover:bg-cyan-50";
 
 // `from` is a made-up captain, or null for the visitor.
 type Post = { from: SampleCaptain | null; daysAgo: number; text: string };
@@ -118,7 +118,7 @@ function Forum({ profile }: { profile: Profile }) {
   return (
     <div>
       <p className="mb-5 flex gap-3 rounded-2xl bg-cyan-50 px-5 py-4 text-sm leading-relaxed text-ink-soft">
-        <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-cyan-700" />
+        <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
         <span>{t("trialNote")}</span>
       </p>
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -131,7 +131,7 @@ function Forum({ profile }: { profile: Profile }) {
               onClick={() => setSection(key)}
               className={
                 section === key
-                  ? "min-h-11 rounded-full border border-navy-900 bg-navy-900 px-5 text-sm font-semibold text-white"
+                  ? "min-h-11 rounded-full border border-cyan-400 bg-cyan-400 px-5 text-sm font-semibold text-navy-900"
                   : outline
               }
             >
@@ -145,7 +145,7 @@ function Forum({ profile }: { profile: Profile }) {
       </div>
 
       {shown.length === 0 && <p className="mt-6 text-ink-soft">{t("empty")}</p>}
-      <ul className="mt-6 divide-y divide-border-soft rounded-2xl border border-border-soft bg-white empty:hidden">
+      <ul className="mt-6 divide-y divide-border-soft rounded-2xl border border-border-soft bg-card empty:hidden">
         {shown.map((topic) => {
           const last = lastPost(topic);
           return (
@@ -210,7 +210,7 @@ function TopicView({
       <button
         type="button"
         onClick={onBack}
-        className="min-h-11 font-semibold text-cyan-700 hover:text-cyan-600"
+        className="min-h-11 font-semibold text-accent hover:text-ink"
       >
         <span aria-hidden>&larr; </span>
         {t("back")}
@@ -228,12 +228,12 @@ function TopicView({
           return (
             <li
               key={index}
-              className="rounded-2xl border border-border-soft bg-white p-5"
+              className="rounded-2xl border border-border-soft bg-card p-5"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <p className="text-sm text-ink-soft">
                   <span
-                    className={`text-base font-semibold ${captain ? captain.color : "text-cyan-800"}`}
+                    className={`text-base font-semibold ${captain ? captain.color : "text-accent"}`}
                   >
                     {post.from ?? myName}
                   </span>

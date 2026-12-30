@@ -41,7 +41,7 @@ export default async function ForBusinessesPage({
   const signUp = (
     <Link
       href="/sign-up"
-      className="inline-flex min-h-12 items-center rounded-full bg-cyan-700 px-7 font-semibold text-white transition-colors hover:bg-cyan-800"
+      className="inline-flex min-h-12 items-center rounded-full bg-cyan-400 px-7 font-semibold text-navy-900 transition-colors hover:bg-cyan-300"
     >
       {t("cta")}
     </Link>
@@ -51,7 +51,7 @@ export default async function ForBusinessesPage({
     <div>
       <PageHeader kicker={t("kicker")} title={t("title")} intro={t("intro")} />
       <div className="mx-auto max-w-3xl space-y-16 px-6 py-10 sm:py-16">
-        <section className="rounded-2xl bg-navy-900 p-6 text-white sm:p-8">
+        <section className="rounded-2xl border border-accent/40 bg-navy-900 p-6 text-white sm:p-8">
           <h2 className="text-2xl font-medium tracking-tight sm:text-3xl">
             {t("freeTitle")}
           </h2>
@@ -71,7 +71,7 @@ export default async function ForBusinessesPage({
           <ul className="mt-6 grid gap-x-10 gap-y-7 sm:grid-cols-2">
             {BENEFITS.map((key) => (
               <li key={key} className="flex gap-3">
-                <CheckIcon className="mt-1.5 h-4 w-4 shrink-0 text-cyan-700" />
+                <CheckIcon className="mt-1.5 h-4 w-4 shrink-0 text-accent" />
                 <div>
                   <h3 className="text-lg font-semibold text-ink">
                     {t(`benefits.${key}.title`)}
@@ -164,7 +164,7 @@ function Steps({
     <ol className="mt-6 space-y-6">
       {steps.map(({ key, title, text }, index) => (
         <li key={key} className="flex gap-4">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cyan-50 font-semibold text-cyan-800">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cyan-50 font-semibold text-accent">
             {index + 1}
           </span>
           <div className="pt-1">

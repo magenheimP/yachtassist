@@ -38,10 +38,10 @@ export function SaveContractorButton({
           router.push("/sign-up");
         }
       }}
-      className={`-mt-1 -mr-1 inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-cyan-700 pr-3.5 pl-2.5 text-sm font-semibold transition-colors ${
+      className={`-mt-1 -mr-1 inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-accent pr-3.5 pl-2.5 text-sm font-semibold transition-colors ${
         saved
-          ? "bg-cyan-700 text-white hover:bg-cyan-800"
-          : "bg-white text-cyan-700 hover:bg-cyan-50"
+          ? "bg-cyan-400 text-navy-900 hover:bg-cyan-300"
+          : "bg-card text-accent hover:bg-cyan-50"
       }`}
     >
       <BookmarkIcon className={`h-4 w-4 ${saved ? "fill-current" : ""}`} />

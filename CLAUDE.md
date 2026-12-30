@@ -195,8 +195,13 @@ This describes the partner's version. For what `dev` and the live site hide, see
 - **Admin** (`/admin`, password) — fuel price, Entering Montenegro, Clearance IN,
   Delivery of Goods, Clearance OUT and Duty-Free Fuel.
 - **Text**: all user-facing text is in `messages/en.json`.
-- **Design**: the Schibsted Grotesk font everywhere, navy and cyan. The
-  `on-photo:` Tailwind variant styles the header when it sits over the home photo.
+- **Design**: the Schibsted Grotesk font everywhere, navy and cyan. The home photo,
+  darkened, is behind every page (`PageBackdrop`), with light text and see-through
+  cards (the partner, 30 Dec 2026). The colours are set once, in `.on-sea` in
+  `globals.css`; use their names (`ink`, `ink-soft`, `card`, `panel` for menus and
+  dialogs, `accent`), never `bg-white` or `text-cyan-700`. Main buttons are
+  `bg-cyan-400 text-navy-900`. The admin stays light. The `on-photo:` variant styles
+  the header.
 
 ---
 

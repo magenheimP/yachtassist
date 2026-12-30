@@ -81,14 +81,14 @@ export function WeatherBadge({ strip = false }: { strip?: boolean }) {
       <Link
         href="/weather"
         aria-label={label}
-        className="flex min-h-10 items-center justify-center gap-2 border-b border-border-soft/70 bg-white px-4 text-xs text-ink-soft md:hidden on-photo:border-y on-photo:border-white/15 on-photo:bg-transparent on-photo:text-white/80"
+        className="flex min-h-10 items-center justify-center gap-2 border-b border-border-soft/70 bg-card px-4 text-xs text-ink-soft md:hidden on-photo:border-y on-photo:border-white/15 on-photo:bg-transparent on-photo:text-white/80"
       >
         {now && wind ? (
           <>
             <SkyIcon
               sky={now.sky}
               night={now.night}
-              className="h-4.5 w-4.5 text-cyan-600 on-photo:text-cyan-300"
+              className="h-4.5 w-4.5 text-accent on-photo:text-cyan-300"
             />
             {place}
             <span className="font-semibold text-ink on-photo:text-white">
@@ -118,7 +118,7 @@ export function WeatherBadge({ strip = false }: { strip?: boolean }) {
           <SkyIcon
             sky={now.sky}
             night={now.night}
-            className="h-7 w-7 shrink-0 text-cyan-600 lg:max-xl:hidden on-photo:text-cyan-300"
+            className="h-7 w-7 shrink-0 text-accent lg:max-xl:hidden on-photo:text-cyan-300"
           />
           <span className="grid grid-cols-[auto_auto] items-baseline gap-x-2 text-xs leading-tight">
             <span className="text-ink-soft on-photo:text-white/75">
@@ -127,7 +127,7 @@ export function WeatherBadge({ strip = false }: { strip?: boolean }) {
             <span className="text-right font-semibold text-ink tabular-nums on-photo:text-white">
               {t("degrees", { value: now.temperature })}
             </span>
-            <span className="text-cyan-700 on-photo:text-cyan-200">
+            <span className="text-accent on-photo:text-cyan-200">
               {t("wind")}
             </span>
             <span className="text-right font-semibold whitespace-nowrap text-navy-900 tabular-nums on-photo:text-white">

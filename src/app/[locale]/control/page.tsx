@@ -25,7 +25,7 @@ export default async function ControlPage({
 
   return (
     <div>
-      <div className="border-b border-border-soft bg-surface-alt">
+      <div>
         <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-9">
           <h1 className="text-3xl tracking-tight text-ink sm:text-5xl">
             {t("title")}

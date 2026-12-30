@@ -11,17 +11,17 @@ export function ArticleContents({ body }: { body: string }) {
 
   return (
     <nav aria-label={t("onThisPage")} className="mb-8 lg:hidden">
-      <details className="group rounded-2xl border border-border-soft bg-white">
+      <details className="group rounded-2xl border border-border-soft bg-card">
         <summary className="flex min-h-13 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 font-semibold text-ink focus-visible:ring-4 focus-visible:ring-cyan-500/20 focus-visible:outline-none [&::-webkit-details-marker]:hidden">
           {t("onThisPage")}
-          <ChevronDownIcon className="h-5 w-5 shrink-0 text-cyan-600 transition-transform group-open:rotate-180" />
+          <ChevronDownIcon className="h-5 w-5 shrink-0 text-accent transition-transform group-open:rotate-180" />
         </summary>
         <ul className="px-5 pb-3">
           {sections.map(({ id, title }) => (
             <li key={id} className="border-t border-border-soft">
               <a
                 href={`#${id}`}
-                className="flex min-h-11 items-center py-2 text-cyan-700 hover:text-cyan-600"
+                className="flex min-h-11 items-center py-2 text-accent hover:text-ink"
               >
                 {title}
               </a>

@@ -24,7 +24,7 @@ export function LogInForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-2xl border border-border-soft bg-white p-5 sm:p-7"
+      className="space-y-5 rounded-2xl border border-border-soft bg-card p-5 sm:p-7"
     >
       <div>
         <label htmlFor="log-in-email" className={fieldLabel}>
@@ -48,7 +48,7 @@ export function LogInForm() {
       )}
       <button
         type="submit"
-        className="min-h-12 w-full rounded-full bg-cyan-700 px-8 font-semibold text-white transition-colors hover:bg-cyan-800 sm:w-auto"
+        className="min-h-12 w-full rounded-full bg-cyan-400 px-8 font-semibold text-navy-900 transition-colors hover:bg-cyan-300 sm:w-auto"
       >
         {t("submit")}
       </button>
@@ -57,7 +57,7 @@ export function LogInForm() {
           link: (chunks) => (
             <Link
               href="/sign-up"
-              className="font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+              className="font-semibold text-accent underline decoration-accent/40 underline-offset-2 hover:text-ink"
             >
               {chunks}
             </Link>

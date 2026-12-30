@@ -37,7 +37,7 @@ export default async function EmergencyPage({
           <li key={key}>
             <a
               href={tel(number)}
-              className="flex h-full flex-col rounded-2xl bg-navy-900 p-6 text-white transition-colors hover:bg-navy-800"
+              className="flex h-full flex-col rounded-2xl border border-accent/40 bg-navy-900 p-6 text-white transition-colors hover:bg-navy-800"
             >
               <span className="text-lg font-semibold">
                 {t(`numbers.${key}.title`)}
@@ -69,7 +69,7 @@ export default async function EmergencyPage({
                   {t(`numbers.${key}.text`)}
                 </span>
               </span>
-              <span className="flex items-center gap-2 text-2xl font-semibold whitespace-nowrap text-cyan-700">
+              <span className="flex items-center gap-2 text-2xl font-semibold whitespace-nowrap text-accent">
                 <PhoneIcon className="h-5 w-5 shrink-0" />
                 {number}
               </span>
@@ -81,7 +81,7 @@ export default async function EmergencyPage({
       <h2 className="mt-12 text-2xl font-medium tracking-tight text-ink sm:text-3xl">
         {t("sayTitle")}
       </h2>
-      <ol className="mt-4 list-decimal space-y-2 pl-6 leading-relaxed text-ink-soft marker:font-semibold marker:text-cyan-700">
+      <ol className="mt-4 list-decimal space-y-2 pl-6 leading-relaxed text-ink-soft marker:font-semibold marker:text-accent">
         {SAY.map((key) => (
           <li key={key} className="pl-1">
             {t(`say.${key}`)}

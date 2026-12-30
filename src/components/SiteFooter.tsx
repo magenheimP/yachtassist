@@ -48,7 +48,7 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="mt-auto bg-navy-900 text-white/70">
+    <footer className="mt-auto border-t border-white/15 bg-navy-900/90 text-white/70">
       <div className="mx-auto max-w-6xl px-6 py-14">
         <div className="flex flex-col justify-between gap-10 lg:flex-row">
           <div className="max-w-xs">

@@ -23,7 +23,7 @@ export function PortAgentQuotes() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="min-h-12 rounded-full bg-cyan-700 px-6 font-semibold text-white transition-colors hover:bg-cyan-800"
+          className="min-h-12 rounded-full bg-cyan-400 px-6 font-semibold text-navy-900 transition-colors hover:bg-cyan-300"
         >
           {t("button")}
         </button>

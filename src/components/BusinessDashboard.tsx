@@ -20,7 +20,7 @@ import {
 
 const heading = "text-2xl font-medium tracking-tight text-ink";
 const outline =
-  "min-h-11 rounded-full border border-cyan-700 bg-white px-5 text-sm font-semibold text-cyan-700 transition-colors hover:bg-cyan-50";
+  "min-h-11 rounded-full border border-accent bg-card px-5 text-sm font-semibold text-accent transition-colors hover:bg-cyan-50";
 
 // The profile page of a signed-in contractor or port agent: where they stand
 // (on the site, verified or not, and from 2028 paid or not), their quote requests, and how captains see them.
@@ -90,7 +90,7 @@ export function BusinessDashboard({
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="min-h-12 rounded-full bg-cyan-700 px-7 font-semibold text-white transition-colors hover:bg-cyan-800"
+            className="min-h-12 rounded-full bg-cyan-400 px-7 font-semibold text-navy-900 transition-colors hover:bg-cyan-300"
           >
             {t("edit")}
           </button>

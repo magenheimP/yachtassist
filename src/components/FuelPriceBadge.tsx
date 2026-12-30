@@ -26,7 +26,7 @@ export async function FuelPriceBadge({ className }: { className?: string }) {
   const icon = (
     <span
       aria-hidden
-      className="h-7 w-7 shrink-0 bg-cyan-600 max-[399px]:hidden lg:max-xl:hidden on-photo:bg-cyan-300"
+      className="h-7 w-7 shrink-0 bg-cyan-400 max-[399px]:hidden lg:max-xl:hidden on-photo:bg-cyan-300"
       style={fuelIconMask}
     />
   );
@@ -65,7 +65,7 @@ export async function FuelPriceBadge({ className }: { className?: string }) {
         <span className="text-right font-semibold text-ink tabular-nums on-photo:text-white">
           {retail}
         </span>
-        <span className="text-cyan-700 on-photo:text-cyan-200">
+        <span className="text-accent on-photo:text-cyan-200">
           {t("badgeDutyFree")}
         </span>
         <span className="text-right font-semibold text-navy-900 tabular-nums on-photo:text-white">

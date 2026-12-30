@@ -222,6 +222,14 @@ stigne ponuda, a svim firmama koje su poslale ponudu kad kapetan izabere.
 - Ko vidi profil kapetana: samo on ili i drugi (čeka se Miloš). Isto važi za grad u kojem
   se trenutno nalazi (`town`): sad ga vidi samo on, a firma ga dobije tek u upitu.
 
+## Novi izgled stranica (Miloš, 30.12.2026)
+
+Stranice više nisu bijele. Iza svake je zatamnjena slika sa početne (`PageBackdrop`), sa
+svijetlim tekstom i providnim karticama. Ovo nije probna funkcija, pa se **vidi i na
+`dev` i `main` kad spojiš granu**. Boje su na jednom mjestu, `.on-sea` u `globals.css`, a
+admin je ostao svijetao. U novim komponentama koristi `bg-card`, `bg-panel` (meniji i
+prozori) i `text-accent`, ne `bg-white` i `text-cyan-700`.
+
 ## Dje smo stali (Miloš, 29.12.2026)
 
 Sve što je Miloš do sada tražio je urađeno.

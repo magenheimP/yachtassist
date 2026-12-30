@@ -34,7 +34,7 @@ export default async function TransfersPage({
       <PageHeader kicker={t("kicker")} title={t("title")} intro={t("intro")} />
       <div className="mx-auto max-w-3xl px-6 py-10 sm:py-16">
         <p className="mb-6 flex items-start gap-2.5 font-medium text-ink">
-          <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-cyan-700" />
+          <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-accent" />
           {contractors("checkedNote")}
         </p>
         <ContractorDirectory
@@ -46,7 +46,7 @@ export default async function TransfersPage({
             contact: (chunks) => (
               <Link
                 href="/contact"
-                className="font-medium text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+                className="font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:text-ink"
               >
                 {chunks}
               </Link>

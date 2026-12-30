@@ -3,7 +3,7 @@
 // "Montenegro".
 export function SiteLogo({
   className = "",
-  accentClassName = "text-cyan-600",
+  accentClassName = "text-accent",
 }: {
   className?: string;
   accentClassName?: string;

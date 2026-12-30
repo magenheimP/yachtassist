@@ -20,7 +20,7 @@ export async function LawDocuments() {
   return (
     <div className="mt-10 border-t border-border-soft pt-10">
       <p className="flex gap-3 rounded-2xl bg-surface-alt px-5 py-4 text-sm leading-relaxed text-ink-soft">
-        <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-cyan-600" />
+        <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
         <span>{t("note")}</span>
       </p>
 
@@ -30,7 +30,7 @@ export async function LawDocuments() {
             <li key={category.key}>
               <a
                 href={`#laws-${category.key}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border-soft bg-white px-3.5 py-1.5 text-sm font-medium text-ink-soft max-sm:min-h-11 transition-colors hover:border-cyan-300 hover:text-ink"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border-soft bg-card px-3.5 py-1.5 text-sm font-medium text-ink-soft max-sm:min-h-11 transition-colors hover:border-cyan-300 hover:text-ink"
               >
                 {t(`categories.${category.key}.title`)}
                 <span className="text-xs opacity-70">
@@ -64,9 +64,9 @@ export async function LawDocuments() {
               {category.documents.map((doc) => (
                 <li
                   key={doc.key}
-                  className="flex gap-4 rounded-2xl border border-border-soft bg-white p-5 sm:p-6"
+                  className="flex gap-4 rounded-2xl border border-border-soft bg-card p-5 sm:p-6"
                 >
-                  <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cyan-50 text-cyan-600 sm:flex">
+                  <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cyan-50 text-accent sm:flex">
                     <DocumentIcon className="h-5 w-5" />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -86,11 +86,11 @@ export async function LawDocuments() {
                           hrefLang={file.lang}
                           type="application/pdf"
                           download
-                          className="inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-cyan-50 px-3.5 py-2 text-sm max-sm:min-h-11 font-medium whitespace-nowrap text-cyan-800 transition-colors hover:border-cyan-300 hover:bg-cyan-100"
+                          className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-cyan-50 px-3.5 py-2 text-sm max-sm:min-h-11 font-medium whitespace-nowrap text-accent transition-colors hover:border-cyan-300 hover:bg-cyan-100"
                         >
                           <DownloadIcon className="h-4 w-4 shrink-0" />
                           {t(`languages.${file.lang}`)}
-                          <span className="font-normal text-cyan-700/80">
+                          <span className="font-normal text-accent/80">
                             {/* "PDF" and the page count only where there's
                                 room for them. */}
                             <span className="hidden sm:inline">PDF · </span>

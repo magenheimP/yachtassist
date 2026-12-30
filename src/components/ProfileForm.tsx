@@ -205,7 +205,7 @@ export function ProfileForm({
           <button
             type="button"
             onClick={() => set({ yachts: [...draft.yachts, newYacht()] })}
-            className="min-h-11 rounded-full border border-cyan-700 px-5 text-sm font-semibold text-cyan-700 transition-colors hover:bg-cyan-50"
+            className="min-h-11 rounded-full border border-accent px-5 text-sm font-semibold text-accent transition-colors hover:bg-cyan-50"
           >
             {draft.yachts.length
               ? t("form.addAnotherYacht")
@@ -217,7 +217,7 @@ export function ProfileForm({
       <div className="flex flex-wrap items-center gap-3 border-t border-border-soft pt-6">
         <button
           type="submit"
-          className="min-h-12 rounded-full bg-cyan-700 px-8 font-semibold text-white transition-colors hover:bg-cyan-800"
+          className="min-h-12 rounded-full bg-cyan-400 px-8 font-semibold text-navy-900 transition-colors hover:bg-cyan-300"
         >
           {t("form.save")}
         </button>

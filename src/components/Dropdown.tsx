@@ -117,7 +117,7 @@ export function Dropdown<T extends string>({
         className={`flex w-full items-center gap-3 text-left ${buttonClassName ?? ""}`}
       >
         {SelectedIcon && (
-          <SelectedIcon className="h-5 w-5 shrink-0 text-cyan-600" />
+          <SelectedIcon className="h-5 w-5 shrink-0 text-accent" />
         )}
         <span
           className={`min-w-0 flex-1 truncate ${selected ? "" : "text-ink-soft"}`}
@@ -136,7 +136,9 @@ export function Dropdown<T extends string>({
         hidden={!open}
         onKeyDown={(event) => {
           const items = enabledOptions(listRef.current);
-          const index = items.indexOf(document.activeElement as HTMLButtonElement);
+          const index = items.indexOf(
+            document.activeElement as HTMLButtonElement,
+          );
           const targets: Record<string, number> = {
             ArrowDown: index + 1,
             ArrowUp: index - 1,
@@ -148,7 +150,7 @@ export function Dropdown<T extends string>({
           event.preventDefault();
           items[Math.min(Math.max(next, 0), items.length - 1)]?.focus();
         }}
-        className="absolute inset-x-0 top-full z-20 mt-2 max-h-96 overflow-y-auto overscroll-contain rounded-2xl border border-border-soft bg-white p-1.5 shadow-xl shadow-navy-900/10"
+        className="absolute inset-x-0 top-full z-20 mt-2 max-h-96 overflow-y-auto overscroll-contain rounded-2xl border border-border-soft bg-panel p-1.5 shadow-xl shadow-navy-900/10"
       >
         {options.map((option) => {
           const isSelected = option.value === value;
@@ -166,12 +168,12 @@ export function Dropdown<T extends string>({
               }}
               className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-[15px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/40 focus-visible:ring-inset disabled:cursor-not-allowed disabled:text-ink-soft/50 ${
                 isSelected
-                  ? "bg-surface-alt font-semibold text-cyan-700"
+                  ? "bg-surface-alt font-semibold text-accent"
                   : "font-medium text-ink enabled:hover:bg-surface-alt"
               }`}
             >
               {option.icon && (
-                <option.icon className="h-5 w-5 shrink-0 text-cyan-600" />
+                <option.icon className="h-5 w-5 shrink-0 text-accent" />
               )}
               <span className="min-w-0">{option.label}</span>
             </button>

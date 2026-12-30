@@ -4,7 +4,7 @@ import { Dropdown } from "@/components/Dropdown";
 
 export const fieldLabel = "block text-sm font-medium text-ink";
 export const control =
-  "w-full rounded-xl border border-transparent bg-surface-alt px-4 py-3 text-base text-ink transition placeholder:text-ink-soft/60 hover:border-border-soft focus:border-cyan-500 focus:bg-white focus:ring-4 focus:ring-cyan-500/10 focus:outline-none";
+  "w-full rounded-xl border border-transparent bg-surface-alt px-4 py-3 text-base text-ink transition placeholder:text-ink-soft/60 hover:border-border-soft focus:border-cyan-500 focus:bg-card focus:ring-4 focus:ring-cyan-500/10 focus:outline-none";
 
 export function CalculatorCard({
   title,
@@ -16,12 +16,14 @@ export function CalculatorCard({
   children: React.ReactNode;
 }) {
   return (
-    <section className="flex flex-col rounded-3xl border border-border-soft/70 bg-white p-5 shadow-[0_1px_2px_rgb(10_34_51/0.04),0_20px_48px_-20px_rgb(10_34_51/0.18)] sm:p-7">
+    <section className="flex flex-col rounded-3xl border border-border-soft/70 bg-card p-5 shadow-[0_1px_2px_rgb(10_34_51/0.04),0_20px_48px_-20px_rgb(10_34_51/0.18)] sm:p-7">
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-linear-to-br from-cyan-400 to-cyan-600 text-white shadow-md shadow-cyan-600/25">
+        <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-linear-to-br from-cyan-300 to-cyan-500 text-navy-900 shadow-md shadow-cyan-600/25">
           <Icon className="h-5 w-5" />
         </span>
-        <h2 className="text-2xl font-medium tracking-tight text-ink">{title}</h2>
+        <h2 className="text-2xl font-medium tracking-tight text-ink">
+          {title}
+        </h2>
       </div>
       {children}
     </section>
@@ -50,7 +52,7 @@ export function SegmentedControl<T extends string>({
         {options.map((option) => (
           <label
             key={option.value}
-            className="flex cursor-pointer items-center justify-center rounded-lg px-3 py-2.5 text-sm font-semibold whitespace-nowrap text-ink-soft transition hover:text-ink has-[:checked]:bg-white has-[:checked]:text-cyan-700 has-[:checked]:shadow-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-cyan-500/40"
+            className="flex cursor-pointer items-center justify-center rounded-lg px-3 py-2.5 text-sm font-semibold whitespace-nowrap text-ink-soft transition hover:text-ink has-[:checked]:bg-cyan-400 has-[:checked]:text-navy-900 has-[:checked]:shadow-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-cyan-500/40"
           >
             <input
               type="radio"

@@ -26,13 +26,13 @@ export function CommunityGuest({
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link
               href="/sign-up"
-              className="inline-flex min-h-12 items-center rounded-full bg-cyan-700 px-7 font-semibold text-white transition-colors hover:bg-cyan-800"
+              className="inline-flex min-h-12 items-center rounded-full bg-cyan-400 px-7 font-semibold text-navy-900 transition-colors hover:bg-cyan-300"
             >
               {t("signUp")}
             </Link>
             <Link
               href="/log-in"
-              className="inline-flex min-h-11 items-center font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+              className="inline-flex min-h-11 items-center font-semibold text-accent underline decoration-accent/40 underline-offset-2 hover:text-ink"
             >
               {t("logIn")}
             </Link>
@@ -43,7 +43,7 @@ export function CommunityGuest({
         {topics.map((topic) => (
           <li
             key={topic.name}
-            className="rounded-2xl border border-border-soft bg-white p-5"
+            className="rounded-2xl border border-border-soft bg-card p-5"
           >
             <p className="font-semibold text-ink">{topic.name}</p>
             <p className="mt-1 text-sm leading-relaxed text-ink-soft">

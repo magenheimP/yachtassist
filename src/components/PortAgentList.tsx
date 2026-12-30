@@ -18,7 +18,7 @@ function PortAgentCard({ agent }: { agent: PortAgent }) {
   const { name, phones, emails, website } = agent;
 
   return (
-    <li className="rounded-2xl border border-border-soft bg-white p-5">
+    <li className="rounded-2xl border border-border-soft bg-card p-5">
       <h2 className="font-semibold text-ink">{name}</h2>
 
       <ul className="mt-4 border-t border-border-soft pt-4 text-sm max-sm:pt-2 sm:space-y-1.5">

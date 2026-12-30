@@ -10,7 +10,7 @@ import { hasFullListing, type Business } from "@/lib/business";
 import { contactLink } from "@/lib/contactLink";
 
 const pill =
-  "rounded-full bg-cyan-50 px-2.5 py-1 text-xs font-medium text-cyan-800";
+  "rounded-full bg-cyan-50 px-2.5 py-1 text-xs font-medium text-accent";
 
 const splitList = (text: string) =>
   text
@@ -34,8 +34,8 @@ export function BusinessCard({
 
   return (
     <li
-      className={`rounded-2xl border bg-white p-5 ${
-        full ? "border-cyan-600 sm:col-span-2 sm:p-6" : "border-border-soft"
+      className={`rounded-2xl border bg-card p-5 ${
+        full ? "border-accent sm:col-span-2 sm:p-6" : "border-border-soft"
       }`}
     >
       <div className="flex items-start gap-4">
@@ -56,7 +56,7 @@ export function BusinessCard({
           <p className="mt-1.5 flex flex-wrap gap-1.5 text-xs font-semibold empty:hidden">
             {business.verified && <VerifiedMark />}
             {full && business.after2027 && (
-              <span className="rounded-full bg-cyan-700 px-2.5 py-1 text-white">
+              <span className="rounded-full bg-cyan-400 px-2.5 py-1 text-navy-900">
                 {t("featured")}
               </span>
             )}
@@ -150,7 +150,7 @@ function FullProfile({
 
   return (
     <details open={open} className="group/full mt-4">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-cyan-700 hover:text-cyan-600 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-semibold text-accent hover:text-ink [&::-webkit-details-marker]:hidden">
         {t("viewFull")}
         <ChevronDownIcon className="h-4 w-4 transition-transform group-open/full:rotate-180" />
       </summary>

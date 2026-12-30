@@ -53,7 +53,7 @@ export function PhotoField({
         />
         <label
           htmlFor={id}
-          className="flex min-h-11 cursor-pointer items-center rounded-full border border-cyan-700 px-5 text-sm font-semibold text-cyan-700 transition-colors peer-focus-visible:ring-4 peer-focus-visible:ring-cyan-500/30 hover:bg-cyan-50"
+          className="flex min-h-11 cursor-pointer items-center rounded-full border border-accent px-5 text-sm font-semibold text-accent transition-colors peer-focus-visible:ring-4 peer-focus-visible:ring-cyan-500/30 hover:bg-cyan-50"
         >
           {photo ? t("changePhoto") : t("addPhoto")}
           <span className="sr-only">: {label}</span>
@@ -143,7 +143,7 @@ export function PhotosField({
           />
           <label
             htmlFor={id}
-            className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-cyan-700 px-5 text-sm font-semibold text-cyan-700 transition-colors peer-focus-visible:ring-4 peer-focus-visible:ring-cyan-500/30 hover:bg-cyan-50"
+            className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-accent px-5 text-sm font-semibold text-accent transition-colors peer-focus-visible:ring-4 peer-focus-visible:ring-cyan-500/30 hover:bg-cyan-50"
           >
             {t("addPhotos", { count: max - photos.length })}
           </label>

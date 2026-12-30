@@ -7,6 +7,7 @@ import { routing } from "@/i18n/routing";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { HideOnHome } from "@/components/HideOnHome";
+import { PageBackdrop } from "@/components/PageBackdrop";
 import { getSiteUrl } from "@/lib/site";
 import "../globals.css";
 
@@ -42,9 +43,7 @@ export async function generateMetadata({
     },
     description: t("description"),
     alternates: {
-      languages: Object.fromEntries(
-        routing.locales.map((l) => [l, `/${l}`]),
-      ),
+      languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])),
     },
     openGraph: {
       type: "website",
@@ -74,12 +73,12 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html
-      lang={locale}
-      className={`${schibsted.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
+    <html lang={locale} className={`${schibsted.variable} h-full antialiased`}>
+      <body className="on-sea min-h-full flex flex-col">
         <NextIntlClientProvider>
+          <HideOnHome>
+            <PageBackdrop />
+          </HideOnHome>
           <SiteNav />
           <main className="flex flex-1 flex-col">{children}</main>
           <HideOnHome>

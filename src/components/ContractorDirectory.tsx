@@ -78,7 +78,7 @@ export function ContractorDirectory({
             key={filtering ? `${category}-picked` : category}
             open={filtering || undefined}
             id={category}
-            className="group scroll-mt-24 rounded-2xl border border-border-soft bg-white transition-colors open:bg-surface-alt hover:border-cyan-300"
+            className="group scroll-mt-24 rounded-2xl border border-border-soft bg-card transition-colors open:bg-surface-alt hover:border-cyan-300"
           >
             <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl px-5 py-4 focus-visible:ring-4 focus-visible:ring-cyan-500/20 focus-visible:outline-none [&::-webkit-details-marker]:hidden">
               <div className="min-w-0 flex-1 basis-40">
@@ -89,10 +89,10 @@ export function ContractorDirectory({
                   {t(`categories.${category}.description`)}
                 </p>
               </div>
-              <span className="rounded-full bg-cyan-50 px-2.5 py-1 text-xs font-semibold text-cyan-800 sm:order-2">
+              <span className="rounded-full bg-cyan-50 px-2.5 py-1 text-xs font-semibold text-accent sm:order-2">
                 {countIn(category)}
               </span>
-              <ChevronDownIcon className="h-5 w-5 shrink-0 text-cyan-600 transition-transform group-open:rotate-180 sm:order-3" />
+              <ChevronDownIcon className="h-5 w-5 shrink-0 text-accent transition-transform group-open:rotate-180 sm:order-3" />
               {/* Next to the category; on phones on a line of its own. */}
               {TRIAL && (
                 <span className="w-full sm:order-1 sm:w-auto">
@@ -106,7 +106,7 @@ export function ContractorDirectory({
                       event.preventDefault();
                       setQuoteFor(category);
                     }}
-                    className="min-h-11 rounded-full border border-cyan-700 bg-white px-4 text-sm font-semibold text-cyan-700 transition-colors hover:bg-cyan-50"
+                    className="min-h-11 rounded-full border border-accent bg-card px-4 text-sm font-semibold text-accent transition-colors hover:bg-cyan-50"
                   >
                     {quotes("button")}
                   </button>
@@ -119,7 +119,7 @@ export function ContractorDirectory({
                   link: (chunks) => (
                     <Link
                       href="/for-businesses"
-                      className="font-medium text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+                      className="font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:text-ink"
                     >
                       {chunks}
                     </Link>
@@ -149,7 +149,7 @@ function ContractorCard({ contractor }: { contractor: Contractor }) {
     contractor;
 
   return (
-    <li className="rounded-2xl border border-border-soft bg-white p-5">
+    <li className="rounded-2xl border border-border-soft bg-card p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="font-semibold text-ink">{name}</h3>
@@ -163,7 +163,7 @@ function ContractorCard({ contractor }: { contractor: Contractor }) {
           {brands.map((brand) => (
             <li
               key={brand}
-              className="rounded-full bg-cyan-50 px-2.5 py-1 text-xs font-medium text-cyan-800"
+              className="rounded-full bg-cyan-50 px-2.5 py-1 text-xs font-medium text-accent"
             >
               {brand}
             </li>
@@ -206,7 +206,7 @@ function ContractorCard({ contractor }: { contractor: Contractor }) {
         )}
         {address && (
           <li className="flex items-start gap-2 text-ink-soft max-sm:py-2.5">
-            <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-cyan-600" />
+            <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
             {address}
           </li>
         )}

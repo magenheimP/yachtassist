@@ -11,7 +11,7 @@ import type { QuoteOffer, QuoteRequest } from "@/lib/business";
 import { addSampleOffers, chooseOffer, sendOffer } from "@/lib/profilePreview";
 
 const link =
-  "inline-flex items-center font-semibold text-cyan-700 wrap-anywhere hover:text-cyan-600 max-sm:min-h-11 max-sm:text-base";
+  "inline-flex items-center font-semibold text-accent wrap-anywhere hover:text-ink max-sm:min-h-11 max-sm:text-base";
 
 const problemText =
   "mt-2 leading-relaxed whitespace-pre-line wrap-anywhere text-ink";
@@ -36,7 +36,7 @@ export function QuoteRequestCard({
   const won = Boolean(chosen && chosen.offerId === own?.id);
 
   return (
-    <li className="rounded-2xl border border-border-soft bg-white p-5">
+    <li className="rounded-2xl border border-border-soft bg-card p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 className="font-semibold text-ink">
           {categoryName(request.category)}
@@ -171,7 +171,7 @@ export function QuoteRequestCard({
               <button
                 type="button"
                 onClick={() => addSampleOffers(request.id)}
-                className="min-h-11 font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+                className="min-h-11 font-semibold text-accent underline decoration-accent/40 underline-offset-2 hover:text-ink"
               >
                 {t("addTrialOffers")}
               </button>
@@ -198,12 +198,12 @@ function Offer({
   const t = useTranslations("Quotes");
   return (
     <div
-      className={`mt-4 rounded-xl p-4 ${state === "notChosen" ? "bg-surface-alt" : "bg-cyan-50"} ${state === "chosen" ? "ring-2 ring-cyan-700" : ""}`}
+      className={`mt-4 rounded-xl p-4 ${state === "notChosen" ? "bg-surface-alt" : "bg-cyan-50"} ${state === "chosen" ? "ring-2 ring-accent" : ""}`}
     >
       {state === "chosen" && (
         <p
           role="status"
-          className="mb-2 flex items-center gap-2 font-semibold text-cyan-800"
+          className="mb-2 flex items-center gap-2 font-semibold text-accent"
         >
           <CheckIcon className="h-5 w-5 shrink-0" />
           {t("chosen")}
@@ -262,7 +262,7 @@ function Offer({
           type="button"
           onClick={onChoose}
           aria-label={t("chooseName", { name: offer.from })}
-          className="mt-3 min-h-11 rounded-full bg-cyan-700 px-6 text-sm font-semibold text-white transition-colors hover:bg-cyan-800"
+          className="mt-3 min-h-11 rounded-full bg-cyan-400 px-6 text-sm font-semibold text-navy-900 transition-colors hover:bg-cyan-300"
         >
           {t("choose")}
         </button>
@@ -311,7 +311,7 @@ function Translated({
         <button
           type="button"
           onClick={() => setTranslated(!translated)}
-          className="min-h-11 font-semibold text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+          className="min-h-11 font-semibold text-accent underline decoration-accent/40 underline-offset-2 hover:text-ink"
         >
           {translated ? t("showOriginal") : t("showTranslation")}
         </button>
@@ -364,7 +364,7 @@ function OfferForm({ requestId }: { requestId: string }) {
       )}
       <button
         type="submit"
-        className="min-h-11 rounded-full bg-cyan-700 px-6 text-sm font-semibold text-white transition-colors hover:bg-cyan-800"
+        className="min-h-11 rounded-full bg-cyan-400 px-6 text-sm font-semibold text-navy-900 transition-colors hover:bg-cyan-300"
       >
         {t("sendOffer")}
       </button>

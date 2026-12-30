@@ -42,9 +42,9 @@ export default async function CommunityPage({
           <li key={key}>
             <Link
               href={`/community/${key}`}
-              className="block h-full rounded-2xl border border-border-soft bg-white p-6 transition-colors hover:border-cyan-500 sm:p-8"
+              className="block h-full rounded-2xl border border-border-soft bg-card p-6 transition-colors hover:border-cyan-500 sm:p-8"
             >
-              <Icon className="h-8 w-8 text-cyan-700" />
+              <Icon className="h-8 w-8 text-accent" />
               <span className="mt-4 block text-2xl font-medium tracking-tight text-ink">
                 {t(`${key}.title`)}
               </span>

@@ -191,7 +191,7 @@ export function BusinessForm({
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="submit"
-            className="min-h-12 rounded-full bg-cyan-700 px-8 font-semibold text-white transition-colors hover:bg-cyan-800"
+            className="min-h-12 rounded-full bg-cyan-400 px-8 font-semibold text-navy-900 transition-colors hover:bg-cyan-300"
           >
             {business.name ? common("save") : t("form.submit")}
           </button>
@@ -242,7 +242,7 @@ function Choices<T extends string>({
         {options.map((option) => (
           <label
             key={option.value}
-            className="flex min-h-11 cursor-pointer items-center rounded-full border border-border-soft bg-white px-4 text-sm font-medium text-ink transition-colors hover:border-cyan-300 has-[:checked]:border-cyan-700 has-[:checked]:bg-cyan-700 has-[:checked]:text-white has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-cyan-500/30"
+            className="flex min-h-11 cursor-pointer items-center rounded-full border border-border-soft bg-card px-4 text-sm font-medium text-ink transition-colors hover:border-cyan-300 has-[:checked]:border-accent has-[:checked]:bg-cyan-400 has-[:checked]:text-navy-900 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-cyan-500/30"
           >
             <input
               type={type}
@@ -274,7 +274,7 @@ function Check({
         type="checkbox"
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
-        className="h-5 w-5 shrink-0 accent-cyan-700"
+        className="h-5 w-5 shrink-0 accent-accent"
       />
       {label}
     </label>

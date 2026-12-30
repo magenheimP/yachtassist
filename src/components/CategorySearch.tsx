@@ -88,7 +88,7 @@ export function CategorySearch<T extends string>({
             close();
         }}
       >
-        <SearchIcon className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-cyan-600" />
+        <SearchIcon className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-accent" />
         <input
           ref={inputRef}
           type="text"
@@ -126,12 +126,12 @@ export function CategorySearch<T extends string>({
               close();
             }
           }}
-          className="w-full rounded-2xl border border-border-soft bg-white py-3.5 pr-4 pl-12 text-base text-ink placeholder:text-ink-soft focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/10 focus:outline-none"
+          className="w-full rounded-2xl border border-border-soft bg-card py-3.5 pr-4 pl-12 text-base text-ink placeholder:text-ink-soft focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/10 focus:outline-none"
         />
 
         <div
           hidden={!open}
-          className="absolute inset-x-0 top-full z-20 mt-2 rounded-2xl border border-border-soft bg-white shadow-xl shadow-navy-900/10"
+          className="absolute inset-x-0 top-full z-20 mt-2 rounded-2xl border border-border-soft bg-panel shadow-xl shadow-navy-900/10"
         >
           <div
             ref={listRef}
@@ -154,14 +154,14 @@ export function CategorySearch<T extends string>({
                   onClick={() => toggle(value)}
                   className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-[15px] hover:bg-surface-alt ${
                     index === activeIndex ? "bg-surface-alt" : ""
-                  } ${isSelected ? "font-semibold text-cyan-700" : "font-medium text-ink"}`}
+                  } ${isSelected ? "font-semibold text-accent" : "font-medium text-ink"}`}
                 >
                   <span
                     aria-hidden
                     className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border text-xs ${
                       isSelected
-                        ? "border-cyan-600 bg-cyan-600 text-white"
-                        : "border-border-soft bg-white"
+                        ? "border-accent bg-cyan-400 text-navy-900"
+                        : "border-border-soft bg-card"
                     }`}
                   >
                     {isSelected && "✓"}
@@ -186,7 +186,7 @@ export function CategorySearch<T extends string>({
                 close();
                 inputRef.current?.blur();
               }}
-              className="min-h-11 w-full rounded-xl text-sm font-semibold text-cyan-700 hover:bg-surface-alt focus-visible:ring-2 focus-visible:ring-cyan-500/40 focus-visible:outline-none"
+              className="min-h-11 w-full rounded-xl text-sm font-semibold text-accent hover:bg-surface-alt focus-visible:ring-2 focus-visible:ring-cyan-500/40 focus-visible:outline-none"
             >
               {t("done")}
             </button>
@@ -204,7 +204,7 @@ export function CategorySearch<T extends string>({
                 type="button"
                 aria-label={t("remove", { category: label })}
                 onClick={() => toggle(value)}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-cyan-600 px-3.5 py-1.5 text-sm font-medium text-white transition-colors hover:bg-cyan-700"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-cyan-400 px-3.5 py-1.5 text-sm font-medium text-navy-900 transition-colors hover:bg-cyan-300"
               >
                 {label}
                 <CloseIcon className="h-4 w-4 shrink-0" />
@@ -213,7 +213,7 @@ export function CategorySearch<T extends string>({
           <button
             type="button"
             onClick={() => onChange([])}
-            className="min-h-9 px-2 text-sm font-medium text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+            className="min-h-9 px-2 text-sm font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:text-ink"
           >
             {t("showAll")}
           </button>

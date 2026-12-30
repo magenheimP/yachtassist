@@ -50,7 +50,7 @@ export default async function FuelPricePage({
         {fuelPrice ? (
           <>
             <div className="grid gap-5 sm:grid-cols-2">
-              <div className="rounded-2xl border border-border-soft bg-white p-8">
+              <div className="rounded-2xl border border-border-soft bg-card p-8">
                 <p className="text-sm font-semibold tracking-wide text-ink-soft uppercase">
                   {t("retailLabel")}
                 </p>
@@ -59,14 +59,14 @@ export default async function FuelPricePage({
                 </p>
                 <p className="mt-1 text-sm text-ink-soft">{t("perLiter")}</p>
               </div>
-              <div className="rounded-2xl border border-cyan-200 bg-cyan-50 p-8">
-                <p className="text-sm font-semibold tracking-wide text-cyan-700 uppercase">
+              <div className="rounded-2xl border border-accent/40 bg-cyan-50 p-8">
+                <p className="text-sm font-semibold tracking-wide text-accent uppercase">
                   {t("dutyFreeLabel")}
                 </p>
-                <p className="mt-3 text-4xl font-normal tracking-tight text-navy-900">
+                <p className="mt-3 text-4xl font-normal tracking-tight text-ink">
                   {formatter.format(Number(fuelPrice.dutyFreePrice))}
                 </p>
-                <p className="mt-1 text-sm text-cyan-700">{t("perLiter")}</p>
+                <p className="mt-1 text-sm text-accent">{t("perLiter")}</p>
               </div>
             </div>
             <p className="mt-6 text-sm text-ink-soft">
@@ -79,7 +79,7 @@ export default async function FuelPricePage({
 
         {guide && (
           <section className="mt-12 border-t border-border-soft pt-12 sm:mt-16 sm:pt-16">
-            <p className="text-xs font-semibold tracking-[0.14em] text-cyan-600 uppercase sm:text-sm sm:tracking-[0.2em]">
+            <p className="text-xs font-semibold tracking-[0.14em] text-accent uppercase sm:text-sm sm:tracking-[0.2em]">
               {t("guideKicker")}
             </p>
             <h2 className="mt-3 text-3xl font-normal tracking-tight text-ink sm:text-4xl">
@@ -88,7 +88,7 @@ export default async function FuelPricePage({
             <p className="mt-3 text-lg leading-relaxed text-ink-soft">
               {t("guideSubtitle")}
             </p>
-            <div className="mt-10">
+            <div className="mt-8 rounded-2xl border border-border-soft bg-card p-5 max-sm:-mx-3 sm:mt-10 sm:p-9">
               <ArticleContents body={guide.body} />
               <ArticleBody body={guide.body} />
             </div>

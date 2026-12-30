@@ -98,7 +98,7 @@ function Chat({ profile }: { profile: Profile }) {
   const onlineList = (
     <ul>
       <li className="px-2 py-1">
-        <p className="font-semibold wrap-anywhere text-cyan-800">
+        <p className="font-semibold wrap-anywhere text-accent">
           {t("me", { name: myName })}
         </p>
         {myYacht && (
@@ -129,11 +129,11 @@ function Chat({ profile }: { profile: Profile }) {
   return (
     <div>
       <p className="mb-5 flex gap-3 rounded-2xl bg-cyan-50 px-5 py-4 text-sm leading-relaxed text-ink-soft">
-        <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-cyan-700" />
+        <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
         <span>{t("trialNote")}</span>
       </p>
 
-      <div className="flex h-[min(44rem,calc(100dvh-7rem))] min-h-[30rem] flex-col overflow-hidden rounded-2xl border border-border-soft bg-white lg:flex-row">
+      <div className="flex h-[min(44rem,calc(100dvh-7rem))] min-h-[30rem] flex-col overflow-hidden rounded-2xl border border-border-soft bg-card lg:flex-row">
         <nav
           aria-label={t("channelsLabel")}
           className="flex shrink-0 gap-1 overflow-x-auto border-b border-border-soft bg-surface-alt p-2 lg:order-3 lg:w-48 lg:flex-col lg:border-b-0 lg:border-l"
@@ -153,8 +153,8 @@ function Chat({ profile }: { profile: Profile }) {
                 onClick={() => openChannel(key)}
                 className={`flex min-h-11 shrink-0 items-center justify-between gap-2 rounded-xl px-3 font-semibold whitespace-nowrap transition-colors ${
                   active
-                    ? "bg-cyan-700 text-white"
-                    : `hover:bg-white ${unread ? "text-red-700" : "text-ink"}`
+                    ? "bg-cyan-400 text-navy-900"
+                    : `hover:bg-card ${unread ? "text-red-700" : "text-ink"}`
                 }`}
               >
                 {t(`channels.${key}.name`)}
@@ -191,7 +191,7 @@ function Chat({ profile }: { profile: Profile }) {
             </button>
           </div>
           {showOnline && (
-            <div className="absolute top-20 right-3 z-10 max-h-80 w-56 overflow-y-auto rounded-2xl border border-border-soft bg-white p-2 shadow-xl shadow-navy-900/10 lg:hidden">
+            <div className="absolute top-20 right-3 z-10 max-h-80 w-56 overflow-y-auto rounded-2xl border border-border-soft bg-panel p-2 shadow-xl shadow-navy-900/10 lg:hidden">
               {onlineList}
             </div>
           )}
@@ -236,7 +236,7 @@ function Chat({ profile }: { profile: Profile }) {
               )}
               {own.map((message) => (
                 <Line key={`own-${message.id}`} time={message.time}>
-                  <span className="mr-2 font-semibold text-cyan-800">
+                  <span className="mr-2 font-semibold text-accent">
                     {myName}
                   </span>
                   {message.text}
@@ -263,7 +263,7 @@ function Chat({ profile }: { profile: Profile }) {
               <button
                 type="button"
                 onClick={() => setCaptain(null)}
-                className="min-h-11 rounded-full border border-cyan-700 bg-white px-4 text-sm font-semibold text-cyan-700 hover:bg-cyan-50"
+                className="min-h-11 rounded-full border border-accent bg-card px-4 text-sm font-semibold text-accent hover:bg-cyan-50"
               >
                 {t("close")}
               </button>
@@ -287,11 +287,11 @@ function Chat({ profile }: { profile: Profile }) {
               maxLength={500}
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
-              className="min-h-12 min-w-0 flex-1 rounded-full border border-border-soft bg-white px-5 text-base text-ink placeholder:text-ink-soft focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/10 focus:outline-none"
+              className="min-h-12 min-w-0 flex-1 rounded-full border border-border-soft bg-card px-5 text-base text-ink placeholder:text-ink-soft focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/10 focus:outline-none"
             />
             <button
               type="submit"
-              className="min-h-12 shrink-0 rounded-full bg-cyan-700 px-6 font-semibold text-white transition-colors hover:bg-cyan-800"
+              className="min-h-12 shrink-0 rounded-full bg-cyan-400 px-6 font-semibold text-navy-900 transition-colors hover:bg-cyan-300"
             >
               {t("send")}
             </button>

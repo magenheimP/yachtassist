@@ -15,7 +15,7 @@ export function SiteNav() {
   const t = useTranslations("Nav");
   // Small uppercase links; the current page turns cyan (HeaderMenu).
   const navItem =
-    "whitespace-nowrap font-medium tracking-[0.08em] uppercase transition-colors hover:text-cyan-700 on-photo:hover:text-cyan-300";
+    "whitespace-nowrap font-medium tracking-[0.08em] uppercase transition-colors hover:text-accent on-photo:hover:text-cyan-300";
 
   return (
     <HeaderShell strip={<WeatherBadge strip />}>
@@ -27,7 +27,7 @@ export function SiteNav() {
         >
           <SiteLogo
             className="text-ink on-photo:text-white"
-            accentClassName="text-cyan-600 on-photo:text-cyan-300"
+            accentClassName="text-accent on-photo:text-cyan-300"
           />
         </Link>
         <ul className="ml-auto hidden items-center gap-6 text-[13px] text-ink lg:flex xl:gap-9 on-photo:text-white">

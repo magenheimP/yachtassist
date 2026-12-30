@@ -56,7 +56,7 @@ export function HeaderMenu({
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((o) => !o)}
-        className={`flex items-center gap-1 ${open || inMenu ? "text-cyan-700 on-photo:text-cyan-300" : ""} ${triggerClassName ?? ""}`}
+        className={`flex items-center gap-1 ${open || inMenu ? "text-accent on-photo:text-cyan-300" : ""} ${triggerClassName ?? ""}`}
       >
         {nav(menu)}
         <ChevronDownIcon
@@ -66,7 +66,7 @@ export function HeaderMenu({
       <div
         id={menuId}
         hidden={!open}
-        className="absolute top-full left-0 z-50 mt-5 w-80 rounded-2xl border border-border-soft bg-white p-2 shadow-xl shadow-navy-900/10 on-photo:border-white/15 on-photo:bg-navy-900/75 on-photo:shadow-black/30 on-photo:backdrop-blur-xl"
+        className="absolute top-full left-0 z-50 mt-5 w-80 rounded-2xl border border-border-soft bg-panel p-2 shadow-xl shadow-navy-900/10 on-photo:border-white/15 on-photo:bg-navy-900/95 on-photo:shadow-black/30 on-photo:backdrop-blur-xl"
       >
         <ul>
           {items.map((item) => {
@@ -81,15 +81,15 @@ export function HeaderMenu({
                     active ? "bg-surface-alt on-photo:bg-white/10" : ""
                   }`}
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cyan-50 text-cyan-600 on-photo:bg-white/10 on-photo:text-cyan-300">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cyan-50 text-accent on-photo:bg-white/10 on-photo:text-cyan-300">
                     <item.icon className="h-4 w-4" />
                   </span>
                   <span>
                     {/* Same type as the header links: small, uppercase, tracked. */}
                     <span
-                      className={`flex items-center gap-2 text-[13px] font-medium tracking-[0.08em] uppercase transition-colors group-hover:text-cyan-700 on-photo:group-hover:text-cyan-300 ${
+                      className={`flex items-center gap-2 text-[13px] font-medium tracking-[0.08em] uppercase transition-colors group-hover:text-accent on-photo:group-hover:text-cyan-300 ${
                         active
-                          ? "text-cyan-700 on-photo:text-cyan-300"
+                          ? "text-accent on-photo:text-cyan-300"
                           : "text-ink on-photo:text-white"
                       }`}
                     >

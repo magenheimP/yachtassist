@@ -51,7 +51,7 @@ export function WeeklyVisitors({
                 className="group relative flex h-full flex-1 items-end justify-center px-px outline-none"
               >
                 <span
-                  className="relative w-full max-w-6 rounded-t bg-cyan-700 transition-colors group-hover:bg-navy-700 group-focus-visible:bg-navy-700"
+                  className="relative w-full max-w-6 rounded-t bg-cyan-400 transition-colors group-hover:bg-white group-focus-visible:bg-white"
                   style={{ height: `${(count / top) * 100}%` }}
                 >
                   {last && (
@@ -62,7 +62,7 @@ export function WeeklyVisitors({
                 </span>
                 <span
                   aria-hidden
-                  className={`pointer-events-none absolute -top-7 z-10 hidden rounded-lg bg-navy-900 px-3 py-1.5 text-xs whitespace-nowrap text-white group-hover:block group-focus:block ${
+                  className={`pointer-events-none absolute -top-7 z-10 hidden rounded-lg border border-white/20 bg-navy-900 px-3 py-1.5 text-xs whitespace-nowrap text-white group-hover:block group-focus:block ${
                     index < 3
                       ? "left-0"
                       : index > rows.length - 4
@@ -85,7 +85,7 @@ export function WeeklyVisitors({
         ))}
       </div>
       <details className="mt-4 text-sm">
-        <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-cyan-700">
+        <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-accent">
           {t("table")}
         </summary>
         <table className="w-full max-w-xs tabular-nums">
@@ -129,7 +129,7 @@ export function RankedBars({
           </div>
           <div
             aria-hidden
-            className="mt-1.5 h-2 rounded-r bg-cyan-700"
+            className="mt-1.5 h-2 rounded-r bg-cyan-400"
             style={{ width: `${(count / max) * 100}%` }}
           />
         </li>

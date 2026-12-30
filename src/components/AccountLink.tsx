@@ -32,7 +32,7 @@ export function AccountLink({
       <Link
         href="/sign-up"
         onClick={onClick}
-        className={`${layout} ${base} bg-cyan-700 px-5 text-white hover:bg-cyan-800 on-photo:bg-cyan-400 on-photo:text-navy-900 on-photo:hover:bg-cyan-300`}
+        className={`${layout} ${base} bg-cyan-400 px-5 text-navy-900 hover:bg-cyan-300 on-photo:bg-cyan-400 on-photo:text-navy-900 on-photo:hover:bg-cyan-300`}
       >
         {t("signUp")}
       </Link>
@@ -47,7 +47,7 @@ export function AccountLink({
     >
       <span
         aria-hidden
-        className="flex h-8 w-8 items-center justify-center rounded-full bg-cyan-700 text-sm text-white uppercase"
+        className="flex h-8 w-8 items-center justify-center rounded-full bg-cyan-400 text-sm text-navy-900 uppercase"
       >
         {Array.from(profile.name.trim())[0] ?? "•"}
       </span>

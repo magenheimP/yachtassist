@@ -29,11 +29,15 @@ export default async function ContractorsPage({
 
   return (
     <div>
-      <PageHeader kicker={t("kicker")} title={t("title")} intro={t(TRIAL ? "introTrial" : "intro")} />
+      <PageHeader
+        kicker={t("kicker")}
+        title={t("title")}
+        intro={t(TRIAL ? "introTrial" : "intro")}
+      />
       <div className="mx-auto max-w-3xl px-6 py-10 sm:py-16">
         {TRIAL && (
           <p className="mb-6 flex items-start gap-2.5 font-medium text-ink">
-            <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-cyan-700" />
+            <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-accent" />
             {t("checkedNote")}
           </p>
         )}
@@ -46,7 +50,7 @@ export default async function ContractorsPage({
             link: (chunks) => (
               <Link
                 href="/supplies"
-                className="font-medium text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+                className="font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:text-ink"
               >
                 {chunks}
               </Link>
@@ -55,7 +59,7 @@ export default async function ContractorsPage({
         </p>
 
         <p className="mt-14 flex gap-3 rounded-2xl bg-surface-alt px-5 py-4 text-sm leading-relaxed text-ink-soft">
-          <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-cyan-600" />
+          <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
           <span>{t("marinaNote")}</span>
         </p>
         <p className="mt-8 border-l-2 border-cyan-500 pl-4 text-sm text-ink-soft">
@@ -63,7 +67,7 @@ export default async function ContractorsPage({
             contact: (chunks) => (
               <Link
                 href="/contact"
-                className="font-medium text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+                className="font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:text-ink"
               >
                 {chunks}
               </Link>

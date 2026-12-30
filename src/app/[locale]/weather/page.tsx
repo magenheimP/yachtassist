@@ -7,7 +7,7 @@ import { WeatherForecast } from "@/components/WeatherForecast";
 import { getForecast, WEATHER_PLACE_KEYS } from "@/lib/weather";
 
 const link =
-  "font-medium text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600";
+  "font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:text-ink";
 
 export async function generateMetadata({
   params,
@@ -50,7 +50,7 @@ export default async function WeatherPage({
           <p className="text-lg text-ink">{t("unavailable")}</p>
         )}
         <p className="mt-10 flex gap-3 rounded-2xl bg-cyan-50 px-5 py-4 leading-relaxed text-ink">
-          <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-cyan-700" />
+          <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
           <span>
             {t.rich("caution", { link: external("https://www.meteo.co.me") })}
           </span>

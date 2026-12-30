@@ -29,13 +29,13 @@ const DAY = 24 * 60 * 60 * 1000;
 const QUIET_DAYS = 30;
 const FILTERS = ["all", "unverified", "verified", "hidden"] as const;
 const PERIODS = ["month", "year", "all"] as const;
-const card = "rounded-2xl border border-border-soft bg-white p-5 sm:p-6";
+const card = "rounded-2xl border border-border-soft bg-card p-5 sm:p-6";
 const outline =
-  "min-h-11 rounded-full border border-cyan-700 bg-white px-5 text-sm font-semibold text-cyan-700 transition-colors hover:bg-cyan-50";
+  "min-h-11 rounded-full border border-accent bg-card px-5 text-sm font-semibold text-accent transition-colors hover:bg-cyan-50";
 const pressed =
-  "min-h-11 rounded-full border border-navy-900 bg-navy-900 px-5 text-sm font-semibold text-white";
+  "min-h-11 rounded-full border border-cyan-400 bg-cyan-400 px-5 text-sm font-semibold text-navy-900";
 const link =
-  "inline-flex min-h-11 items-center gap-2 font-semibold text-cyan-700 wrap-anywhere hover:text-cyan-600";
+  "inline-flex min-h-11 items-center gap-2 font-semibold text-accent wrap-anywhere hover:text-ink";
 
 const sum = (numbers: number[]) => numbers.reduce((a, b) => a + b, 0);
 
@@ -364,7 +364,7 @@ function Panel({
                     type="button"
                     onClick={() => decide(business.id, "verified")}
                     aria-label={t("verifyName", { name: business.name })}
-                    className="min-h-11 rounded-full bg-cyan-700 px-6 text-sm font-semibold text-white transition-colors hover:bg-cyan-800"
+                    className="min-h-11 rounded-full bg-cyan-400 px-6 text-sm font-semibold text-navy-900 transition-colors hover:bg-cyan-300"
                   >
                     {t("verify")}
                   </button>
@@ -486,7 +486,7 @@ function Panel({
         {shown.length === 0 && (
           <p className="mt-5 text-ink-soft">{t("list.none")}</p>
         )}
-        <ul className="mt-4 divide-y divide-border-soft rounded-2xl border border-border-soft bg-white">
+        <ul className="mt-4 divide-y divide-border-soft rounded-2xl border border-border-soft bg-card">
           {shown.map((business) => (
             <li
               key={business.id}

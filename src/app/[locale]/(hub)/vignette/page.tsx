@@ -30,13 +30,13 @@ export default async function VignettePage({
           <TouristTaxCalculator />
         </div>
         <p className="mt-6 flex gap-3 rounded-2xl bg-surface-alt px-5 py-4 text-sm leading-relaxed text-ink-soft">
-          <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-cyan-600" />
+          <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
           <span>
             {t.rich("sourceNote", {
               laws: (chunks) => (
                 <Link
                   href="/laws"
-                  className="font-medium text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600"
+                  className="font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:text-ink"
                 >
                   {chunks}
                 </Link>

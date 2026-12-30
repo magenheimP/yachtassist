@@ -27,7 +27,7 @@ export default function NotFound() {
           <li key={href}>
             <Link
               href={href}
-              className="flex min-h-13 items-center justify-between gap-4 px-5 font-semibold text-cyan-700 hover:text-cyan-600"
+              className="flex min-h-13 items-center justify-between gap-4 px-5 font-semibold text-accent hover:text-ink"
             >
               {label}
               <span aria-hidden>&rarr;</span>

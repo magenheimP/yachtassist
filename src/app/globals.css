@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-/* `on-photo:` styles header content while the header floats over the home
-   page photo (HeaderShell sets data-on-photo there). */
+/* `on-photo:` styles the header, which sits over the photo on every page
+   (HeaderShell sets data-on-photo). */
 @custom-variant on-photo (&:where([data-on-photo] *));
 
 :root {
@@ -22,6 +22,49 @@
   --color-surface: #ffffff;
   --color-surface-alt: #f4f9fb;
   --color-border-soft: #dbe7ee;
+
+  /* Cards; menus and dialogs, which must hide what's under them; links and
+     other accents. */
+  --color-card: #ffffff;
+  --color-panel: #ffffff;
+  --color-accent: #0e7490;
+}
+
+/* The public pages: light text on dark, see-through cards over the darkened
+   photo (PageBackdrop). The admin keeps the light colours above. Components use
+   the names (ink, card, accent...), never bg-white or text-cyan-700, so the
+   look changes here. The last group softens Tailwind's own status colours. */
+.on-sea {
+  color-scheme: dark;
+  --background: #0a2233;
+  --foreground: #ffffff;
+  --color-ink: #ffffff;
+  --color-ink-soft: #c6d9e3;
+  --color-surface: #0f3149;
+  --color-surface-alt: rgb(255 255 255 / 0.08);
+  --color-border-soft: rgb(255 255 255 / 0.2);
+  --color-card: rgb(13 46 68 / 0.88);
+  --color-panel: #0f3149;
+  --color-accent: #67e8f9;
+  --color-cyan-50: rgb(34 211 238 / 0.14);
+  --color-cyan-100: #16405c;
+
+  --color-red-50: rgb(248 113 113 / 0.16);
+  --color-red-600: #fca5a5;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+  --color-amber-50: rgb(251 191 36 / 0.14);
+  --color-amber-300: rgb(252 211 77 / 0.5);
+  --color-amber-800: #fcd34d;
+  --color-amber-900: #fde68a;
+  --color-emerald-50: rgb(52 211 153 / 0.16);
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #6ee7b7;
+  --color-emerald-900: #a7f3d0;
+  --color-green-700: #86efac;
+  --color-rose-800: #fda4af;
+  --color-blue-800: #93c5fd;
+  --color-violet-800: #c4b5fd;
 }
 
 @theme inline {
@@ -40,6 +83,9 @@
   --color-surface: var(--color-surface);
   --color-surface-alt: var(--color-surface-alt);
   --color-border-soft: var(--color-border-soft);
+  --color-card: var(--color-card);
+  --color-panel: var(--color-panel);
+  --color-accent: var(--color-accent);
 
   --font-sans: var(--font-schibsted);
 }

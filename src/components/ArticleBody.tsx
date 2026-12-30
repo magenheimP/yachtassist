@@ -71,7 +71,7 @@ export function ArticleBody({ body }: { body: string }) {
           return (
             <ol
               key={i}
-              className="list-decimal space-y-2 pl-5 marker:text-cyan-600 marker:font-semibold"
+              className="list-decimal space-y-2 pl-5 marker:text-accent marker:font-semibold"
             >
               {lines.map((l, j) => (
                 <li key={j}>{renderInline(l.replace(/^\d+\.\s/, ""))}</li>
@@ -86,7 +86,7 @@ export function ArticleBody({ body }: { body: string }) {
               key={i}
               className="flex gap-3 rounded-2xl bg-surface-alt px-5 py-4 text-sm leading-relaxed text-ink-soft"
             >
-              <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-cyan-600" />
+              <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
               <span>
                 {renderInline(lines.map((l) => l.slice(1).trim()).join(" "))}
               </span>
@@ -112,7 +112,7 @@ function renderInline(text: string) {
     if (linkMatch) {
       const [, label, href] = linkMatch;
       const className =
-        "font-medium text-cyan-700 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-600";
+        "font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:text-ink";
 
       // Links to files (e.g. /documents/law-on-yachts.pdf) are static
       // downloads, not locale routes, so skip the i18n Link.
