@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { BusinessCard } from "@/components/BusinessCard";
 import { BusinessForm } from "@/components/BusinessForm";
+import { Fold } from "@/components/Fold";
 import { QuoteRequestCard } from "@/components/QuoteRequestCard";
 import {
   hasFullListing,
@@ -71,6 +72,10 @@ export function BusinessDashboard({
   }
 
   const received = requests.filter((request) => request.delivered);
+  // Open jobs this business hasn't sent an offer for (sample offers aren't its own).
+  const unanswered = received.filter(
+    ({ offers, chosen }) => !chosen && !offers.some(({ sample }) => !sample),
+  ).length;
   const undelivered = requests.filter(
     (request) => !request.delivered && isInCategory(business, request.category),
   );
@@ -151,7 +156,33 @@ export function BusinessDashboard({
 
       {!hidden && (
         <section>
-          <h2 className={heading}>{t("requests")}</h2>
+          {full || received.length > 0 ? (
+            <Fold
+              title={t("requests")}
+              text={
+                unanswered > 0
+                  ? t("unanswered", { count: unanswered })
+                  : t("requestsText")
+              }
+              count={received.length}
+            >
+              {received.length > 0 ? (
+                <ul className="space-y-4">
+                  {received.map((request) => (
+                    <QuoteRequestCard
+                      key={request.id}
+                      request={request}
+                      viewer="business"
+                    />
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-ink-soft">{t("noRequests")}</p>
+              )}
+            </Fold>
+          ) : (
+            <h2 className={heading}>{t("requests")}</h2>
+          )}
           {!full && (
             <p className="mt-3 leading-relaxed text-ink-soft">
               {missed > 0
@@ -163,20 +194,6 @@ export function BusinessDashboard({
             <p className="mt-3 leading-relaxed text-ink">
               {t("missedMark", { count: missedMark })}
             </p>
-          )}
-          {full && received.length === 0 && (
-            <p className="mt-3 text-ink-soft">{t("noRequests")}</p>
-          )}
-          {received.length > 0 && (
-            <ul className="mt-5 space-y-4">
-              {received.map((request) => (
-                <QuoteRequestCard
-                  key={request.id}
-                  request={request}
-                  viewer="business"
-                />
-              ))}
-            </ul>
           )}
         </section>
       )}

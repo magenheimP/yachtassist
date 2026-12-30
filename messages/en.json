@@ -809,7 +809,9 @@
     },
     "isVerified": "You're Verified: captains see the mark next to your name.",
     "notVerified": "You're not Verified yet. We'll call you to check who you are and what you do, and then captains see the mark next to your name.",
-    "missedMark": "{count, plural, one {You missed # request that went to Verified businesses only.} other {You missed # requests that went to Verified businesses only.}} We'll call you to check who you are, and then you get those too."
+    "missedMark": "{count, plural, one {You missed # request that went to Verified businesses only.} other {You missed # requests that went to Verified businesses only.}} We'll call you to check who you are, and then you get those too.",
+    "unanswered": "{count, plural, one {# is} other {# are}} waiting for your offer",
+    "requestsText": "Jobs captains asked for in your categories"
   },
   "Quotes": {
     "button": "Request a quote",
